@@ -17,7 +17,7 @@ window.Vault.UI.FoleyMotionView = (() => {
   const MATERIALS = [
     {
       id: 'paper',
-      icon: '📄',
+      code: 'MAT-01',
       name: 'Giấy Kraft / Gấp Pop-up',
       tag: 'BANDPASS NOISE · 1.6k / 4.2kHz',
       color: '#D95D39',
@@ -25,7 +25,7 @@ window.Vault.UI.FoleyMotionView = (() => {
     },
     {
       id: 'ceramic',
-      icon: '🏺',
+      code: 'MAT-02',
       name: 'Pháp Lam / Gốm Sứ Chạm',
       tag: '4 MODAL PARTIALS · 1 : 1.89 : 2.95',
       color: '#1ED1BD',
@@ -33,15 +33,15 @@ window.Vault.UI.FoleyMotionView = (() => {
     },
     {
       id: 'ice',
-      icon: '❄️',
+      code: 'MAT-03',
       name: 'Băng Sông Băng Nứt',
       tag: 'MICRO-FRACTURE + SUB 95Hz',
       color: '#29A8DF',
-      desc: 'Chuỗi 3 xung gãy vi mô tách nhịp 14ms + tiếng vang pha lê lạnh & trầm khối băng.'
+      desc: 'Chuỗi 3 xung gãy vi mô tách nhịp 14ms kèm tiếng vang pha lê lạnh và trầm khối băng.'
     },
     {
       id: 'brass',
-      icon: '⚙️',
+      code: 'MAT-04',
       name: 'Đồng Thau / Thiên Cầu',
       tag: 'METALLIC BELL + FM SHIMMER',
       color: '#E8B85A',
@@ -49,7 +49,7 @@ window.Vault.UI.FoleyMotionView = (() => {
     },
     {
       id: 'wax',
-      icon: '🕯️',
+      code: 'MAT-05',
       name: 'Đóng Dấu Sáp Niêm Phong',
       tag: 'THUD 135→48Hz + SUCTION PUFF',
       color: '#A62828',
@@ -57,7 +57,7 @@ window.Vault.UI.FoleyMotionView = (() => {
     },
     {
       id: 'sand',
-      icon: '🏜️',
+      code: 'MAT-06',
       name: 'Cát Động Học Trượt Hạt',
       tag: '12 GRANULAR QUARTZ CLICKS',
       color: '#D6A266',
@@ -65,15 +65,15 @@ window.Vault.UI.FoleyMotionView = (() => {
     },
     {
       id: 'mech',
-      icon: '🎛️',
+      code: 'MAT-07',
       name: 'Phím Cơ Playdate / TE',
       tag: '2-STAGE CLICK 3.4k + THOCK 240Hz',
       color: '#FF5A00',
-      desc: 'Hai pha cơ khí chuẩn switch: lá đồng tách giòn 2.5ms + đáy nhựa ABS sau 12ms.'
+      desc: 'Hai pha cơ khí chuẩn switch: lá đồng tách giòn 2.5ms và đáy nhựa ABS sau 12ms.'
     },
     {
       id: 'eink',
-      icon: '📖',
+      code: 'MAT-08',
       name: 'Lật Trang E-Ink / Cotton 600gsm',
       tag: 'SWEPT BANDPASS 950→2100Hz',
       color: '#6E6B64',
@@ -265,11 +265,11 @@ ${snippets[id] || snippets.ceramic}
   // PART B: SECOND-ORDER DYNAMICS SPRING LAB (f, zeta, r — t3ssel8r)
   // --------------------------------------------------------------------------
   const SPRING_PRESETS = [
-    { id: 'paper', name: '📄 Giấy Kraft (Nhẹ & Nảy)', f: 3.2, z: 0.45, r: 0.5, foley: 'paper' },
-    { id: 'brass', name: '⚙️ Đồng Thau Nặng (Đầm)', f: 1.6, z: 1.05, r: 0.0, foley: 'brass' },
-    { id: 'clay',  name: '🧸 Đất Sét Pixar (Lấy đà)', f: 2.4, z: 0.35, r: -1.4, foley: 'wax' },
-    { id: 'mech',  name: '🎛️ Phím Cơ TE (Tức thì)', f: 5.2, z: 0.72, r: 1.8, foley: 'mech' },
-    { id: 'jelly', name: '🪼 Thạch Biển Sâu (Bồng bềnh)', f: 1.25, z: 0.22, r: 0.8, foley: 'ice' }
+    { id: 'paper', name: 'Giấy Kraft (Nhẹ & Nảy)', f: 3.2, z: 0.45, r: 0.5, foley: 'paper' },
+    { id: 'brass', name: 'Đồng Thau Nặng (Đầm)', f: 1.6, z: 1.05, r: 0.0, foley: 'brass' },
+    { id: 'clay',  name: 'Đất Sét Pixar (Lấy đà)', f: 2.4, z: 0.35, r: -1.4, foley: 'wax' },
+    { id: 'mech',  name: 'Phím Cơ TE (Tức thì)', f: 5.2, z: 0.72, r: 1.8, foley: 'mech' },
+    { id: 'jelly', name: 'Thạch Biển Sâu (Bồng bềnh)', f: 1.25, z: 0.22, r: 0.8, foley: 'ice' }
   ];
 
   class SecondOrder1D {
@@ -537,38 +537,36 @@ export class SecondOrderDynamics {
     MATERIALS.forEach((m) => {
       const card = document.createElement('div');
       const active = m.id === foleyState.selectedId;
-      card.className = `foley-pad p-3.5 rounded-2xl border transition flex flex-col justify-between gap-2.5 cursor-pointer select-none ${
-        active
-          ? 'bg-[var(--v-card)] border-[var(--v-primary)] ring-2 ring-[var(--v-primary)]/30 shadow-md'
-          : 'bg-[var(--v-card)] border-[var(--v-border)] hover:border-[var(--v-primary)]/60'
+      card.className = `foley-pad p-3.5 rounded-[4px] border transition-colors duration-150 flex flex-col justify-between gap-2.5 cursor-pointer select-none bg-[var(--v-bg)] ${
+        active ? 'border-[var(--v-accent)]' : 'border-[var(--v-border)] hover:border-[var(--v-border-strong)]'
       }`;
       card.innerHTML = `
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-lg leading-none">${m.icon}</span>
-            <span class="w-2.5 h-2.5 rounded-full" style="background:${escapeHtml(m.color)}"></span>
+            <span class="text-[11px] font-mono text-[var(--v-muted)]">${escapeHtml(m.code)}</span>
+            <span class="w-3 h-3 rounded-[2px] border border-black/20" style="background:${escapeHtml(m.color)}"></span>
           </div>
-          <h3 class="text-xs sm:text-sm font-bold leading-snug">${escapeHtml(m.name)}</h3>
-          <div class="text-[10px] font-mono text-[var(--v-muted)]">${escapeHtml(m.tag)}</div>
-          <p class="text-[11px] text-[var(--v-muted)] leading-relaxed">${escapeHtml(m.desc)}</p>
+          <h3 class="text-[13.5px] font-bold leading-snug">${escapeHtml(m.name)}</h3>
+          <div class="text-[10.5px] font-mono text-[var(--v-muted)]">${escapeHtml(m.tag)}</div>
+          <p class="text-[12px] text-[var(--v-muted)] leading-relaxed">${escapeHtml(m.desc)}</p>
         </div>
         <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-[var(--v-border)]">
-          <button type="button" class="foley-play-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 cursor-pointer">▶ Gõ thử</button>
-          <button type="button" class="foley-copy-btn px-2 py-1 rounded-lg text-[11px] font-mono bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer" title="Copy hàm WebAudio JS độc lập">📋 Copy JS</button>
+          <button type="button" class="foley-play-btn vault-btn vault-btn-primary text-[12px] py-1 px-2.5">Gõ thử</button>
+          <button type="button" class="foley-copy-btn card-action-link font-mono text-[11.5px]" title="Copy hàm WebAudio JS độc lập">Copy JS</button>
         </div>
       `;
 
       const fire = () => {
         foleyState.selectedId = m.id;
         triggerFoley(m.id);
-        card.style.transform = 'scale(0.96)';
+        card.style.transform = 'scale(0.98)';
         setTimeout(() => { card.style.transform = ''; }, 90);
         grid.querySelectorAll('.foley-pad').forEach((el) => {
-          el.classList.remove('border-[var(--v-primary)]', 'ring-2', 'ring-[var(--v-primary)]/30', 'shadow-md');
+          el.classList.remove('border-[var(--v-accent)]');
           el.classList.add('border-[var(--v-border)]');
         });
         card.classList.remove('border-[var(--v-border)]');
-        card.classList.add('border-[var(--v-primary)]', 'ring-2', 'ring-[var(--v-primary)]/30', 'shadow-md');
+        card.classList.add('border-[var(--v-accent)]');
       };
 
       card.addEventListener('pointerdown', (e) => {
@@ -592,7 +590,7 @@ export class SecondOrderDynamics {
     SPRING_PRESETS.forEach((pr) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer transition';
+      b.className = 'vault-btn text-[12.5px]';
       b.textContent = pr.name;
       b.addEventListener('click', () => {
         sp.f = pr.f; sp.z = pr.z; sp.r = pr.r;

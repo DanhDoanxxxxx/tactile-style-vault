@@ -1050,5 +1050,16 @@ window.Vault.Engines.ShadersWave4 = (() => {
     }
   }
 
-  return { getStageMarkup, mountAll };
+  function getShaderSource(id) {
+    const map = {
+      ferrofluid: FERRO_FRAG,
+      crossstitch3d: STITCH_FRAG,
+      azulejo3d: AZULEJO_FRAG,
+      flirsonar: FLIR_FRAG,
+      biolum: BIO_FRAG
+    };
+    return map[id] ? { vert: QUAD_VERT, frag: map[id] } : null;
+  }
+
+  return { getStageMarkup, mountAll, getShaderSource };
 })();

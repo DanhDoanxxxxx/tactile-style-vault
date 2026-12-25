@@ -168,6 +168,32 @@ window.Vault.App = (() => {
     window.Vault.UI.SandboxView?.init();
     window.Vault.UI.MixerView?.init();
     window.Vault.UI.FoleyMotionView?.init();
+
+    // Deep-Link URL Router (#style=id, #compare=a,b, #tab=name, #game=abyssal|royal)
+    function applyHashRoute() {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (!hash) return;
+      const [key, rawVal] = hash.split('=');
+      const val = decodeURIComponent(rawVal || '');
+      const activateTab = (name) => {
+        const tabBtn = document.querySelector(`.section-tab[data-section="${name}"]`);
+        if (tabBtn) tabBtn.click();
+      };
+      if (key === 'style' && val) {
+        activateTab('styles');
+        setTimeout(() => window.Vault.UI.StylesView.openStyleById?.(val), 80);
+      } else if (key === 'compare' && val) {
+        const [a, b] = val.split(',');
+        if (a && b) window.Vault.UI.CompareView?.open(a, b);
+      } else if (key === 'tab' && val && sectionMap[val]) {
+        activateTab(val);
+      } else if (key === 'game' && (val === 'abyssal' || val === 'royal')) {
+        activateTab('abyssal');
+        selectShowcaseGame(val, true);
+      }
+    }
+    applyHashRoute();
+    window.addEventListener('hashchange', applyHashRoute);
   }
 
   return { init };

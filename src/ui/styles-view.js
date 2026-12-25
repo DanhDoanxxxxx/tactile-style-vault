@@ -13,6 +13,7 @@ window.Vault.UI.StylesView = (() => {
   function getStageMarkup(id) {
     const E = window.Vault.Engines;
     return (
+      (E.ShadersWebGPU && E.ShadersWebGPU.getStageMarkup(id)) ||
       (E.ShadersWave6 && E.ShadersWave6.getStageMarkup(id)) ||
       (E.ShadersWave5 && E.ShadersWave5.getStageMarkup(id)) ||
       (E.ShadersWave4 && E.ShadersWave4.getStageMarkup(id)) ||
@@ -29,12 +30,57 @@ window.Vault.UI.StylesView = (() => {
   const SPEED_STEPS = [1.0, 0.25, 2.0];
   let speedIdx = 0;
 
+  function rgbToHsl(hex) {
+    const { r, g, b } = window.Vault.Utils.hexToRgb(hex);
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+      else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+      else h = ((rn - gn) / d + 4) * 60;
+    }
+    return { h, s, l };
+  }
+
+  // Compute live real-time GPU/Stage color grade when user customizes swatches
+  function computeSwatchFilter(defaultPal, activePal) {
+    if (!defaultPal || !activePal || !defaultPal.length) return '';
+    let changed = false;
+    let bestIdx = 0, bestDiff = -1;
+    for (let i = 0; i < Math.min(defaultPal.length, activePal.length); i++) {
+      if ((defaultPal[i] || '').toUpperCase() !== (activePal[i] || '').toUpperCase()) {
+        changed = true;
+        const a = rgbToHsl(defaultPal[i]);
+        const b = rgbToHsl(activePal[i]);
+        const score = Math.abs(b.h - a.h) / 180 + Math.abs(b.s - a.s) * 2 + Math.abs(b.l - a.l) * 1.5;
+        if (score > bestDiff) { bestDiff = score; bestIdx = i; }
+      }
+    }
+    if (!changed) return '';
+    const orig = rgbToHsl(defaultPal[bestIdx]);
+    const next = rgbToHsl(activePal[bestIdx]);
+    let dh = next.h - orig.h;
+    if (dh > 180) dh -= 360;
+    if (dh < -180) dh += 360;
+    const satMul = Math.max(0.25, Math.min(2.2, (next.s + 0.18) / (orig.s + 0.18)));
+    const lumMul = Math.max(0.65, Math.min(1.45, 1.0 + (next.l - orig.l) * 0.85));
+    return `hue-rotate(${Math.round(dh)}deg) saturate(${satMul.toFixed(2)}) brightness(${lumMul.toFixed(2)})`;
+  }
+
+  function syncCardStageFilter(card) {
+    if (!card || !card.firstElementChild) return;
+    const sw = card.dataset.swatchFilter || '';
+    const ld = (card === expandedCard) ? (window.Vault.GpuPool?.getLookDevFilterCss?.() || '') : '';
+    card.firstElementChild.style.filter = [sw, ld].filter(Boolean).join(' ');
+  }
+
   function applyLookDevToExpanded() {
     if (!expandedCard) return;
-    const stage = expandedCard.firstElementChild;
-    if (!stage) return;
-    const css = window.Vault.GpuPool?.getLookDevFilterCss?.() || '';
-    stage.style.filter = css;
+    syncCardStageFilter(expandedCard);
   }
 
   function syncLookDevInputs() {
@@ -131,22 +177,29 @@ window.Vault.UI.StylesView = (() => {
   function setExpandedCard(card) {
     const backdrop = document.getElementById('inspector-backdrop');
     if (expandedCard && expandedCard !== card) {
-      if (expandedCard.firstElementChild) expandedCard.firstElementChild.style.filter = '';
-      expandedCard.classList.remove('card-expanded');
-      const prevBtn = expandedCard.querySelector('.expand-btn');
+      const prev = expandedCard;
+      expandedCard = null;
+      syncCardStageFilter(prev);
+      prev.classList.remove('card-expanded');
+      const prevBtn = prev.querySelector('.expand-btn');
       if (prevBtn) prevBtn.textContent = '⛶';
     }
     if (!card || expandedCard === card) {
       if (expandedCard) {
-        if (expandedCard.firstElementChild) expandedCard.firstElementChild.style.filter = '';
-        expandedCard.classList.remove('card-expanded');
-        const prevBtn = expandedCard.querySelector('.expand-btn');
+        const prev = expandedCard;
+        expandedCard = null;
+        syncCardStageFilter(prev);
+        prev.classList.remove('card-expanded');
+        const prevBtn = prev.querySelector('.expand-btn');
         if (prevBtn) prevBtn.textContent = '⛶';
       }
       expandedCard = null;
       lookDevOpen = false;
       backdrop?.classList.add('hidden');
       document.body.style.overflow = '';
+      if (window.location.hash.startsWith('#style=')) {
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+      }
       syncInspectorBar();
       return;
     }
@@ -156,6 +209,7 @@ window.Vault.UI.StylesView = (() => {
     if (btn) btn.textContent = 'Thu nhỏ';
     backdrop?.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    try { history.replaceState(null, '', `#style=${encodeURIComponent(card.dataset.id)}`); } catch (_) {}
     syncInspectorBar();
     window.Vault.Audio.play('chime');
   }
@@ -225,6 +279,7 @@ window.Vault.UI.StylesView = (() => {
             <div class="flex items-center gap-2.5">
               <button type="button" class="export-pack-btn card-action-link is-accent" title="Xuất CSS Tokens, GLSL/TSL, Godot 4 & Art Prompt">Export</button>
               ${hasSpecs ? `<button type="button" class="spec-toggle card-action-link">Thông số</button>` : ''}
+              <button type="button" class="share-link-btn card-action-link" title="Copy link chia sẻ trực tiếp mẫu này">Link</button>
               <button type="button" class="note-toggle card-action-link">${noteText ? 'Ghi chú •' : 'Ghi chú'}</button>
               ${s.isCustom ? `<button type="button" class="del-custom-btn card-action-link hover:!text-rose-600">Xóa</button>` : ''}
             </div>
@@ -236,16 +291,29 @@ window.Vault.UI.StylesView = (() => {
       </div>
     `;
 
-    // Mount Pantone-style live editable ink chip bar
+    // Mount Pantone-style live editable ink chip bar — syncs color changes directly onto live GPU/2D stages!
+    const defaultPal = s.palette || ['#161614', '#D64218'];
+    card.dataset.swatchFilter = computeSwatchFilter(defaultPal, pal);
+    syncCardStageFilter(card);
+
     window.Vault.UI.PaletteBar.mount(card.querySelector('.style-palette-slot'), {
       id: s.id,
-      defaultPalette: s.palette || ['#161614', '#D64218'],
+      defaultPalette: defaultPal,
       onChange: (updatedPalette) => {
         const customStage = card.querySelector('.custom-stage');
         if (customStage) {
           customStage.style.background = `linear-gradient(135deg, ${updatedPalette[0] || '#161614'}, ${updatedPalette[1] || '#D64218'})`;
+        } else {
+          card.dataset.swatchFilter = computeSwatchFilter(defaultPal, updatedPalette);
+          syncCardStageFilter(card);
         }
       }
+    });
+
+    card.querySelector('.share-link-btn')?.addEventListener('click', () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}#style=${encodeURIComponent(s.id)}`;
+      window.Vault.Audio.play('mech');
+      copyText(shareUrl, `Đã copy link chia sẻ #${s.num || 'custom'} ${s.title}`);
     });
 
     card.querySelector('.expand-btn')?.addEventListener('click', () => {
@@ -332,6 +400,7 @@ window.Vault.UI.StylesView = (() => {
     if (E.ShadersWave4) E.ShadersWave4.mountAll();
     if (E.ShadersWave5) E.ShadersWave5.mountAll();
     if (E.ShadersWave6) E.ShadersWave6.mountAll();
+    if (E.ShadersWebGPU) E.ShadersWebGPU.mountAll();
 
     updateFavCounter();
     applyFilters();
@@ -456,5 +525,22 @@ window.Vault.UI.StylesView = (() => {
     });
   }
 
-  return { renderAll, prependCustomStyle, bindToolbar, applyFilters };
+  function openStyleById(id) {
+    const card = document.querySelector(`.style-card[data-id="${CSS.escape(id)}"]`);
+    if (!card) return false;
+    // Reset filter if card is currently hidden
+    if (card.style.display === 'none') {
+      activeFilter = 'all';
+      searchQuery = '';
+      const si = document.getElementById('search-input');
+      if (si) si.value = '';
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+      applyFilters();
+    }
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setExpandedCard(card);
+    return true;
+  }
+
+  return { renderAll, prependCustomStyle, bindToolbar, applyFilters, openStyleById };
 })();

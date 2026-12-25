@@ -921,6 +921,18 @@ window.Vault = window.Vault || {}; window.Vault.Engines = window.Vault.Engines |
     });
   }
 
-  return { getStageMarkup, mountAll };
+  function getShaderSource(id) {
+    const map = {
+      caustics3d: CAUSTICS_FRAG,
+      irid3d: IRID_FRAG,
+      npr3d: NPR_FRAG,
+      kubelka: KM_FRAG,
+      thermal: THERMAL_FRAG,
+      holofoil: HOLO_FRAG
+    };
+    return map[id] ? { vert: VERT_SRC, frag: map[id] } : null;
+  }
+
+  return { getStageMarkup, mountAll, getShaderSource };
 })();
 

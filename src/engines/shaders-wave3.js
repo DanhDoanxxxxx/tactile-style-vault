@@ -1044,5 +1044,16 @@ window.Vault.Engines.ShadersWave3 = (() => {
     }
   }
 
-  return { getStageMarkup, mountAll };
+  function getShaderSource(id) {
+    const map = {
+      ps1retro: { vert: PS1_VERT, frag: PS1_FRAG },
+      impasto: { vert: QUAD_VERT, frag: IMPASTO_FRAG },
+      filmhalation: { vert: QUAD_VERT, frag: FILM_FRAG },
+      vhscolorunder: { vert: QUAD_VERT, frag: VHS_FRAG },
+      astrolabe: { vert: QUAD_VERT, frag: ASTRO_FRAG }
+    };
+    return map[id] || null;
+  }
+
+  return { getStageMarkup, mountAll, getShaderSource };
 })();

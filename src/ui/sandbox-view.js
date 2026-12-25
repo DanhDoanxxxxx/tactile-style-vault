@@ -873,9 +873,9 @@ window.Vault.UI.SandboxView = (() => {
       btn.type = 'button';
       const active = idx === state.skinIdx;
       btn.className = active
-        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shadow-sm cursor-pointer transition flex items-center gap-1.5'
-        : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--v-bg)] border border-[var(--v-border)] text-[var(--v-muted)] hover:text-[var(--v-fg)] cursor-pointer transition flex items-center gap-1.5';
-      btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full border border-black/25" style="background:${sk.relic}"></span><span>${sk.num} ${sk.name}</span>`;
+        ? 'vault-btn vault-btn-primary text-[12.5px]'
+        : 'vault-btn text-[12.5px]';
+      btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-[2px] border border-black/25" style="background:${sk.relic}"></span><span>${sk.num} ${sk.name}</span>`;
       btn.addEventListener('click', () => {
         state.skinIdx = idx;
         renderSkinButtons();
@@ -918,13 +918,14 @@ window.Vault.UI.SandboxView = (() => {
 
     // 4 Game Juice live toggles (GMTK 3-Phase Game Feel lab)
     document.querySelectorAll('[data-juice]').forEach((btn) => {
+      btn.className = 'vault-btn vault-btn-primary text-[12px] font-mono';
       btn.addEventListener('click', () => {
         const key = btn.dataset.juice;
         state.juice[key] = !state.juice[key];
         const on = state.juice[key];
         btn.className = on
-          ? 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40 cursor-pointer'
-          : 'px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[var(--v-bg)] text-[var(--v-muted)] border border-[var(--v-border)] line-through cursor-pointer';
+          ? 'vault-btn vault-btn-primary text-[12px] font-mono'
+          : 'vault-btn text-[12px] font-mono line-through opacity-60';
         window.Vault.Audio.play('mech');
       });
     });

@@ -234,7 +234,7 @@ window.Vault.UI.HudFontsView = (() => {
     const pal = window.Vault.Storage.getPalette(item.id, item.palette);
 
     const card = document.createElement('article');
-    card.className = 'hud-font-card bg-[var(--v-card)] border border-[var(--v-border)] rounded-2xl overflow-hidden flex flex-col shadow-sm';
+    card.className = 'hud-font-card style-card';
     card.dataset.id = item.id;
 
     const titleText = customTitle.trim() || item.sampleTitle;
@@ -246,28 +246,26 @@ window.Vault.UI.HudFontsView = (() => {
         <div class="space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <h3 class="text-sm sm:text-base font-bold leading-snug">${item.num}. ${escapeHtml(item.title)}</h3>
-              <p class="text-[11px] text-[var(--v-muted)] mt-0.5">${escapeHtml(item.pairedStyle)}</p>
+              <h3 class="text-[15px] font-bold tracking-[-0.015em] leading-snug">${escapeHtml(item.title)}</h3>
+              <p class="text-[12.5px] text-[var(--v-muted)] mt-0.5">${escapeHtml(item.pairedStyle)}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <span class="wcag-badge px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border"></span>
-              <button type="button" class="font-fav-btn px-2 py-1 rounded-lg border border-[var(--v-border)] text-sm leading-none cursor-pointer transition ${isFav ? 'bg-amber-400/20 text-amber-500 border-amber-400/50' : 'opacity-60 hover:opacity-100'}" title="Lưu bộ chữ yêu thích">
+              <span class="wcag-badge px-2 py-0.5 rounded-[2px] text-[11px] font-mono font-semibold border"></span>
+              <button type="button" class="font-fav-btn px-2 py-1 rounded-[2px] border border-transparent hover:border-[var(--v-border)] text-[14px] leading-none cursor-pointer transition-colors duration-150 ${isFav ? 'text-[var(--v-accent)]' : 'text-[var(--v-muted)] hover:text-[var(--v-fg)]'}" title="Lưu bộ chữ yêu thích">
                 ${isFav ? '★' : '☆'}
               </button>
             </div>
           </div>
-          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
-            <span class="px-2 py-0.5 rounded bg-[var(--v-bg)] border border-[var(--v-border)]">Display: <strong>${escapeHtml(item.displayFont.split(',')[0].replace(/"/g, ''))}</strong></span>
-            <span class="px-2 py-0.5 rounded bg-[var(--v-bg)] border border-[var(--v-border)]">HUD / Body: <strong>${escapeHtml(item.bodyFont.split(',')[0].replace(/"/g, ''))}</strong></span>
-            <span class="px-2 py-0.5 rounded bg-[var(--v-bg)] border border-[var(--v-border)]">Tracking: ${escapeHtml(item.tracking)}</span>
+          <div class="text-[11.5px] font-mono text-[var(--v-muted)]">
+            Display: <strong class="text-[var(--v-fg)]">${escapeHtml(item.displayFont.split(',')[0].replace(/"/g, ''))}</strong> · HUD: <strong class="text-[var(--v-fg)]">${escapeHtml(item.bodyFont.split(',')[0].replace(/"/g, ''))}</strong> · Tracking: ${escapeHtml(item.tracking)}
           </div>
-          <p class="text-xs text-[var(--v-muted)] leading-relaxed">${escapeHtml(item.note)}</p>
+          <p class="text-[13px] text-[var(--v-muted)] leading-relaxed">${escapeHtml(item.note)}</p>
         </div>
 
         <div class="pt-2.5 border-t border-[var(--v-border)] flex items-center justify-between gap-2 flex-wrap">
           <div class="font-palette-slot"></div>
-          <button type="button" class="copy-font-css px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] hover:text-[var(--v-primary)] cursor-pointer transition">
-            ⚡ Copy Font CSS
+          <button type="button" class="copy-font-css card-action-link is-accent">
+            Copy Font CSS
           </button>
         </div>
       </div>
@@ -277,7 +275,7 @@ window.Vault.UI.HudFontsView = (() => {
       const ratio = contrastRatio(activePal[0] || '#000000', activePal[1] || '#FFFFFF');
       const grade = wcagGrade(ratio);
       const badge = card.querySelector('.wcag-badge');
-      badge.className = `wcag-badge px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${grade.cls}`;
+      badge.className = `wcag-badge px-2 py-0.5 rounded-[2px] text-[11px] font-mono font-semibold border ${grade.cls}`;
       badge.textContent = `${ratio.toFixed(1)}:1 ${grade.label}`;
       badge.title = `Độ tương phản chữ chính (${activePal[1]}) trên nền (${activePal[0]}) theo WCAG 2.2`;
     }
@@ -309,7 +307,7 @@ window.Vault.UI.HudFontsView = (() => {
       window.Vault.Storage.save();
       const on = st.fontFavorites.includes(item.id);
       e.currentTarget.textContent = on ? '★' : '☆';
-      e.currentTarget.className = `font-fav-btn px-2 py-1 rounded-lg border text-sm leading-none cursor-pointer transition ${on ? 'bg-amber-400/20 text-amber-500 border-amber-400/50' : 'border-[var(--v-border)] opacity-60 hover:opacity-100'}`;
+      e.currentTarget.className = `font-fav-btn px-2 py-1 rounded-[2px] border border-transparent hover:border-[var(--v-border)] text-[14px] leading-none cursor-pointer transition-colors duration-150 ${on ? 'text-[var(--v-accent)]' : 'text-[var(--v-muted)] hover:text-[var(--v-fg)]'}`;
       window.Vault.Audio.play('chime');
     });
 

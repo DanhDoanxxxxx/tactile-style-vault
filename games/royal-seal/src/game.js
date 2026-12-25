@@ -111,9 +111,15 @@
   ];
 
   const state = {
+    mode: 'story',        // 'story' (6 handcrafted cases) | 'endless' (procedural infinite shift)
     caseIdx: 0,
+    totalHandled: 0,
     score: 0,
     correct: 0,
+    wrong: 0,
+    streak: 0,
+    bestStreak: 0,
+    activeCase: null,
     einkPage: 0,
     einkGhostHtml: '',
     tool: 'loupe',        // 'loupe' | 'scratch' | 'approve' | 'reject'
@@ -145,7 +151,81 @@
     return ctx.createPattern(p, 'repeat');
   }
 
+  // Procedural Endless Shift Dossier Generator (infinite unique inspections!)
+  const ENDLESS_TITLES = [
+    'SẮC LỆNH VẬN CHUYỂN MEN PHÁP LAM CỐ ĐÔ',
+    'GIẤY PHÉP KHAI THÁC HỔ PHÁCH BIỂN BẮC',
+    'CHỨNG THƯ KIỂM ĐỊNH NGỌC OPAL ĐEN',
+    'CHỈ DỤ CẤP PHÁT THÉP DAMASCUS XƯỞNG ĐÚC',
+    'LỆNH LƯU KHO BẢN KHẮC MỘC BẢN EDO',
+    'MẬT THƯ MỞ CỬA BIỂN VỰC HADAL TẦNG 3',
+    'CHỨNG NHẬN THÔNG HÀNH ĐOÀN THÁM HIỂM ĐỒNG THAU'
+  ];
+  const ENDLESS_GUILDS = [
+    'HỘI THƯƠNG THUYỀN HOÀNG GIA',
+    'VIỆN GIẢ KIM TRIỀU ĐÌNH',
+    'XƯỞNG CƠ KHÍ ĐỒNG THAU',
+    'PHÒNG LƯU TRỮ MOKUHANGA',
+    'BỘ MẬT VỤ HOÀNG GIA'
+  ];
+  const ENDLESS_ISSUERS = [
+    'Thượng Thư Trần Minh Khôi',
+    'Học Sĩ Lê Quang Định',
+    'Giám Sát Nguyễn Hải Đăng',
+    'Nghệ Nhân Phạm Vũ Long',
+    'Tổng Quản Hồ Văn Thiện',
+    'Chánh Án Vũ Trọng Kiên'
+  ];
+  const ENDLESS_BODIES = [
+    'Xác nhận miễn thuế vận tải đối với lô vật liệu quang học và giấy thủ công 600gsm chuyển thẳng vào kho lưu trữ trung tâm.',
+    'Cho phép mở niêm phong kiểm định tại chỗ và bàn giao ngay trong đêm cho thuyền trưởng tàu thám hiểm mang lệnh bài đồng.',
+    'Chứng nhận toàn bộ mẫu vật đạt chuẩn vật lý năm 1884, đủ điều kiện đưa vào kho lưu trữ bảo mật Hoàng gia.'
+  ];
+
+  function generateEndlessCase(n) {
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const codeTail = String.fromCharCode(65 + Math.floor(Math.random() * 26)) + (1 + Math.floor(Math.random() * 9));
+    // 45% valid, 55% subtle single-flaw forgery across 4 authentic security layers!
+    const isValid = Math.random() < 0.45;
+    let flaw = 'none';
+    if (!isValid) flaw = pick(['serial', 'crest', 'pos', 'year']);
+
+    const microSerial = flaw === 'serial'
+      ? pick([`FRG-1884-${codeTail}`, `R0Y-1884-${codeTail}`, `ROY-1882-${codeTail}`])
+      : `ROY-1884-${codeTail}`;
+    const crestIntact = flaw !== 'crest';
+    const posThermalReal = flaw !== 'pos';
+    const year = flaw === 'year' ? pick(['NIÊN HIỆU 1883', 'NIÊN HIỆU 1882']) : 'NIÊN HIỆU 1884';
+
+    const clues = {
+      none: 'Mật thư HỢP LỆ 100%: Niên hiệu 1884, seri vi mô ROY-1884 chuẩn, sao ép kim 8 cánh nguyên vẹn và giấy nhiệt POS cháy thật!',
+      serial: `GIẢ MẠO SERI VI MÔ: Dưới kính lúp lộ mã "${microSerial}" (chuẩn Hoàng gia phải đúng ROY-1884-)!`,
+      crest: 'GIẢ MẠO ÉP KIM: Soi kính lúp thấy huy hiệu ngôi sao vàng trên đỉnh bị gãy nứt 7 cánh thay vì 8 cánh kín!',
+      pos: 'BIÊN LAI POS GIẢ: Cào thử không xuất hiện vệt cháy nhiệt leuco (>60°C) — phiếu in trên giấy thường!',
+      year: `SAI NIÊN HIỆU: Đề "${year}" đã hết hạn theo sổ E-Ink (chỉ chấp nhận NIÊN HIỆU 1884)!`
+    };
+
+    return {
+      id: `END-${String(n + 1).padStart(2, '0')}`,
+      title: pick(ENDLESS_TITLES),
+      guild: pick(ENDLESS_GUILDS),
+      issuer: pick(ENDLESS_ISSUERS),
+      year,
+      body: pick(ENDLESS_BODIES),
+      microSerial,
+      crestIntact,
+      posThermalReal,
+      posCode: posThermalReal ? 'POS-OK · 60°C' : 'GIẤY THƯỜNG (KHÔNG CHÁY)',
+      isValid,
+      clue: clues[flaw]
+    };
+  }
+
   function currentCase() {
+    if (state.mode === 'endless') {
+      if (!state.activeCase) state.activeCase = generateEndlessCase(state.caseIdx);
+      return state.activeCase;
+    }
     return CASES[state.caseIdx % CASES.length];
   }
 
@@ -190,13 +270,16 @@
     g.lineWidth = 1;
     g.strokeRect(56, 40, W - 112, H - 80);
 
-    // Metallic Gold Hot-Foil inner filigree frame
+    // Metallic Gold Hot-Foil inner filigree frame — specular glint shifts with Oil Lamp cursor!
+    const lxNorm = Math.max(0.15, Math.min(0.85, state.ptrX / W));
     const foilGrad = g.createLinearGradient(60, 40, W - 60, H - 40);
-    foilGrad.addColorStop(0, '#c69334');
-    foilGrad.addColorStop(0.5, '#fae08c');
-    foilGrad.addColorStop(1, '#b57c24');
+    foilGrad.addColorStop(0, '#a87220');
+    foilGrad.addColorStop(Math.max(0.05, lxNorm - 0.14), '#d29e3d');
+    foilGrad.addColorStop(lxNorm, '#fff1b8');
+    foilGrad.addColorStop(Math.min(0.95, lxNorm + 0.14), '#c48d2d');
+    foilGrad.addColorStop(1, '#8c5d16');
     g.strokeStyle = foilGrad;
-    g.lineWidth = 2.2;
+    g.lineWidth = 2.4;
     g.strokeRect(64, 48, W - 128, H - 96);
 
     // 3. Hot-Foil 8-Point Royal Star Emblem at top center (inspect closely with Loupe for forgery crack!)
@@ -354,9 +437,16 @@
         if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
       }
       g.closePath();
-      const wg = g.createRadialGradient(-10, -10, 4, 0, 0, 42);
-      wg.addColorStop(0, hiCol);
-      wg.addColorStop(0.68, baseCol);
+      // Dynamic oil-lamp specular highlight tracking cursor light direction!
+      const dxL = state.ptrX - ws.x;
+      const dyL = state.ptrY - ws.y;
+      const dL = Math.hypot(dxL, dyL) || 1;
+      const hx = (dxL / dL) * 11;
+      const hy = (dyL / dL) * 11;
+      const wg = g.createRadialGradient(hx, hy, 3, 0, 0, 42);
+      wg.addColorStop(0, '#ffe3d6');
+      wg.addColorStop(0.22, hiCol);
+      wg.addColorStop(0.72, baseCol);
       wg.addColorStop(1, darkCol);
       g.fillStyle = wg;
       g.fill();
@@ -369,12 +459,12 @@
       g.strokeStyle = darkCol;
       g.lineWidth = 3;
       g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 2); g.stroke();
-      g.strokeStyle = 'rgba(255,215,195,0.38)';
-      g.lineWidth = 1.5;
-      g.beginPath(); g.arc(-1, -1, 25, Math.PI * 0.9, Math.PI * 1.75); g.stroke();
+      g.strokeStyle = 'rgba(255,225,200,0.48)';
+      g.lineWidth = 1.6;
+      g.beginPath(); g.arc(hx * 0.14, hy * 0.14, 24.5, Math.atan2(hy, hx) - 0.85, Math.atan2(hy, hx) + 0.85); g.stroke();
 
       g.fillStyle = hiCol;
-      g.font = '700 10px "Cinzel", Georgia, serif';
+      g.font = '700 10px "IBM Plex Mono", monospace';
       g.textAlign = 'center';
       g.fillText(isApp ? '★ DUYỆT ★' : '✕ TỪ CHỐI', 0, 4);
       g.restore();
@@ -385,6 +475,16 @@
     if (!ctx || !canvas) return;
     const c = currentCase();
     drawDecreeScene(ctx, c);
+
+    // Warm Oil-Lamp Desk Illumination following pointer (subtle tactile chiaroscuro)
+    ctx.save();
+    const lamp = ctx.createRadialGradient(state.ptrX, state.ptrY, 24, state.ptrX, state.ptrY, 440);
+    lamp.addColorStop(0, 'rgba(255, 224, 155, 0.11)');
+    lamp.addColorStop(0.45, 'rgba(255, 198, 120, 0.03)');
+    lamp.addColorStop(1, 'rgba(10, 6, 3, 0.34)');
+    ctx.fillStyle = lamp;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
 
     // Optical Brass Magnifying Loupe (1.85x real clipped magnification!)
     if (state.tool === 'loupe') {
@@ -432,9 +532,16 @@
   }
 
   function syncHud() {
-    document.getElementById('rs-case').textContent = `${state.caseIdx + 1}/${CASES.length}`;
-    document.getElementById('rs-score').textContent = String(state.score);
-    document.getElementById('rs-acc').textContent = `${state.correct}/${state.caseIdx + (state.resolved ? 1 : 0)}`;
+    document.getElementById('rs-case').textContent = state.mode === 'endless'
+      ? `CA #${state.caseIdx + 1}`
+      : `${state.caseIdx + 1}/${CASES.length}`;
+    document.getElementById('rs-score').textContent = `${state.score}đ`;
+    document.getElementById('rs-acc').textContent = `${state.correct}/${state.totalHandled}`;
+    const modeBtn = document.getElementById('rs-mode-btn');
+    if (modeBtn) {
+      modeBtn.textContent = state.mode === 'endless' ? '∞ TRỰC CA VÔ TẬN' : '📜 CA CHUẨN (6)';
+      modeBtn.classList.toggle('active', state.mode === 'endless');
+    }
 
     ['loupe', 'scratch', 'approve', 'reject'].forEach((t) => {
       document.getElementById(`tool-${t}`)?.classList.toggle('active', state.tool === t);
@@ -446,36 +553,56 @@
     const c = currentCase();
     state.waxSeal = { x, y, type, scale: 0.25 };
     state.resolved = true;
+    state.totalHandled += 1;
     F.waxStamp();
 
     const userApproved = type === 'approve';
     const ok = userApproved === c.isValid;
+    let deltaText = '';
     if (ok) {
-      state.score += 200;
       state.correct += 1;
+      state.streak += 1;
+      state.bestStreak = Math.max(state.bestStreak, state.streak);
+      const streakBonus = state.streak >= 3 ? 50 : 0;
+      state.score += 200 + streakBonus;
+      deltaText = streakBonus ? `+200đ + thưởng chuỗi ${state.streak} (+50đ)` : '+200đ';
     } else {
-      state.score = Math.max(0, state.score - 80);
+      state.wrong += 1;
+      state.streak = 0;
+      state.score = Math.max(0, state.score - 100);
+      deltaText = 'PHẠT -100đ';
     }
     setTimeout(() => F.verdictChime(ok), 170);
+
+    const isStoryEnd = state.mode === 'story' && state.caseIdx + 1 >= CASES.length;
+    const isEndlessAudit = state.mode === 'endless' && state.totalHandled % 5 === 0;
+    const ledgerNote = (isStoryEnd || isEndlessAudit)
+      ? ` <br/><em>Sổ quyết toán ca: Đúng ${state.correct} · Sai ${state.wrong} · Chuỗi cao nhất ${state.bestStreak} · Thực lĩnh ${state.score}đ.</em>`
+      : '';
 
     const banner = document.getElementById('verdict-banner');
     const txt = document.getElementById('verdict-text');
     const nextBtn = document.getElementById('next-case-btn');
     if (banner && txt && nextBtn) {
       banner.className = `verdict-banner ${ok ? 'ok' : 'bad'}`;
-      txt.innerHTML = `<strong>${ok ? '✓ CHÍNH XÁC (+200)' : '✗ GIÁM ĐỊNH SAI (-80)'}:</strong> ${c.clue}`;
+      txt.innerHTML = `<strong>${ok ? '✓ CHÍNH XÁC' : '✗ GIÁM ĐỊNH SAI'} (${deltaText}):</strong> ${c.clue}${ledgerNote}`;
       nextBtn.style.display = 'inline-block';
-      nextBtn.textContent = state.caseIdx + 1 >= CASES.length ? '↺ CHƠI LẠI CA MỚI' : '📄 HỒ SƠ TIẾP THEO →';
+      nextBtn.textContent = isStoryEnd ? '↺ CHƠI LẠI CA MỚI' : '📄 HỒ SƠ TIẾP THEO →';
     }
     syncHud();
   }
 
-  function loadCase(idx) {
-    state.caseIdx = idx % CASES.length;
-    if (idx === 0) {
+  function loadCase(idx, resetStats = false) {
+    state.caseIdx = state.mode === 'endless' ? idx : idx % CASES.length;
+    if (resetStats) {
       state.score = 0;
       state.correct = 0;
+      state.wrong = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.totalHandled = 0;
     }
+    state.activeCase = state.mode === 'endless' ? generateEndlessCase(state.caseIdx) : null;
     state.scratches = [];
     state.waxSeal = null;
     state.resolved = false;
@@ -486,7 +613,9 @@
     const nextBtn = document.getElementById('next-case-btn');
     if (banner && txt && nextBtn) {
       banner.className = 'verdict-banner';
-      txt.textContent = 'Dùng [1] Kính Lúp soi seri & huy hiệu, [2] Cào thử biên lai POS góc phải, rồi chọn [3]/[4] để đóng dấu sáp!';
+      txt.textContent = state.mode === 'endless'
+        ? 'Trực Ca Vô Tận: Rê đèn dầu soi ánh ép kim, dùng [1] Kính Lúp & [2] Cào giấy nhiệt POS rồi đóng dấu [3]/[4]!'
+        : 'Dùng [1] Kính Lúp soi seri & huy hiệu, [2] Cào thử biên lai POS góc phải, rồi chọn [3]/[4] để đóng dấu sáp!';
       nextBtn.style.display = 'none';
     }
     syncHud();
@@ -553,7 +682,18 @@
     });
 
     document.getElementById('next-case-btn')?.addEventListener('click', () => {
-      loadCase(state.caseIdx + 1 >= CASES.length ? 0 : state.caseIdx + 1);
+      if (state.mode === 'endless') {
+        loadCase(state.caseIdx + 1, false);
+      } else {
+        const restart = state.caseIdx + 1 >= CASES.length;
+        loadCase(restart ? 0 : state.caseIdx + 1, restart);
+      }
+    });
+
+    document.getElementById('rs-mode-btn')?.addEventListener('click', () => {
+      state.mode = state.mode === 'story' ? 'endless' : 'story';
+      F.brassClick();
+      loadCase(0, true);
     });
 
     document.getElementById('rs-mute-btn')?.addEventListener('click', (e) => {
@@ -569,7 +709,7 @@
     });
 
     syncEink();
-    loadCase(0);
+    loadCase(0, true);
     requestAnimationFrame(renderFrame);
   }
 

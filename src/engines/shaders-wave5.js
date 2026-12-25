@@ -1206,5 +1206,16 @@ window.Vault.Engines.ShadersWave5 = (() => {
     }
   }
 
-  return { getStageMarkup, mountAll };
+  function getShaderSource(id) {
+    const map = {
+      dichroic: DICHROIC_FRAG,
+      blackopal: OPAL_FRAG,
+      kineticsand: SAND_FRAG,
+      ukiyoe: UKIYOE_FRAG,
+      glacialice: ICE_FRAG
+    };
+    return map[id] ? { vert: QUAD_VERT, frag: map[id] } : null;
+  }
+
+  return { getStageMarkup, mountAll, getShaderSource };
 })();

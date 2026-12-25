@@ -1218,5 +1218,16 @@ window.Vault.Engines.ShadersWave6 = (() => {
     }
   }
 
-  return { getStageMarkup, mountAll };
+  function getShaderSource(id) {
+    const map = {
+      damascus: DAMASCUS_FRAG,
+      amberresin: AMBER_FRAG,
+      cloisonne: CLOISONNE_FRAG,
+      einkpos: EINK_FRAG,
+      waxseal: WAX_FRAG
+    };
+    return map[id] ? { vert: QUAD_VERT, frag: map[id] } : null;
+  }
+
+  return { getStageMarkup, mountAll, getShaderSource };
 })();

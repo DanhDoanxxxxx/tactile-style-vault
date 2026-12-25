@@ -224,24 +224,24 @@ window.Vault.UI.MixerView = (() => {
       : 'none';
 
     host.innerHTML = `
-      <div class="relative rounded-2xl overflow-hidden border border-[var(--v-border)] min-h-[380px] p-5 sm:p-7 flex flex-col justify-between select-none ${state.fx.grain ? 'paper-grain' : ''}"
+      <div class="relative rounded-[4px] overflow-hidden border border-[var(--v-border)] min-h-[380px] p-5 sm:p-7 flex flex-col justify-between select-none ${state.fx.grain ? 'paper-grain' : ''}"
            style="background: radial-gradient(circle at 50% 28%, color-mix(in srgb, ${surface} 65%, ${bg} 35%) 0%, ${bg} 85%); color:${ink};">
         <div class="absolute inset-0 pointer-events-none" style="background-image:${gridBg}; background-size: 24px 24px;"></div>
         <div class="absolute inset-0 pointer-events-none" style="background-image:${scanBg};"></div>
 
         <!-- Top Diegetic Telemetry -->
         <div class="relative z-10 flex items-center justify-between gap-2 text-[10px] tracking-[0.14em] uppercase opacity-80" style="font-family:${f.bodyFont};">
-          <span class="px-2 py-0.5 rounded border" style="border-color:${ink}33;">${escapeHtml(state.hudLeft)}</span>
-          <span class="px-2 py-0.5 rounded border" style="border-color:${ink}33;">${escapeHtml(state.hudRight)}</span>
+          <span class="px-2 py-0.5 rounded-[2px] border" style="border-color:${ink}33;">${escapeHtml(state.hudLeft)}</span>
+          <span class="px-2 py-0.5 rounded-[2px] border" style="border-color:${ink}33;">${escapeHtml(state.hudRight)}</span>
         </div>
 
         <!-- Center Game Title Card -->
-        <div class="relative z-10 my-auto mx-auto w-full max-w-lg rounded-2xl p-6 text-center transition-all"
+        <div class="relative z-10 my-auto mx-auto w-full max-w-lg rounded-[4px] p-6 text-center transition-all"
              style="background:${state.fx.glass ? `color-mix(in srgb, ${surface} 55%, transparent)` : `color-mix(in srgb, ${surface} 88%, ${bg} 12%)`};
                     border: 1.5px solid ${ink}2A;
                     ${state.fx.glass ? 'backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px);' : ''}
                     box-shadow: 0 18px 40px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.18);">
-          <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.16em] mb-3 border"
+          <div class="inline-block px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.16em] mb-3 border"
                style="border-color:${accent}88; color:${accent}; font-family:${f.bodyFont};">
             #${s.num} ${escapeHtml(s.title.split('(')[0].trim())}
           </div>
@@ -253,13 +253,13 @@ window.Vault.UI.MixerView = (() => {
             ${escapeHtml(state.subtitle)}
           </p>
           <div class="flex items-center justify-center gap-2.5 flex-wrap">
-            <button type="button" class="mx-demo-cta px-5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase shadow-md transition active:translate-y-0.5 cursor-pointer"
+            <button type="button" class="mx-demo-cta px-5 py-2.5 rounded-[3px] text-xs font-bold tracking-wider uppercase shadow-md transition active:translate-y-0.5 cursor-pointer"
                     style="background:${accent}; color:${ctaTextCol}; font-family:${f.bodyFont};">
-              ▶ ${escapeHtml(state.ctaLabel)}
+              ${escapeHtml(state.ctaLabel)}
             </button>
-            <button type="button" class="mx-demo-cta px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase border transition active:translate-y-0.5 cursor-pointer"
+            <button type="button" class="mx-demo-cta px-4 py-2.5 rounded-[3px] text-xs font-semibold tracking-wider uppercase border transition active:translate-y-0.5 cursor-pointer"
                     style="border-color:${ink}44; color:${ink}; font-family:${f.bodyFont};">
-              ⚙ LOADOUT
+              LOADOUT
             </button>
           </div>
         </div>
@@ -267,14 +267,14 @@ window.Vault.UI.MixerView = (() => {
         <!-- Bottom Recipe Metadata -->
         <div class="relative z-10 flex items-center justify-between gap-2 text-[10px] opacity-75 flex-wrap" style="font-family:${f.bodyFont};">
           <span>FONT: ${escapeHtml(f.displayFont.split(',')[0].replace(/"/g, ''))} + ${escapeHtml(f.bodyFont.split(',')[0].replace(/"/g, ''))}</span>
-          <span class="px-2 py-0.5 rounded font-bold border ${grade.cls}">WCAG ${ratio.toFixed(1)}:1 · ${grade.label}</span>
+          <span class="px-2 py-0.5 rounded-[2px] font-bold border ${grade.cls}">WCAG ${ratio.toFixed(1)}:1 · ${grade.label}</span>
         </div>
       </div>`;
 
     host.querySelectorAll('.mx-demo-cta').forEach((b) => {
       b.addEventListener('click', () => {
         window.Vault.Audio.play('chime');
-        showToast('Bấm "⬇ Tải Game Starter (.html)" để lấy mã nguồn hoàn chỉnh chạy ngay!');
+        showToast('Bấm "Tải Game Starter (.html)" để lấy mã nguồn hoàn chỉnh.');
       });
     });
 
@@ -285,8 +285,8 @@ window.Vault.UI.MixerView = (() => {
       swRow.innerHTML = '';
       state.colors.forEach((hex, i) => {
         const lbl = document.createElement('label');
-        lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] text-[11px] font-mono cursor-pointer';
-        lbl.innerHTML = `<input type="color" value="${hex}" class="sr-only" /><span class="w-4 h-4 rounded-full border border-black/25" style="background:${hex}"></span><span>${roles[i]}</span>`;
+        lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[var(--v-border)] bg-[var(--v-bg)] text-[11.5px] font-mono cursor-pointer';
+        lbl.innerHTML = `<input type="color" value="${hex}" class="sr-only" /><span class="w-3.5 h-3.5 rounded-[2px] border border-black/25" style="background:${hex}"></span><span>${roles[i]}</span>`;
         lbl.querySelector('input').addEventListener('input', (e) => {
           state.colors[i] = e.target.value.toUpperCase();
           lbl.querySelector('span').style.background = state.colors[i];
@@ -343,8 +343,8 @@ window.Vault.UI.MixerView = (() => {
         state.fx[k] = !state.fx[k];
         const on = state.fx[k];
         btn.className = on
-          ? 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] cursor-pointer'
-          : 'px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[var(--v-bg)] text-[var(--v-muted)] border border-[var(--v-border)] cursor-pointer';
+          ? 'vault-btn vault-btn-primary text-[12px] font-mono'
+          : 'vault-btn text-[12px] font-mono';
         window.Vault.Audio.play('mech');
         renderPreview();
       });

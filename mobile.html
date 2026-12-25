@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tactile Style Vault — Mobile Lite (52 Mẫu · 30fps)</title>
+  <title>Tactile Style Vault — Mobile Lite (54 Mẫu · 30fps)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="css/tailwind-static.css?v=90" />
   <link rel="stylesheet" href="css/tokens.css?v=85" />
   <link rel="stylesheet" href="css/vault.css?v=85" />
   <style>
@@ -70,7 +70,7 @@
         <input
           id="search-input"
           type="search"
-          placeholder="Tìm trong 52 mẫu (Riso, Opal, Wax...)"
+          placeholder="Tìm trong 54 mẫu (WebGPU, Riso, Opal...)"
           class="vault-input flex-1"
         />
         <button id="m-pause-gpu" type="button" class="vault-btn font-mono text-[12.5px] shrink-0" title="Tạm dừng shader để tiết kiệm pin">
@@ -78,9 +78,9 @@
         </button>
       </div>
       <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" id="filter-bar">
-        <button data-filter="all" class="filter-btn is-active">Tất cả (52)</button>
-        <button data-filter="webgpu" class="filter-btn">GPU (26)</button>
-        <button data-filter="upgraded" class="filter-btn">2026 (32)</button>
+        <button data-filter="all" class="filter-btn is-active">Tất cả (54)</button>
+        <button data-filter="webgpu" class="filter-btn">GPU (28)</button>
+        <button data-filter="upgraded" class="filter-btn">2026 (34)</button>
         <button data-filter="favorites" class="filter-btn">Lưu (<span id="fav-count">0</span>)</button>
         <button data-filter="tactile" class="filter-btn">Thủ công</button>
         <button data-filter="retro" class="filter-btn">Retro</button>
@@ -151,9 +151,10 @@
   <script defer src="src/engines/shaders-wave4.js?v=50"></script>
   <script defer src="src/engines/shaders-wave5.js?v=52"></script>
   <script defer src="src/engines/shaders-wave6.js?v=60"></script>
+  <script defer src="src/engines/shaders-webgpu.js?v=90"></script>
   <script defer src="src/ui/palette-bar.js?v=85"></script>
-  <script defer src="src/ui/exporter.js?v=70"></script>
-  <script defer src="src/ui/styles-view.js?v=85"></script>
+  <script defer src="src/ui/exporter.js?v=90"></script>
+  <script defer src="src/ui/styles-view.js?v=90"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('m-sound-toggle')?.addEventListener('click', (e) => {

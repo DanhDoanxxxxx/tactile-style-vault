@@ -845,6 +845,43 @@ vec3 col = mix(vec3(0.902, 0.886, 0.847), vec3(0.137, 0.145, 0.157), q4bit);`
     recipe: `// Dual-Roughness Shellac Wax SSS + Hot-Foil Cotton Fiber Flattening (85%)
 float fiberAmp = mix(0.18, 0.025, foilMask); // 5-ton heat press flattens cotton rag
 float sss = pow(clamp(dot(V, -normalize(L + N_wax * 0.35)), 0.0, 1.0), 3.0) * 0.85;`
+  },
+  {
+    id: 'webgpu-sand',
+    num: 53,
+    title: 'WebGPU Compute: 32.768 Hạt Cát Động Học (WGSL Compute Pipeline)',
+    cat: 'webgpu',
+    genre: 'Physics Sandbox / Desert Adventure / Interactive Title',
+    upgraded: true,
+    upgradeNote: 'Wave 7 WebGPU 2026: Chạy @compute @workgroup_size(64) trực tiếp trên storage buffer GPU 32.768 hạt thạch anh (tự động fallback khi trình duyệt tắt WebGPU)',
+    keywords: ['WebGPU WGSL Compute Shader', 'Storage Buffer 32K Particles', 'Instanced Microfacet Glint', 'Workgroup Size 64'],
+    desc: 'Mô phỏng trực tiếp 32.768 hạt cát thạch anh ngay trên GPU bằng WGSL Compute Shader (@workgroup_size(64)) không qua CPU vòng lặp. Kéo chuột để khuấy đụn cát hoặc chuyển chế độ Xoáy Không Trọng Lực; tự động nhận diện WebGPU phần cứng và chuyển dự phòng mượt khi trình duyệt chưa bật WebGPU.',
+    pitfall: 'Không cập nhật hàng chục nghìn hạt bằng vòng lặp CPU rồi đẩy lại buffer mỗi khung hình; để toàn bộ vật lý tích phân nằm trong GPU storage buffer.',
+    palette: ['#17130F', '#946E47', '#C8A376', '#E8CE9C', '#FFF5D9'],
+    recipe: `@compute @workgroup_size(64)
+fn cs_main(@builtin(global_invocation_id) gid: vec3<u32>) {
+  var g = grains[gid.x];
+  g.vel.y += -0.42 * u.dt; g.pos += g.vel * u.dt;
+  grains[gid.x] = g;
+}`
+  },
+  {
+    id: 'webgpu-ink',
+    num: 54,
+    title: 'WebGPU Compute: Loang Mực Thủy Mặc Kubelka–Munk (WGSL Ping-Pong)',
+    cat: 'webgpu',
+    genre: 'Calligraphy Game / Eastern Ink Adventure / Painting Tool',
+    upgraded: true,
+    upgradeNote: 'Wave 7 WebGPU 2026: Mô phỏng khuếch tán mao dẫn 256×128 bằng Ping-Pong Storage Buffer trên giấy Washi + Tụ viền đậm (coffee-ring) & hấp thụ trừ sắc Beer–Lambert',
+    keywords: ['WebGPU Ping-Pong Compute', 'Capillary Washi Paper Diffusion', 'Kubelka-Munk Subtractive Ink', 'Coffee-Ring Edge Darkening'],
+    desc: 'Bàn giấy Washi tương tác thời gian thực: bấm giữ và vẽ trực tiếp bằng Mực Tàu Đen, Xanh Phổ Prussian hoặc Chu Sa Đỏ Son. Compute shader WGSL 8×8 mô phỏng mao dẫn theo thớ giấy, tụ viền mực đậm tại ranh giới ướt–khô và pha màu quang học trừ sắc (không bị đục như alpha blend RGB).',
+    pitfall: 'Không trộn màu nước bằng alpha blending RGB tuyến tính vì 2 lớp màu sẽ xỉn bùn; hãy tích lũy mật độ hấp thụ quang học rồi chiếu qua hàm mũ exp(-K * d).',
+    palette: ['#F1EBDF', '#22211F', '#1A4B7A', '#C83728', '#B8AB96'],
+    recipe: `@compute @workgroup_size(8, 8)
+fn cs_diffuse(@builtin(global_invocation_id) gid: vec3<u32>) {
+  let lap = (n + s + e + w) * 0.25 - c;
+  dstBuf[idx] = c + lap * (0.22 * washiFiber(gid.x, gid.y) * wetness);
+}`
   }
 ];
 

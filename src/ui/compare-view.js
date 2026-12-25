@@ -33,46 +33,46 @@ window.Vault.UI.CompareView = (() => {
     const grad = `linear-gradient(135deg, ${pal.slice(0, 4).join(', ')})`;
 
     host.innerHTML = `
-      <div class="rounded-2xl border border-[var(--v-border)] bg-[var(--v-bg)] overflow-hidden flex flex-col h-full">
+      <div class="rounded-[4px] border border-[var(--v-border)] bg-[var(--v-bg)] overflow-hidden flex flex-col h-full">
         <div class="h-24 p-3.5 flex flex-col justify-between relative" style="background:${escapeHtml(grad)}">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/65 text-white">STYLE ${label} · ${s.num ? '#' + s.num : 'CUSTOM'}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/65 text-white uppercase">${escapeHtml(s.cat)}</span>
+            <span class="px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-semibold bg-black/70 text-white">MẪU ${label} · ${s.num ? '#' + s.num : 'CUSTOM'}</span>
+            <span class="px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-semibold bg-black/70 text-white uppercase">${escapeHtml(s.cat)}</span>
           </div>
-          <div class="text-xs font-bold text-white drop-shadow bg-black/45 px-2 py-0.5 rounded-lg w-fit max-w-full truncate">${escapeHtml(s.title)}</div>
+          <div class="text-[13px] font-bold text-white bg-black/60 px-2 py-0.5 rounded-[2px] w-fit max-w-full truncate">${escapeHtml(s.title)}</div>
         </div>
 
-        <div class="p-3.5 space-y-3 text-xs flex-1 flex flex-col justify-between">
+        <div class="p-3.5 space-y-3 text-[12.5px] flex-1 flex flex-col justify-between">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded bg-[var(--v-card)] border border-[var(--v-border)] text-[11px] text-[var(--v-muted)]">${escapeHtml(s.genre || 'Custom')}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${grade.cls}">WCAG ${ratio.toFixed(1)}:1 · ${grade.label}</span>
+              <span class="text-[12px] text-[var(--v-muted)]">${escapeHtml(s.genre || 'Tùy chỉnh')}</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono font-semibold border ${grade.cls}">WCAG ${ratio.toFixed(1)}:1 · ${grade.label}</span>
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap">
               ${pal.map((hex) => `
-                <button type="button" class="cmp-swatch inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--v-card)] border border-[var(--v-border)] text-[10px] font-mono cursor-pointer hover:border-[var(--v-primary)]" data-hex="${escapeHtml(hex)}" title="Copy ${escapeHtml(hex)}">
-                  <span class="w-2.5 h-2.5 rounded-full border border-black/25" style="background:${escapeHtml(hex)}"></span>${escapeHtml(hex)}
+                <button type="button" class="cmp-swatch inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] bg-[var(--v-card)] border border-[var(--v-border)] text-[11px] font-mono cursor-pointer hover:border-[var(--v-accent)]" data-hex="${escapeHtml(hex)}" title="Copy ${escapeHtml(hex)}">
+                  <span class="w-3 h-3 rounded-[2px] border border-black/25" style="background:${escapeHtml(hex)}"></span>${escapeHtml(hex)}
                 </button>`).join('')}
             </div>
 
-            <p class="text-[11px] text-[var(--v-muted)] leading-relaxed">${escapeHtml(s.desc || '')}</p>
+            <p class="text-[12.5px] text-[var(--v-muted)] leading-relaxed">${escapeHtml(s.desc || '')}</p>
 
             ${s.pitfall ? `
-              <div class="p-2 rounded-lg bg-[var(--v-card)] border-l-2 border-[var(--v-accent)] text-[11px] text-[var(--v-muted)]">
-                <strong class="text-[var(--v-fg)]">Bẫy AI Slop:</strong> ${escapeHtml(s.pitfall)}
-              </div>` : ''}
+              <p class="text-[12px] text-[var(--v-muted)] leading-relaxed border-t border-[var(--v-border)] pt-2">
+                <strong class="text-[var(--v-accent)]">Bẫy kỹ thuật:</strong> ${escapeHtml(s.pitfall)}
+              </p>` : ''}
 
-            <div class="flex flex-wrap gap-1">
-              ${(s.keywords || []).map((kw) => `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--v-card)] border border-[var(--v-border)] text-[var(--v-muted)]">${escapeHtml(kw)}</span>`).join('')}
+            <div class="flex flex-wrap gap-x-2 gap-y-1 text-[11px] font-mono text-[var(--v-muted)]">
+              ${(s.keywords || []).map((kw) => `<span>${escapeHtml(kw)}</span>`).join('<span class="opacity-40">·</span>')}
             </div>
 
-            ${s.recipe ? `<pre class="p-2 rounded-lg text-[10px] font-mono bg-[var(--v-code-bg)] text-[var(--v-code-fg)] overflow-x-auto m-0 leading-relaxed">${escapeHtml(s.recipe)}</pre>` : ''}
+            ${s.recipe ? `<pre class="p-2.5 rounded-[3px] text-[11px] font-mono bg-[var(--v-code-bg)] text-[var(--v-code-fg)] border border-[var(--v-border)] overflow-x-auto m-0 leading-relaxed">${escapeHtml(s.recipe)}</pre>` : ''}
           </div>
 
-          <div class="pt-2 border-t border-[var(--v-border)] flex items-center justify-end">
-            <button type="button" class="cmp-export-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 cursor-pointer">
-              ⚡ Export Style ${label}
+          <div class="pt-2.5 border-t border-[var(--v-border)] flex items-center justify-end">
+            <button type="button" class="cmp-export-btn vault-btn vault-btn-primary text-[12px]">
+              Export mẫu ${label}
             </button>
           </div>
         </div>
@@ -168,6 +168,7 @@ ${sB.recipe || '// N/A'}
     render();
     modal.classList.remove('hidden');
     modal.classList.add('flex');
+    try { history.replaceState(null, '', `#compare=${encodeURIComponent(state.idA)},${encodeURIComponent(state.idB)}`); } catch (_) {}
     window.Vault.Audio.play('chime');
   }
 
@@ -176,6 +177,9 @@ ${sB.recipe || '// N/A'}
     if (!modal) return;
     modal.classList.add('hidden');
     modal.classList.remove('flex');
+    if (window.location.hash.startsWith('#compare=')) {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+    }
   }
 
   function bind() {
