@@ -260,7 +260,7 @@ window.Vault.UI.StylesView = (() => {
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <h2 class="text-[15px] font-bold tracking-[-0.015em] leading-snug text-[var(--v-fg)]">${escapeHtml(s.title)}</h2>
-              <div class="text-[12.5px] text-[var(--v-muted)] mt-0.5">${escapeHtml(s.genre || 'Tùy chỉnh')}${s.cat === 'webgpu' ? ' · WebGL2 Shader' : ''}</div>
+              <div class="text-[12.5px] text-[var(--v-muted)] mt-0.5">${escapeHtml(s.genre || 'Tùy chỉnh')}${s.id?.startsWith('webgpu-') ? ' · WebGPU WGSL Compute' : (s.cat === 'webgpu' ? ' · WebGL2 Shader' : '')}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" class="expand-btn px-2 py-1 rounded-[2px] border border-transparent hover:border-[var(--v-border)] text-[13px] leading-none text-[var(--v-muted)] hover:text-[var(--v-fg)] cursor-pointer transition-colors duration-150" title="Phóng to Cinema Inspector">⛶</button>

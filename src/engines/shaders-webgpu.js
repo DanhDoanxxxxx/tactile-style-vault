@@ -14,8 +14,7 @@ window.Vault.Engines.ShadersWebGPU = (() => {
   // --------------------------------------------------------------------------
   // #53 WGSL COMPUTE + RENDER: 32,768 QUARTZ KINETIC SAND GRAINS
   // --------------------------------------------------------------------------
-  const SAND_WGSL = `// WebGPU WGSL Compute + Render Pipeline — 32,768 Quartz Sand Particles
-struct Params {
+  const SAND_COMMON_WGSL = `struct Params {
   dt: f32,
   time: f32,
   ptrX: f32,
@@ -31,15 +30,18 @@ struct Grain {
   vel: vec2<f32>,
 };
 
-@group(0) @binding(0) var<uniform> u: Params;
-@group(0) @binding(1) var<storage, read_write> grains: array<Grain>;
-
 fn hash11(p: f32) -> f32 {
   var x = fract(p * 0.1031);
   x *= x + 33.33;
   x *= x + x;
   return fract(x);
-}
+}`;
+
+  const SAND_COMP_WGSL = `// WebGPU WGSL Compute Stage — 32,768 Quartz Sand Particles
+${SAND_COMMON_WGSL}
+
+@group(0) @binding(0) var<uniform> u: Params;
+@group(0) @binding(1) var<storage, read_write> grains: array<Grain>;
 
 @compute @workgroup_size(64)
 fn cs_main(@builtin(global_invocation_id) gid: vec3<u32>) {
@@ -51,20 +53,21 @@ fn cs_main(@builtin(global_invocation_id) gid: vec3<u32>) {
   // Gravity & subtle wind ripple field (asymmetric dune drift)
   let grav = select(-0.42, 0.0, u.mode > 0.5);
   g.vel.y += grav * u.dt;
-  g.vel.x += sin(g.pos.y * 5.5 + u.time * 1.4 + idf * 0.001) * 0.12 * u.dt;
+  g.vel.x += sin(g.pos.y * 5.5 + u.time * 1.4 + idf * 0.001) * 0.14 * u.dt;
 
   // Interactive pointer force (vortex swirl or magnetic scoop)
   let dp = g.pos - vec2<f32>(u.ptrX, u.ptrY);
   let d2 = dot(dp, dp) + 0.006;
   let reach = select(0.18, 0.36, u.ptrDown > 0.5);
   if (d2 < reach) {
-    let f = (1.0 - d2 / reach) * select(1.4, 3.6, u.ptrDown > 0.5);
-    let tang = vec2<f32>(-dp.y, dp.x) * (1.0 / sqrt(d2));
-    let rad = dp * (1.0 / sqrt(d2));
+    let f = (1.0 - d2 / reach) * select(1.4, 3.8, u.ptrDown > 0.5);
+    let invD = 1.0 / sqrt(d2);
+    let tang = vec2<f32>(-dp.y, dp.x) * invD;
+    let rad = dp * invD;
     if (u.mode > 0.5) {
       g.vel += (tang * 2.2 - rad * 0.45) * f * u.dt;
     } else {
-      g.vel += (rad * 1.6 + vec2<f32>(0.0, 0.85)) * f * u.dt;
+      g.vel += (rad * 1.6 + vec2<f32>(0.0, 0.9)) * f * u.dt;
     }
   }
 
@@ -73,18 +76,24 @@ fn cs_main(@builtin(global_invocation_id) gid: vec3<u32>) {
   g.pos += g.vel * u.dt;
 
   // Dune bed floor with repose-angle height profile
-  let bedY = -0.82 + 0.16 * sin(g.pos.x * 2.8 + 0.5) + 0.07 * sin(g.pos.x * 7.2);
+  let bedY = -0.82 + 0.18 * sin(g.pos.x * 2.8 + 0.5) + 0.08 * sin(g.pos.x * 7.2);
   if (g.pos.y < bedY) {
-    g.pos.y = bedY + hash11(idf + u.time) * 0.015;
-    g.vel.y = abs(g.vel.y) * 0.12;
-    g.vel.x *= 0.72;
+    g.pos.y = bedY + hash11(idf + u.time) * 0.03;
+    g.vel.y = abs(g.vel.y) * 0.14;
+    g.vel.x *= 0.76;
   }
   if (g.pos.x < -0.98) { g.pos.x = 0.96; }
   if (g.pos.x > 0.98) { g.pos.x = -0.96; }
   if (g.pos.y > 0.96) { g.pos.y = 0.96; g.vel.y *= -0.3; }
 
   grains[i] = g;
-}
+}`;
+
+  const SAND_REND_WGSL = `// WebGPU WGSL Render Stage — Instanced Quartz Glint Grains
+${SAND_COMMON_WGSL}
+
+@group(0) @binding(0) var<uniform> u: Params;
+@group(0) @binding(1) var<storage, read> grains: array<Grain>;
 
 struct VsOut {
   @builtin(position) pos: vec4<f32>,
@@ -94,19 +103,19 @@ struct VsOut {
 @vertex
 fn vs_main(@builtin(vertex_index) vIdx: u32, @builtin(instance_index) iIdx: u32) -> VsOut {
   let g = grains[iIdx];
-  let quad = array<vec2<f32>, 6>(
+  var quad = array<vec2<f32>, 6>(
     vec2<f32>(-1.0, -1.0), vec2<f32>(1.0, -1.0), vec2<f32>(-1.0, 1.0),
     vec2<f32>(-1.0, 1.0),  vec2<f32>(1.0, -1.0), vec2<f32>(1.0, 1.0)
   );
-  let r = 0.0052;
+  let r = 0.0085;
   let off = quad[vIdx] * vec2<f32>(r / max(0.5, u.aspect), r);
 
   // Quartz microfacet glint based on grain velocity + deterministic seed
   let seed = hash11(f32(iIdx) * 1.13);
   let spd = clamp(length(g.vel) * 1.4, 0.0, 1.0);
-  let glint = pow(max(0.0, sin(seed * 62.8 + u.time * 3.0 + g.pos.x * 8.0)), 18.0);
-  let baseSand = mix(vec3<f32>(0.58, 0.43, 0.28), vec3<f32>(0.88, 0.75, 0.56), seed);
-  let col = baseSand * (0.78 + 0.35 * spd) + vec3<f32>(1.0, 0.96, 0.85) * glint * 0.95;
+  let glint = pow(max(0.0, sin(seed * 62.8 + u.time * 3.0 + g.pos.x * 8.0)), 14.0);
+  let baseSand = mix(vec3<f32>(0.62, 0.45, 0.28), vec3<f32>(0.93, 0.80, 0.58), seed);
+  let col = baseSand * (0.82 + 0.35 * spd) + vec3<f32>(1.0, 0.97, 0.86) * glint * 0.95;
 
   var out: VsOut;
   out.pos = vec4<f32>(g.pos + off, 0.0, 1.0);
@@ -118,6 +127,8 @@ fn vs_main(@builtin(vertex_index) vIdx: u32, @builtin(instance_index) iIdx: u32)
 fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
   return vec4<f32>(in.color, 1.0);
 }`;
+
+  const SAND_WGSL = `${SAND_COMP_WGSL}\n\n${SAND_REND_WGSL}`;
 
   // --------------------------------------------------------------------------
   // #54 WGSL COMPUTE + RENDER: KUBELKA-MUNK SUMI-E INK DIFFUSION (PING-PONG)
@@ -429,11 +440,9 @@ fn fs_render(in: VsOut) -> @location(0) vec4<f32> {
       });
       const uArr = new Float32Array(8);
 
-      const compMod = device.createShaderModule({ code: SAND_WGSL });
-      const rendMod = device.createShaderModule({
-        code: SAND_WGSL.replace('var<storage, read_write> grains', 'var<storage, read> grains')
-          .replace(/@compute[\s\S]*?struct VsOut/, 'struct VsOut')
-      });
+      device.pushErrorScope('validation');
+      const compMod = device.createShaderModule({ code: SAND_COMP_WGSL });
+      const rendMod = device.createShaderModule({ code: SAND_REND_WGSL });
       const compBgl = device.createBindGroupLayout({
         entries: [
           { binding: 0, visibility: GPUShaderStage.COMPUTE, buffer: { type: 'uniform' } },
@@ -471,6 +480,11 @@ fn fs_render(in: VsOut) -> @location(0) vec4<f32> {
           { binding: 1, resource: { buffer: grainBuf } }
         ]
       });
+      const valErr = await device.popErrorScope();
+      if (valErr) {
+        console.warn('[WebGPU Sand] Validation fallback:', valErr.message);
+        return mountSandFallback(canvas, st, badgeEl);
+      }
 
       if (badgeEl) badgeEl.textContent = 'WGSL COMPUTE · 32,768 HẠT · Kéo khuấy cát';
 
