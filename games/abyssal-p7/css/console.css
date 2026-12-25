@@ -1,0 +1,535 @@
+/* ============================================================================
+   ABYSSAL P7 — Armored Bathyscaphe MK-VII Diegetic Console Styles
+   Dieter Rams / Teenage Engineering Graphite Chassis (4px Grid) + P3 Amber CRT
+   ============================================================================ */
+:root {
+  --chassis-bg: #0c0e12;
+  --chassis-top: #1d2128;
+  --chassis-bot: #12151a;
+  --chassis-border: #2c323d;
+  --recess-bg: #090b0e;
+  --amber: #ffb000;
+  --amber-dim: rgba(255, 176, 0, 0.42);
+  --p7-green: #c2f047;
+  --p7-blue: #9ee0ff;
+  --bio-cyan: #00c8ff;
+  --bio-gfp: #2ef5ae;
+  --flir-hot: #feb400;
+  --danger: #ff4228;
+  --ink: #e4e1d8;
+  --muted: #8a909c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: radial-gradient(circle at 50% 25%, #161b23 0%, #07090c 85%);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.console-shell {
+  width: min(1180px, 96vw);
+  margin: 14px auto;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, var(--chassis-top) 0%, var(--chassis-bot) 100%);
+  border: 1.5px solid var(--chassis-border);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.10),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.7),
+    0 28px 80px rgba(0, 0, 0, 0.75);
+  position: relative;
+}
+
+/* Machined Corner Screws */
+.screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #636b78, #232830);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.screw::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 4.5px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.75);
+  transform: rotate(-28deg);
+}
+.screw.tl { top: 10px; left: 10px; }
+.screw.tr { top: 10px; right: 10px; }
+.screw.bl { bottom: 10px; left: 10px; }
+.screw.br { bottom: 10px; right: 10px; }
+
+/* Top Industrial Header Strip */
+.deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 12px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.led-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--p7-green);
+  box-shadow: 0 0 10px var(--p7-green);
+  animation: ledPulse 2.4s ease-in-out infinite;
+}
+@keyframes ledPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.brand-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3f0e6;
+}
+.serial-tag {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--recess-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.amber-readouts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.crt-chip {
+  background: #120c04;
+  border: 1px solid rgba(255, 176, 0, 0.35);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 176, 0, 0.45);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.crt-chip strong {
+  color: #ffe299;
+}
+
+/* Main Console Grid: Armored Viewport + Side Telemetry Deck */
+.console-body {
+  display: grid;
+  grid-template-columns: 1fr 272px;
+  gap: 14px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+@media (max-width: 920px) {
+  .console-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Armored Optical Viewport */
+.viewport-bezel {
+  position: relative;
+  border-radius: 16px;
+  padding: 8px;
+  background: #07090c;
+  border: 2px solid #2b323f;
+  box-shadow:
+    inset 0 6px 18px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.viewport-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #02060c;
+  cursor: crosshair;
+}
+#gl-viewport {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Diegetic Reticle & Overlay Badges inside Viewport */
+.vp-hud-top {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.vp-pill {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(5, 8, 13, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e6eef8;
+}
+.vp-alert {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(12, 6, 4, 0.85);
+  border: 1px solid rgba(255, 176, 0, 0.5);
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+.vp-alert.show {
+  opacity: 1;
+}
+
+/* Start / Briefing / End Overlay inside Viewport */
+.vp-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: radial-gradient(circle at 50% 42%, rgba(7, 16, 26, 0.88) 0%, rgba(3, 6, 11, 0.96) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+.vp-overlay.hidden {
+  display: none;
+}
+.briefing-box {
+  max-width: 520px;
+  background: rgba(16, 20, 27, 0.94);
+  border: 1.5px solid rgba(158, 224, 255, 0.35);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  space-y: 12px;
+}
+.briefing-kicker {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--p7-green);
+  border: 1px solid rgba(194, 240, 71, 0.4);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.briefing-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f4f7fb;
+  margin-bottom: 8px;
+}
+.briefing-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #b4becb;
+  margin-bottom: 14px;
+}
+.sensor-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+.legend-item {
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(6, 9, 14, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10px;
+  line-height: 1.45;
+  color: #c2cbd6;
+}
+.legend-item b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10.5px;
+}
+
+/* Tactile Physical Buttons */
+.hw-btn {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #313742 0%, #1d2128 100%);
+  color: #e8e5dc;
+  box-shadow: 0 3px 0 #0a0c10, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, border-color 0.15s ease;
+}
+.hw-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0a0c10;
+}
+.hw-btn.primary {
+  background: linear-gradient(180deg, #ff7020 0%, #d84a00 100%);
+  color: #fff;
+  border-color: rgba(255, 190, 140, 0.45);
+  box-shadow: 0 4px 0 #6e2200, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  padding: 11px 24px;
+  font-size: 12px;
+}
+.hw-btn.primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #6e2200;
+}
+
+/* Sensor Mode Switch Active States */
+.sensor-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+}
+.sensor-btn.active-sonar {
+  border-color: var(--p7-green);
+  background: linear-gradient(180deg, #213018 0%, #131c0e 100%);
+  color: var(--p7-green);
+  box-shadow: inset 0 0 12px rgba(194, 240, 71, 0.18), 0 2px 0 #090d07;
+}
+.sensor-btn.active-flir {
+  border-color: var(--flir-hot);
+  background: linear-gradient(180deg, #351d0b 0%, #1d0e06 100%);
+  color: #ffd066;
+  box-shadow: inset 0 0 12px rgba(254, 180, 0, 0.2), 0 2px 0 #0d0704;
+}
+.sensor-btn.active-biolum {
+  border-color: var(--bio-cyan);
+  background: linear-gradient(180deg, #0b2b3b 0%, #071924 100%);
+  color: #8be7ff;
+  box-shadow: inset 0 0 12px rgba(0, 200, 255, 0.2), 0 2px 0 #040d14;
+}
+
+/* Right Side Tactical Instrument Panel */
+.side-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.module-box {
+  background: var(--recess-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+.mod-label {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Hull Armored Rivets */
+.hull-pips {
+  display: flex;
+  gap: 6px;
+}
+.hull-pip {
+  flex: 1;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #36d688 0%, #1b8c54 100%);
+  box-shadow: 0 0 8px rgba(54, 214, 136, 0.45);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.hull-pip.lost {
+  background: #231819;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* Analog Bar Meters */
+.meter-track {
+  height: 10px;
+  border-radius: 4px;
+  background: #141820;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.08s linear;
+}
+.meter-fill.noise {
+  background: linear-gradient(90deg, #4ade80 0%, #ffb000 60%, #ff3b28 100%);
+}
+.meter-fill.harvest {
+  background: linear-gradient(90deg, #00c8ff 0%, #2ef5ae 100%);
+}
+
+/* Bottom Keycap Legend */
+.deck-footer {
+  margin-top: 10px;
+  padding: 8px 10px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #1b2029;
+  border: 1px solid #353e4e;
+  color: #e4e1d8;
+  font-size: 10px;
+}
+.speaker-grille {
+  width: 68px;
+  height: 16px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1.2px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+
+/* v2.0 Diegetic Mini-Map Scope, Upgrade Bay & Comms Codex */
+.minimap-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#minimap-canvas {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #050b07;
+  border: 2px solid rgba(194, 240, 71, 0.35);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.9), 0 0 10px rgba(194, 240, 71, 0.12);
+  flex-shrink: 0;
+}
+.codex-box {
+  flex: 1;
+  min-width: 0;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--amber);
+  background: #120c04;
+  border: 1px solid rgba(255, 176, 0, 0.3);
+  border-radius: 7px;
+  padding: 6px 8px;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mod-badges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.mod-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(46, 245, 174, 0.14);
+  color: #2ef5ae;
+  border: 1px solid rgba(46, 245, 174, 0.45);
+}
+.upgrade-bay {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0 4px;
+  text-align: left;
+}
+.upgrade-bay.show {
+  display: grid;
+}
+.upg-card {
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1b222c 0%, #10151c 100%);
+  border: 1.5px solid rgba(158, 224, 255, 0.28);
+  color: #e6eef8;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+  text-align: left;
+}
+.upg-card:hover {
+  border-color: var(--p7-green);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(194, 240, 71, 0.15);
+}
+.upg-card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.upg-card b {
+  display: block;
+  font-size: 11px;
+  color: #fff;
+  margin: 4px 0 3px;
+}
+.upg-card span {
+  display: block;
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: #a9b5c4;
+}

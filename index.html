@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactile Style Vault — 52 Phong Cách Game, 26 GPU Shaders &amp; HUD Typography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&family=VT323&display=swap" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="css/tokens.css?v=50" />
+  <link rel="stylesheet" href="css/vault.css?v=50" />
+</head>
+<body class="auto-theme antialiased">
+  <!-- Shared SVG Filters: #8 Liquid Glass Lens + #11 Watercolor Paper Bleed -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="hud-lens-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="hud-disp-map" href="" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="watercolor-bleed" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
+    <!-- Top Studio Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-[var(--v-border)]">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Tactile Style Vault</h1>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold badge-upgraded">52 STYLES · 26 GPU SHADERS · 8 HUD FONTS</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--v-muted)] mt-1">
+          Dự án sưu tầm <strong class="text-[var(--v-fg)]">52 phong cách mỹ thuật, 26 GPU shaders chuẩn vật lý, 8 bộ chữ HUD &amp; Godot 4 / TSL Exporter</strong> — Cinema Inspector chụp PNG, đóng băng shader và xuất code trực tiếp.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="compare-open-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition cursor-pointer">
+          ⚖ So sánh A/B
+        </button>
+        <button id="add-item-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 transition cursor-pointer">
+          + Thêm Style Mới
+        </button>
+        <button id="export-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] hover:opacity-85 transition cursor-pointer">
+          Xuất JSON
+        </button>
+        <label class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] hover:opacity-85 transition cursor-pointer">
+          Nhập JSON
+          <input id="import-input" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="sound-toggle" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] hover:opacity-85 transition cursor-pointer">
+          🔊 Âm thanh
+        </button>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] hover:opacity-85 transition cursor-pointer">
+          🌓 Giao diện
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2 rounded-xl text-xs font-semibold bg-[#1B365D] text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <!-- Primary Workspace Switcher (Styles Vault | Game HUD Typography | Game Feel Sandbox) -->
+    <nav class="flex items-center gap-2 p-1.5 rounded-2xl bg-[var(--v-surface)] border border-[var(--v-border)] w-fit flex-wrap" aria-label="Chuyển mục chính">
+      <button data-section="styles" type="button" class="section-tab px-4 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shadow-sm transition cursor-pointer">
+        🎨 Kho Style &amp; GPU Shaders (52)
+      </button>
+      <button data-section="fonts" type="button" class="section-tab px-4 py-2 rounded-xl text-xs font-semibold text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer">
+        🔤 Game HUD Typography Lab (8)
+      </button>
+      <button data-section="sandbox" type="button" class="section-tab px-4 py-2 rounded-xl text-xs font-semibold text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer">
+        🎮 Game Feel Sandbox (10 Skin)
+      </button>
+      <button data-section="mixer" type="button" class="section-tab px-4 py-2 rounded-xl text-xs font-semibold text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer">
+        🧪 Style Mixer (Xuất Game HTML)
+      </button>
+      <button data-section="foley" type="button" class="section-tab px-4 py-2 rounded-xl text-xs font-semibold text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer">
+        🔊 Foley Audio &amp; Spring Lab
+      </button>
+      <button data-section="abyssal" type="button" class="section-tab px-4 py-2 rounded-xl text-xs font-semibold text-cyan-600 dark:text-cyan-300 hover:text-[var(--v-fg)] transition cursor-pointer">
+        🚤 ABYSSAL P7 (Game Thật)
+      </button>
+    </nav>
+
+    <!-- Styles Vault Filter Bar & Grid -->
+    <section id="view-styles" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="filter-bar">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shrink-0 cursor-pointer">Tất cả (52)</button>
+          <button data-filter="webgpu" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--v-card)] border border-cyan-500/50 text-cyan-600 dark:text-cyan-300 shrink-0 cursor-pointer">🧊 3D Shader / WebGPU (26)</button>
+          <button data-filter="upgraded" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] shrink-0 cursor-pointer">✨ Nâng cấp 2026 (32)</button>
+          <button data-filter="favorites" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] shrink-0 cursor-pointer">★ Yêu thích (<span id="fav-count">0</span>)</button>
+          <button data-filter="tactile" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] shrink-0 cursor-pointer">Thủ công &amp; Vật liệu</button>
+          <button data-filter="retro" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] shrink-0 cursor-pointer">Cơ khí &amp; Retro</button>
+          <button data-filter="graphic" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] shrink-0 cursor-pointer">Đồ họa &amp; Quang học</button>
+          <button data-filter="25d" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] shrink-0 cursor-pointer">2.5D &amp; Chiều sâu</button>
+        </div>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Tìm style, từ khóa (Riso, FLIR, Voronoi...)"
+          class="w-full sm:w-64 px-3.5 py-1.5 rounded-full text-xs bg-[var(--v-card)] border border-[var(--v-border)] focus:outline-none focus:ring-2 focus:ring-[var(--v-accent)]"
+        />
+      </div>
+
+      <div id="style-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Redesigned Game HUD Typography Lab -->
+    <section id="view-fonts" class="hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] flex flex-col lg:flex-row lg:items-end gap-3 shadow-sm">
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="hud-live-title" class="block text-[11px] font-mono uppercase tracking-wider text-[var(--v-muted)] mb-1">Thử tên Game / Tiêu đề HUD (cập nhật cả 8 mockup)</label>
+            <input id="hud-live-title" type="text" placeholder="VD: Bến Cảng Sương Mù · CHRONO 88..." class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--v-bg)] border border-[var(--v-border)] focus:outline-none focus:ring-2 focus:ring-[var(--v-accent)]" />
+          </div>
+          <div>
+            <label for="hud-live-sub" class="block text-[11px] font-mono uppercase tracking-wider text-[var(--v-muted)] mb-1">Dòng phụ / Thông số Telemetry</label>
+            <input id="hud-live-sub" type="text" placeholder="VD: HP 92/100 · KHU VỰC 04 · ĐÈN DẦU BẬT" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--v-bg)] border border-[var(--v-border)] focus:outline-none focus:ring-2 focus:ring-[var(--v-accent)]" />
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-36">
+            <div class="flex items-center justify-between text-[11px] font-mono text-[var(--v-muted)] mb-1">
+              <span>Cỡ chữ</span>
+              <span id="hud-scale-val" class="font-bold text-[var(--v-fg)]">1.00×</span>
+            </div>
+            <input id="hud-scale-range" type="range" min="0.85" max="1.25" step="0.05" value="1" class="w-full accent-[var(--v-accent)] cursor-pointer" />
+          </div>
+          <button id="hud-reset-text" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-[var(--v-bg)] border border-[var(--v-border)] hover:text-[var(--v-fg)] cursor-pointer">
+            ↺ Mẫu gốc
+          </button>
+        </div>
+      </div>
+
+      <div id="hud-fonts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Tab 3: Live Playable Game Feel Sandbox (6 Hot-Swappable Vault Skins) -->
+    <section id="view-sandbox" class="hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] space-y-3 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">🎮 Tactile Orbit — Game Feel &amp; Art Direction Live Sandbox</h2>
+            <p id="sb-skin-desc" class="text-xs text-[var(--v-muted)] mt-0.5">Đổi nóng toàn bộ 6 phong cách mỹ thuật ngay khi đang chơi để cảm nhận sức nặng của chất liệu, Diegetic UI và Game Juice.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-mono shrink-0">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]">ĐIỂM: <strong id="sb-score">0</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]">COMBO: <strong id="sb-combo">×1</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]">KỶ LỤC: <strong id="sb-best">0</strong></span>
+            <button id="sb-restart-btn" type="button" class="px-3 py-1 rounded-lg font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] cursor-pointer">↺ Chơi lại</button>
+          </div>
+        </div>
+
+        <div id="sb-skins-bar" class="flex items-center gap-1.5 flex-wrap"></div>
+
+        <div class="rounded-2xl overflow-hidden border border-[var(--v-border)] shadow-inner bg-black">
+          <canvas id="sandbox-canvas" width="840" height="420" class="w-full h-auto block touch-none cursor-crosshair"></canvas>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-mono text-[var(--v-muted)] mr-1">CÔNG TẮC GAME JUICE:</span>
+            <button data-juice="hitStop" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40 cursor-pointer">Hit-Stop 45ms</button>
+            <button data-juice="shake" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40 cursor-pointer">Screenshake + Squash</button>
+            <button data-juice="particles" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40 cursor-pointer">Hạt &amp; Vệt lưu ảnh</button>
+            <button data-juice="sfx" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40 cursor-pointer">Âm thanh vật liệu</button>
+          </div>
+          <span class="text-[11px] text-[var(--v-muted)]">Diegetic UI: 3 hạt xoay quanh tâm = Máu · Vòng sạc = Xung từ trường (Click / Space)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Style Mixer & 1-File Game Starter HTML Generator -->
+    <section id="view-mixer" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Mixer Controls -->
+        <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] space-y-3.5 shadow-sm text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">🧪 Style Mixer &amp; Game Starter</h2>
+              <p class="text-[11px] text-[var(--v-muted)]">Ghép 1 trong 52 Style + 1 trong 8 bộ chữ HUD → tải file <code>.html</code> game chạy độc lập.</p>
+            </div>
+            <button id="mx-random-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer shrink-0">
+              🎲 Trộn ngẫu nhiên
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label for="mx-style-sel" class="block font-semibold mb-1">1. Chọn Phong cách Mỹ thuật (52 Style)</label>
+              <select id="mx-style-sel" class="w-full px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)] cursor-pointer"></select>
+            </div>
+            <div>
+              <label for="mx-font-sel" class="block font-semibold mb-1">2. Chọn Bộ chữ HUD (8 Font Pairing)</label>
+              <select id="mx-font-sel" class="w-full px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)] cursor-pointer"></select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="mx-title-in" class="block font-semibold mb-1">Tên Game</label>
+                <input id="mx-title-in" type="text" value="AETHER CHRONICLE" class="w-full px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)]" />
+              </div>
+              <div>
+                <label for="mx-cta-in" class="block font-semibold mb-1">Nút bắt đầu</label>
+                <input id="mx-cta-in" type="text" value="BẮT ĐẦU HÀNH TRÌNH" class="w-full px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)]" />
+              </div>
+            </div>
+            <div>
+              <label for="mx-sub-in" class="block font-semibold mb-1">Dòng mô tả / Chương truyện</label>
+              <input id="mx-sub-in" type="text" value="Chương I · Thành phố Thiên cầu Đồng thau" class="w-full px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)]" />
+            </div>
+          </div>
+
+          <div>
+            <div class="font-semibold mb-1.5">3. Tinh chỉnh 4 lớp màu trực tiếp</div>
+            <div id="mx-swatches" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+
+          <div>
+            <div class="font-semibold mb-1.5">4. Lớp hiệu ứng bề mặt</div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button data-mx-fx="grain" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] cursor-pointer">Paper Grain</button>
+              <button data-mx-fx="grid" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] cursor-pointer">Swiss 24px Grid</button>
+              <button data-mx-fx="scanlines" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[var(--v-bg)] text-[var(--v-muted)] border border-[var(--v-border)] cursor-pointer">CRT Scanlines</button>
+              <button data-mx-fx="glass" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[var(--v-bg)] text-[var(--v-muted)] border border-[var(--v-border)] cursor-pointer">Liquid Glass HUD</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-[var(--v-border)] flex-wrap">
+            <button id="mx-download-html" type="button" class="flex-1 px-4 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 cursor-pointer transition">
+              ⬇ Tải Game Starter (.html)
+            </button>
+            <button id="mx-copy-html" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer transition">
+              📋 Copy HTML
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Game Title Screen Preview -->
+        <div class="lg:col-span-7 space-y-2">
+          <div id="mx-preview-host"></div>
+          <p class="text-[11px] text-[var(--v-muted)] text-center">
+            File <code>.html</code> xuất ra có sẵn Google Fonts, CSS Tokens, màn hình Title tương tác và vòng lặp Canvas 60fps để bạn cắm cơ chế game vào ngay.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Procedural Material Foley Audio & Second-Order Spring Physics Lab -->
+    <section id="view-foley" class="hidden space-y-5">
+      <!-- Part A: 8 Procedural WebAudio Material Foley Pads + Live Oscilloscope -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] space-y-4 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">🔊 Procedural Material Foley Lab (WebAudio 100% — 0 File MP3)</h2>
+            <p class="text-xs text-[var(--v-muted)] mt-0.5">Tổng hợp âm thanh vật lý theo thời gian thực (Modal Synthesis &amp; Filtered Noise). Bấm gõ từng chất liệu rồi Copy thẳng hàm JS vào game.</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs shrink-0 flex-wrap">
+            <label class="flex items-center gap-2 font-mono">
+              <span class="text-[var(--v-muted)]">Cao độ:</span>
+              <input id="foley-pitch" type="range" min="0.6" max="1.6" step="0.05" value="1" class="w-24 accent-[var(--v-accent)] cursor-pointer" />
+              <span id="foley-pitch-val" class="font-bold w-10">1.00×</span>
+            </label>
+            <label class="flex items-center gap-2 font-mono">
+              <span class="text-[var(--v-muted)]">Độ vang:</span>
+              <input id="foley-decay" type="range" min="0.5" max="2.0" step="0.05" value="1" class="w-24 accent-[var(--v-accent)] cursor-pointer" />
+              <span id="foley-decay-val" class="font-bold w-10">1.00×</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-[var(--v-border)] bg-[#0D1117]">
+          <canvas id="foley-osc-canvas" width="960" height="72" class="w-full h-[72px] block"></canvas>
+        </div>
+
+        <div id="foley-pads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Part B: Second-Order Dynamics Spring Motion Lab (f, zeta, r) -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] space-y-4 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">🌀 Second-Order Dynamics Spring Lab (Chuẩn t3ssel8r: f, ζ, r)</h2>
+            <p class="text-xs text-[var(--v-muted)] mt-0.5">Tinh chỉnh sức nặng, độ nảy và độ lấy đà Pixar cho nút bấm, thẻ bài &amp; camera game — xuất trực tiếp ra ES6 Class hoặc CSS <code>linear()</code>.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button id="sp-copy-js" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 cursor-pointer transition">📋 Copy JS Class</button>
+            <button id="sp-copy-css" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer transition">📋 Copy CSS linear()</button>
+          </div>
+        </div>
+
+        <div id="spring-presets-bar" class="flex items-center gap-1.5 flex-wrap"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-4 space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)] space-y-2.5">
+              <div>
+                <div class="flex justify-between font-mono mb-1"><span>Tần số f (Nhanh / Nặng)</span><strong id="sp-val-f">2.40 Hz</strong></div>
+                <input id="sp-range-f" type="range" min="0.5" max="6.0" step="0.05" value="2.4" class="w-full accent-[var(--v-accent)] cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-mono mb-1"><span>Tắt dần ζ (&lt;1 Nảy · ≥1 Đầm)</span><strong id="sp-val-z">0.35</strong></div>
+                <input id="sp-range-z" type="range" min="0.08" max="1.6" step="0.02" value="0.35" class="w-full accent-[var(--v-accent)] cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-mono mb-1"><span>Khởi phát r (&lt;0 Lấy đà · &gt;1 Vọt)</span><strong id="sp-val-r">-1.40</strong></div>
+                <input id="sp-range-r" type="range" min="-2.0" max="3.0" step="0.1" value="-1.4" class="w-full accent-[var(--v-accent)] cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)] text-center space-y-2">
+              <div class="text-[11px] font-mono text-[var(--v-muted)]">CẢM NHẬN ĐỘ NẢY TRÊN NÚT UI THẬT</div>
+              <button id="spring-test-btn" type="button" class="px-6 py-3 rounded-2xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shadow-lg cursor-pointer select-none">
+                ⚡ NHẤN GIỮ &amp; THẢ NÚT NÀY
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-[var(--v-border)] bg-[#0F131A]">
+            <canvas id="spring-arena-canvas" width="760" height="260" class="w-full h-auto block touch-none cursor-crosshair"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: Flagship Showcase Game — ABYSSAL P7 (Lazy-loaded iframe + Fullscreen Launcher) -->
+    <section id="view-abyssal" class="hidden space-y-3">
+      <div class="p-4 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base font-bold">🚤 ABYSSAL P7 — Tàu Ngầm Biển Sâu (Showcase Game Hoàn Chỉnh)</h2>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40">SONAR P7 · FLIR LWIR · BIOLUMINESCENCE</span>
+          </div>
+          <p class="text-xs text-[var(--v-muted)] mt-0.5">
+            Game sinh tồn 3 tầng vực sâu dựng trực tiếp từ shader &amp; Foley WebAudio của Tactile Style Vault. Bấm vào cửa sổ tàu để điều khiển <strong>WASD</strong> / <strong>1·2·3</strong> / <strong>SPACE</strong> / <strong>F</strong> / <strong>N</strong>.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="games/abyssal-p7/index.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 transition no-underline">
+            ↗ Mở Toàn Màn Hình
+          </a>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-[var(--v-border)] bg-[#07090C] shadow-xl">
+        <iframe id="abyssal-frame" data-src="games/abyssal-p7/index.html" title="ABYSSAL P7 — Tàu Ngầm Biển Sâu" class="w-full h-[690px] block border-0"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <!-- Cinema Inspector Fullscreen Backdrop + Floating Pro Control Bar -->
+  <div id="inspector-backdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden"></div>
+  <div id="inspector-bar" class="fixed top-3 left-1/2 -translate-x-1/2 z-[70] hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#11151E]/95 text-white border border-white/20 shadow-2xl text-xs max-w-[96vw] flex-nowrap overflow-x-auto">
+    <button id="insp-prev-btn" type="button" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 font-mono shrink-0 cursor-pointer" title="Style trước (←)">←</button>
+    <span id="insp-label" class="px-2 font-semibold truncate max-w-[160px] sm:max-w-[260px] lg:max-w-[360px] whitespace-nowrap">Cinema Inspector</span>
+    <button id="insp-next-btn" type="button" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 font-mono shrink-0 cursor-pointer" title="Style sau (→)">→</button>
+    <span class="w-px h-4 bg-white/20 mx-0.5 shrink-0"></span>
+    <button id="insp-pause-btn" type="button" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 font-mono whitespace-nowrap shrink-0 cursor-pointer" title="Đóng băng / Chạy shader (Space)">⏸ Đóng băng</button>
+    <button id="insp-speed-btn" type="button" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 font-mono whitespace-nowrap shrink-0 cursor-pointer" title="Chuyển tốc độ 1× / 0.25× / 2×">⚡ 1×</button>
+    <button id="insp-lookdev-btn" type="button" class="px-2.5 py-1 rounded-full bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border border-amber-400/35 font-mono whitespace-nowrap shrink-0 cursor-pointer" title="Mở thanh trượt Look-Dev & đồng bộ vào Export">🎛️ Look-Dev</button>
+    <button id="insp-snap-btn" type="button" class="px-2.5 py-1 rounded-full bg-cyan-500/25 hover:bg-cyan-500/40 text-cyan-200 border border-cyan-400/35 font-mono whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40" title="Tải ảnh chụp PNG độ phân giải gốc">📸 Chụp PNG</button>
+    <button id="insp-close-btn" type="button" class="px-2.5 py-1 rounded-full bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 border border-rose-400/35 font-mono shrink-0 cursor-pointer" title="Đóng (Esc)">✕</button>
+  </div>
+  <!-- Collapsible Live Look-Dev Drawer (Synced to GLSL/TSL/Godot4/CSS Export & PNG Snapshot!) -->
+  <div id="inspector-lookdev" class="fixed top-14 left-1/2 -translate-x-1/2 z-[75] hidden grid-cols-2 sm:grid-cols-5 gap-3 p-3.5 rounded-2xl bg-[#11151E]/95 text-white border border-white/20 shadow-2xl text-[11px] w-[min(94vw,860px)] backdrop-blur-md">
+    <label class="space-y-1">
+      <div class="flex justify-between font-mono text-white/80"><span>Tốc độ</span><strong id="ld-speed-val">1.00×</strong></div>
+      <input id="ld-speed" type="range" min="0" max="3" step="0.05" value="1" class="w-full accent-amber-400 cursor-pointer" />
+    </label>
+    <label class="space-y-1">
+      <div class="flex justify-between font-mono text-white/80"><span>Exposure</span><strong id="ld-exp-val">1.00×</strong></div>
+      <input id="ld-exp" type="range" min="0.6" max="1.6" step="0.02" value="1" class="w-full accent-amber-400 cursor-pointer" />
+    </label>
+    <label class="space-y-1">
+      <div class="flex justify-between font-mono text-white/80"><span>Contrast</span><strong id="ld-con-val">1.00×</strong></div>
+      <input id="ld-con" type="range" min="0.7" max="1.5" step="0.02" value="1" class="w-full accent-amber-400 cursor-pointer" />
+    </label>
+    <label class="space-y-1">
+      <div class="flex justify-between font-mono text-white/80"><span>Saturation</span><strong id="ld-sat-val">1.00×</strong></div>
+      <input id="ld-sat" type="range" min="0" max="1.8" step="0.02" value="1" class="w-full accent-amber-400 cursor-pointer" />
+    </label>
+    <label class="space-y-1">
+      <div class="flex justify-between font-mono text-white/80"><span>Hue Shift</span><strong id="ld-hue-val">0°</strong></div>
+      <input id="ld-hue" type="range" min="-180" max="180" step="5" value="0" class="w-full accent-amber-400 cursor-pointer" />
+    </label>
+    <div class="col-span-2 sm:col-span-5 flex items-center justify-between gap-2 pt-2 border-t border-white/15 flex-wrap">
+      <div class="flex items-center gap-1.5">
+        <button id="ld-gray-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-mono cursor-pointer">◐ Soi Sắc Độ (B&amp;W Value Audit)</button>
+        <button id="ld-reset-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-mono cursor-pointer">↺ Mặc định</button>
+      </div>
+      <button id="ld-export-btn" type="button" class="px-3 py-1 rounded-lg bg-amber-500 text-black font-bold hover:bg-amber-400 cursor-pointer">⚡ Export kèm Look-Dev</button>
+    </div>
+  </div>
+
+  <!-- Side-by-Side A/B Style Comparator Modal -->
+  <div id="compare-modal" class="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-5xl rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] p-4 sm:p-5 shadow-2xl space-y-3.5 max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40 mb-1">A/B ART DIRECTION COMPARATOR</span>
+          <h2 class="text-base font-bold leading-snug">⚖ So Sánh 2 Phong Cách Cạnh Nhau (52 Styles)</h2>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="cmp-random-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer">🎲 Ngẫu nhiên</button>
+          <button id="cmp-swap-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer">⇄ Đổi A↔B</button>
+          <button id="cmp-copy-md" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 cursor-pointer">📋 Copy Bảng (.md)</button>
+          <button data-close-compare type="button" class="px-2.5 py-1.5 rounded-xl text-xs opacity-75 hover:opacity-100 cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <select id="cmp-sel-a" class="w-full px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)] font-semibold cursor-pointer"></select>
+        <select id="cmp-sel-b" class="w-full px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)] font-semibold cursor-pointer"></select>
+      </div>
+
+      <div id="cmp-summary" class="px-3 py-2 rounded-xl bg-[var(--v-bg)] border border-[var(--v-border)] text-xs flex items-center gap-2 flex-wrap"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto pr-0.5 flex-1">
+        <div id="cmp-col-a"></div>
+        <div id="cmp-col-b"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Starter Pack Modal (CSS Tokens / GLSL+TSL / Godot 4 / Art Prompt / JSON) -->
+  <div id="export-pack-modal" class="fixed inset-0 z-[85] bg-black/65 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] p-5 shadow-2xl space-y-3.5 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] mb-1">STARTER PACK EXPORTER</span>
+          <h2 id="exp-title" class="text-base font-bold leading-snug">Export Style</h2>
+          <p id="exp-sub" class="text-xs text-[var(--v-muted)] mt-0.5"></p>
+        </div>
+        <button data-close-export type="button" class="px-2 py-1 rounded-lg text-sm opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      </div>
+
+      <div id="exp-swatches" class="flex items-center gap-1.5 flex-wrap"></div>
+
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button data-exp-tab="css" type="button">CSS Tokens</button>
+        <button data-exp-tab="shader" type="button">GLSL / Three.js TSL</button>
+        <button data-exp-tab="godot" type="button">Godot 4 (.gdshader)</button>
+        <button data-exp-tab="prompt" type="button">Art Direction Prompt</button>
+        <button data-exp-tab="json" type="button">JSON Spec</button>
+      </div>
+
+      <pre id="exp-code" class="flex-1 min-h-[220px] max-h-[45vh] overflow-auto p-3.5 rounded-xl text-[11px] font-mono bg-[var(--v-code-bg)] text-[var(--v-code-fg)] border border-[var(--v-border)] m-0 leading-relaxed"></pre>
+
+      <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+        <span class="text-[11px] text-[var(--v-muted)]">Mẹo: Bấm <strong>🎨 Đổi màu</strong> ngoài thẻ trước khi Export để xuất đúng bảng màu bạn phối!</span>
+        <div class="flex items-center gap-2">
+          <button id="exp-download-btn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] hover:border-[var(--v-primary)] cursor-pointer transition">
+            ⬇ Tải file
+          </button>
+          <button id="exp-copy-btn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 cursor-pointer transition">
+            📋 Copy Code
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Style Modal -->
+  <div id="add-style-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold">Thêm Style Vào Bộ Sưu Tập</h2>
+        <button data-close-modal type="button" class="text-sm opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      </div>
+      <form id="add-style-form" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">Tên phong cách *</label>
+          <input name="title" required placeholder="VD: PS1 Affine Low-Poly" class="w-full px-3 py-2 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold mb-1">Nhóm</label>
+            <select name="cat" class="w-full px-3 py-2 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]">
+              <option value="webgpu">3D Shader / WebGPU</option>
+              <option value="tactile">Thủ công &amp; Vật liệu</option>
+              <option value="retro">Cơ khí &amp; Retro</option>
+              <option value="graphic">Đồ họa &amp; Quang học</option>
+              <option value="25d">2.5D &amp; Chiều sâu</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Thể loại game hợp</label>
+            <input name="genre" placeholder="VD: Horror / Racing" class="w-full px-3 py-2 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Từ khóa nghiên cứu (dấu phẩy)</label>
+          <input name="keywords" placeholder="VD: PS1 vertex snap, affine mapping" class="w-full px-3 py-2 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Bảng màu HEX (dấu phẩy)</label>
+          <input name="palette" value="#F4EFE4, #1B365D, #D95D39, #E8B85A" class="w-full px-3 py-2 rounded-lg font-mono bg-[var(--v-bg)] border border-[var(--v-border)]" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Mô tả &amp; ghi chú</label>
+          <textarea name="desc" rows="2" placeholder="Đặc trưng ánh sáng, chất liệu hoặc link tham khảo..." class="w-full px-3 py-2 rounded-lg bg-[var(--v-bg)] border border-[var(--v-border)]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal class="px-3.5 py-1.5 rounded-lg border border-[var(--v-border)] cursor-pointer">Hủy</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg font-semibold bg-[var(--v-primary)] text-[var(--v-primary-fg)] cursor-pointer">Lưu Style</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ordered Modular Scripts (100% file:// compatible, zero bundler required) -->
+  <script defer src="src/core/utils.js?v=50"></script>
+  <script defer src="src/core/storage.js?v=50"></script>
+  <script defer src="src/core/audio.js?v=50"></script>
+  <script defer src="src/core/scheduler.js?v=50"></script>
+  <script defer src="src/core/gpu-pool.js?v=70"></script>
+  <script defer src="src/data/styles-catalog.js?v=60"></script>
+  <script defer src="src/data/hud-fonts-catalog.js?v=50"></script>
+  <script defer src="src/engines/demos-core.js?v=50"></script>
+  <script defer src="src/engines/demos-wave1.js?v=50"></script>
+  <script defer src="src/engines/demos-wave2.js?v=50"></script>
+  <script defer src="src/engines/shaders-gpu.js?v=50"></script>
+  <script defer src="src/engines/shaders-wave3.js?v=50"></script>
+  <script defer src="src/engines/shaders-wave4.js?v=50"></script>
+  <script defer src="src/engines/shaders-wave5.js?v=52"></script>
+  <script defer src="src/engines/shaders-wave6.js?v=60"></script>
+  <script defer src="src/ui/palette-bar.js?v=50"></script>
+  <script defer src="src/ui/exporter.js?v=70"></script>
+  <script defer src="src/ui/compare-view.js?v=70"></script>
+  <script defer src="src/ui/styles-view.js?v=70"></script>
+  <script defer src="src/ui/hud-fonts-view.js?v=50"></script>
+  <script defer src="src/ui/sandbox-view.js?v=60"></script>
+  <script defer src="src/ui/mixer-view.js?v=50"></script>
+  <script defer src="src/ui/foley-motion-view.js?v=65"></script>
+  <script defer src="src/ui/app.js?v=75"></script>
+</body>
+</html>
