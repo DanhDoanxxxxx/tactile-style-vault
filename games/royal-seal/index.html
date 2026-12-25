@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROYAL SEAL — Hồ Sơ Hoàng Gia · E-Ink Carta, Kính Lúp &amp; Dấu Sáp 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="css/desk.css?v=1" />
+</head>
+<body>
+  <main class="desk-shell">
+    <header class="desk-header">
+      <div class="title-group">
+        <a id="rs-back-vault" href="../../index.html" class="brass-btn" style="text-decoration:none;padding:5px 10px;">← VAULT</a>
+        <h1>🕯️ ROYAL SEAL</h1>
+        <span class="mono-tag">E-INK CARTA · 600GSM COTTON · WAX SSS</span>
+      </div>
+      <script>if (window.self !== window.top) { const el = document.getElementById('rs-back-vault'); if (el) el.style.display = 'none'; }</script>
+      <div class="stats-bar">
+        <span class="stat-pill">HỒ SƠ: <strong id="rs-case">1/6</strong></span>
+        <span class="stat-pill">CHÍNH XÁC: <strong id="rs-acc">0/0</strong></span>
+        <span class="stat-pill">ĐIỂM: <strong id="rs-score">0</strong></span>
+        <button id="rs-mute-btn" type="button" class="brass-btn" style="padding:5px 10px;">🔊 SFX</button>
+      </div>
+    </header>
+
+    <section class="desk-grid">
+      <!-- Left: E-Ink Carta 1300 Rulebook Tablet (with DU Ghosting & GC16 Flash) -->
+      <aside class="eink-device">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9ea4ae;">
+          <span>CARTA 1300 · 300 PPI</span>
+          <span id="eink-page-lbl">TRANG 1/2</span>
+        </div>
+        <div class="eink-screen" id="eink-screen">
+          <div class="eink-ghost" id="eink-ghost"></div>
+          <div class="eink-content" id="eink-content"></div>
+        </div>
+        <div class="eink-controls">
+          <button id="eink-flip-btn" type="button" class="brass-btn" style="flex:1;">📖 Lật Trang (DU)</button>
+          <button id="eink-gc16-btn" type="button" class="brass-btn" title="Chớp đảo cực xóa bóng ma">⚡ GC16 Flash</button>
+        </div>
+      </aside>
+
+      <!-- Right: 600gsm Cotton Decree Inspection Surface + Brass Tools -->
+      <div class="decree-stage-wrap">
+        <div class="tool-rack">
+          <div class="tool-group">
+            <button id="tool-loupe" type="button" class="brass-btn active">🔍 [1] Kính Lúp 1.85×</button>
+            <button id="tool-scratch" type="button" class="brass-btn">🔥 [2] Cào Giấy Nhiệt POS</button>
+          </div>
+          <div class="tool-group">
+            <button id="tool-approve" type="button" class="brass-btn approve">🕯️ [3] Dấu Đỏ Son (DUYỆT)</button>
+            <button id="tool-reject" type="button" class="brass-btn reject">🛡️ [4] Dấu Xanh (GIẢ MẠO)</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="decree-canvas" width="820" height="480"></canvas>
+        </div>
+
+        <div class="verdict-banner" id="verdict-banner">
+          <span id="verdict-text">Dùng [1] Kính Lúp soi seri &amp; huy hiệu, [2] Cào thử biên lai POS góc phải, rồi chọn [3]/[4] để đóng dấu sáp!</span>
+          <button id="next-case-btn" type="button" class="brass-btn active" style="display:none;flex-shrink:0;">📄 HỒ SƠ TIẾP THEO →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="src/foley.js?v=1"></script>
+  <script defer src="src/game.js?v=1"></script>
+</body>
+</html>

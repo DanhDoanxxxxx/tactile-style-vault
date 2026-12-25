@@ -83,7 +83,63 @@ window.Vault.App = (() => {
       showToast(`Đã thêm style "${item.title}"!`);
     });
 
-    // Primary section switcher (Styles | HUD Typography | Sandbox | Style Mixer | Foley & Spring Lab | ABYSSAL P7 Game)
+    // Primary section switcher (Styles | HUD Typography | Sandbox | Style Mixer | Foley & Spring Lab | Showcase Games)
+    const SHOWCASE_GAMES = {
+      abyssal: {
+        src: 'games/abyssal-p7/index.html',
+        title: '🚤 ABYSSAL P7 v2.0 — Tàu Ngầm Biển Sâu',
+        badges: 'SONAR P7 · FLIR LWIR · BIOLUMINESCENCE · BOSS QUEEN',
+        badgeClass: 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40',
+        desc: 'Game sinh tồn 3 tầng vực sâu dựng trực tiếp từ shader & Foley WebAudio của Tactile Style Vault. Bấm vào cửa sổ tàu để điều khiển <strong>WASD</strong> / <strong>1·2·3</strong> / <strong>SPACE</strong> / <strong>F</strong> / <strong>N</strong>.'
+      },
+      royal: {
+        src: 'games/royal-seal/index.html',
+        title: '🕯️ ROYAL SEAL — Hồ Sơ Hoàng Gia (Trinh Thám Vật Liệu Wave 6)',
+        badges: 'E-INK CARTA 1300 · KÍNH LÚP ĐỒNG 1.85× · GIẤY NHIỆT POS · DẤU SÁP 3D',
+        badgeClass: 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40',
+        desc: 'Game thẩm định 6 sắc lệnh Hoàng gia (cảm hứng Papers, Please) dùng bộ vật liệu Wave 6: soi mộc ép kim bằng <strong>[1] Kính Lúp</strong>, cào cháy biên lai bằng <strong>[2] Móng Tay Nhiệt</strong>, đóng dấu <strong>[3] Phê Duyệt</strong> / <strong>[4] Bác Bỏ</strong> &amp; tra sổ tay <strong>E-Ink</strong>.'
+      }
+    };
+    let activeShowcaseGame = 'abyssal';
+
+    function selectShowcaseGame(key, mountNow) {
+      const cfg = SHOWCASE_GAMES[key] || SHOWCASE_GAMES.abyssal;
+      activeShowcaseGame = key in SHOWCASE_GAMES ? key : 'abyssal';
+      const frame = document.getElementById('abyssal-frame');
+      const titleEl = document.getElementById('showcase-title');
+      const badgeEl = document.getElementById('showcase-badges');
+      const descEl = document.getElementById('showcase-desc');
+      const fullLink = document.getElementById('showcase-fullscreen-link');
+
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (badgeEl) {
+        badgeEl.textContent = cfg.badges;
+        badgeEl.className = cfg.badgeClass;
+      }
+      if (descEl) descEl.innerHTML = cfg.desc;
+      if (fullLink) fullLink.setAttribute('href', cfg.src);
+      if (frame) {
+        frame.dataset.src = cfg.src;
+        if (mountNow && frame.getAttribute('src') !== cfg.src) {
+          frame.setAttribute('src', cfg.src);
+        }
+      }
+
+      document.querySelectorAll('.showcase-game-btn').forEach((btn) => {
+        const active = btn.dataset.showcaseGame === activeShowcaseGame;
+        btn.className = active
+          ? 'showcase-game-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shadow-sm transition cursor-pointer'
+          : 'showcase-game-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer';
+      });
+    }
+
+    document.querySelectorAll('.showcase-game-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectShowcaseGame(btn.dataset.showcaseGame, true);
+        window.Vault.Audio.play('mech');
+      });
+    });
+
     const sectionMap = {
       styles: document.getElementById('view-styles'),
       fonts: document.getElementById('view-fonts'),
@@ -98,12 +154,9 @@ window.Vault.App = (() => {
         Object.entries(sectionMap).forEach(([key, el]) => {
           el?.classList.toggle('hidden', key !== target);
         });
-        // Lazy-mount ABYSSAL P7 iframe only when Tab 6 is opened (zero startup GPU cost!)
+        // Lazy-mount active showcase game iframe only when Tab 6 is opened (zero startup GPU cost!)
         if (target === 'abyssal') {
-          const frame = document.getElementById('abyssal-frame');
-          if (frame && !frame.getAttribute('src') && frame.dataset.src) {
-            frame.setAttribute('src', frame.dataset.src);
-          }
+          selectShowcaseGame(activeShowcaseGame, true);
         }
         document.querySelectorAll('.section-tab').forEach((b) => {
           const active = b === tab;

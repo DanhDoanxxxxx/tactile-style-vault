@@ -14,7 +14,10 @@ Bộ sưu tập & phòng thí nghiệm **Game Art Direction + Tactile UI + GPU S
 3. **🎮 Game Feel Sandbox (`10 Skin`):** Mini-game *Tactile Orbit* đổi nóng 10 phong cách mỹ thuật & 4 công tắc Game Juice (Hit-Stop, Screenshake, Particles, Material SFX).
 4. **🧪 Style Mixer (`1-File Game Starter`):** Ghép bất kỳ 1/52 Style + 1/8 bộ chữ HUD → tải file `.html` game chạy độc lập.
 5. **🔊 Foley Audio & Spring Physics Lab:** 8 bộ tổng hợp âm thanh vật liệu WebAudio (**0 file MP3**) kèm Oscilloscope sống + Phòng thí nghiệm Lò xo bậc 2 (`f, ζ, r` chuẩn `t3ssel8r`) xuất JS Class & CSS `linear()`.
-6. **🚤 ABYSSAL P7 v2.0 (`games/abyssal-p7/`):** Game sinh tồn tàu ngầm biển sâu 3 tầng vực thẳm (1.450m → 3.920m) với 3 cảm biến quang học WebGL2 thực (**Sonar P7 · FLIR LWIR · Biolum Optics**), Mini-Map Diegetic, Trạm Nâng Cấp 3 Mô-đun, Nhật ký Thám hiểm & Boss tầng 3 **ABYSSAL QUEEN**.
+6. **🕹️ Showcase Games (2 Game Thật trong Studio):**
+   - **🚤 ABYSSAL P7 v2.0 (`games/abyssal-p7/`):** Game sinh tồn tàu ngầm biển sâu 3 tầng vực thẳm (1.450m → 3.920m) với 3 cảm biến quang học WebGL2 thực (**Sonar P7 · FLIR LWIR · Biolum Optics**), Mini-Map Diegetic, Trạm Nâng Cấp 3 Mô-đun, Nhật ký Thám hiểm & Boss tầng 3 **ABYSSAL QUEEN**.
+   - **🕯️ ROYAL SEAL (`games/royal-seal/`):** Game trinh thám thẩm định 6 sắc lệnh Hoàng gia (cảm hứng *Papers, Please*) dựng trực tiếp từ bộ chất liệu **Wave 6**: sổ tay **E-Ink Carta 1300** (bóng ma DU + chớp xóa GC16), sắc lệnh **Letterpress 600gsm ép kim**, **Kính Lúp Đồng 1.85×**, **Giấy Nhiệt POS 203 DPI** cào cháy ma sát, **Đóng Dấu Sáp 3D** & Foley WebAudio bàn làm việc.
+7. **📱 Mobile Lite Companion (`mobile.html` + `src/core/gpu-pool-mobile.js`):** Phiên bản riêng cho điện thoại (1 cột gọn, giới hạn tối đa **2 WebGL context**, **30fps**, canvas `260×130`) để lướt mượt không đơ máy mà **giữ nguyên 100% chất lượng PC** trên `index.html`.
 
 ## Chạy thử cục bộ trên máy (0 tốn Credit)
 
@@ -24,8 +27,10 @@ Nhấp đúp vào file `start-local.bat` hoặc chạy lệnh:
 node scripts/dev-server.js
 ```
 Sau đó mở trình duyệt tại:
-- **Tactile Style Vault:** `http://localhost:4173/`
+- **Tactile Style Vault (PC Full):** `http://localhost:4173/`
+- **Tactile Style Vault (Mobile Lite):** `http://localhost:4173/mobile.html`
 - **ABYSSAL P7 v2.0 (Toàn màn hình):** `http://localhost:4173/games/abyssal-p7/`
+- **ROYAL SEAL (Toàn màn hình):** `http://localhost:4173/games/royal-seal/`
 
 ### Cách 2 — Mở trực tiếp không cần server
 Mở trực tiếp file `index.html` bằng Chrome/Edge (`file://`).
@@ -46,7 +51,8 @@ Dự án đã tích hợp sẵn `.nojekyll` và `.github/workflows/pages.yml`:
 
 ```text
 tactile-style-vault/
-├── index.html                  # Studio chính 6 Tab (52 Styles · 26 GPU Shaders)
+├── index.html                  # Studio PC Full 6 Tab (52 Styles · 26 GPU Shaders)
+├── mobile.html                 # Phiên bản Mobile Lite riêng (Max 2 WebGL · 30fps)
 ├── start-local.bat             # Khởi động nhanh Local Dev Server (port 4173)
 ├── .nojekyll                   # Tắt Jekyll khi xuất bản GitHub Pages
 ├── .github/workflows/pages.yml # Tự động deploy GitHub Pages khi push main
@@ -54,11 +60,12 @@ tactile-style-vault/
 │   └── dev-server.js           # Static HTTP server thuần Node.js (0 dependencies)
 ├── css/                        # tokens.css & vault.css
 ├── src/
-│   ├── core/                   # utils, storage, audio, scheduler, gpu-pool
+│   ├── core/                   # utils, storage, audio, scheduler, gpu-pool, gpu-pool-mobile
 │   ├── data/                   # styles-catalog (52), hud-fonts-catalog (8)
 │   ├── engines/                # demos-core/w1/w2 + shaders-gpu/w3/w4/w5/w6
 │   └── ui/                     # styles, exporter, compare, hud-fonts, sandbox, mixer, foley, app
 ├── games/
-│   └── abyssal-p7/             # Game sinh tồn tàu ngầm ABYSSAL P7 v2.0 hoàn chỉnh
+│   ├── abyssal-p7/             # Game #1: Tàu ngầm biển sâu ABYSSAL P7 v2.0
+│   └── royal-seal/             # Game #2: Trinh thám thẩm định ROYAL SEAL (Wave 6)
 └── docs/                       # Trọn bộ báo cáo Deep Research Wave 1–6 (.docx & .md)
 ```

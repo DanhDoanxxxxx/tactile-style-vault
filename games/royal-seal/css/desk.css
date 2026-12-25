@@ -1,0 +1,261 @@
+/* ============================================================================
+   ROYAL SEAL — Archivist's Walnut Desk, E-Ink Carta 1300 & 600gsm Cotton UI
+   ============================================================================ */
+:root {
+  --desk-top: #261b14;
+  --desk-bot: #150e0a;
+  --brass: #d4a359;
+  --brass-hi: #f5d896;
+  --carta-bg: #e6e2d8;
+  --carta-ink: #232528;
+  --cotton: #f7f4ec;
+  --wax-red: #8b1a1a;
+  --wax-green: #1b4332;
+  --ink: #efe7d8;
+  --muted: #b3a492;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 25%, #342419 0%, #140d09 85%);
+  color: var(--ink);
+  font-family: "EB Garamond", Georgia, serif;
+  user-select: none;
+}
+
+.desk-shell {
+  width: min(1220px, 96vw);
+  margin: 14px auto;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--desk-top) 0%, var(--desk-bot) 100%);
+  border: 1.5px solid rgba(212, 163, 89, 0.35);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 224, 168, 0.14);
+}
+
+.desk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(212, 163, 89, 0.22);
+  flex-wrap: wrap;
+}
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.title-group h1 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--brass-hi);
+}
+.mono-tag {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(212, 163, 89, 0.32);
+  color: var(--brass);
+}
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+}
+.stat-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(12, 8, 5, 0.75);
+  border: 1px solid rgba(212, 163, 89, 0.28);
+  color: var(--ink);
+}
+.stat-pill strong { color: var(--brass-hi); }
+
+/* 2-Column Archivist Desk: E-Ink Rulebook Tablet (Left) + Decree Canvas & Tools (Right) */
+.desk-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  margin-top: 14px;
+  align-items: stretch;
+}
+@media (max-width: 920px) {
+  .desk-grid { grid-template-columns: 1fr; }
+}
+
+/* E-Ink Carta 1300 Slate Device */
+.eink-device {
+  background: linear-gradient(160deg, #2b2d31 0%, #1b1d20 100%);
+  border-radius: 16px;
+  padding: 12px;
+  border: 1.5px solid #444850;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.eink-screen {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  border-radius: 8px;
+  background: var(--carta-bg);
+  color: var(--carta-ink);
+  padding: 14px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: filter 0.08s linear;
+}
+/* Subtle 4-bit microcapsule grain on Carta screen */
+.eink-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(35, 37, 40, 0.08) 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
+}
+.eink-screen.gc16-flash {
+  filter: invert(1) contrast(1.4);
+}
+.eink-ghost {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  opacity: 0.13;
+  filter: blur(0.4px);
+  color: var(--carta-ink);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.eink-content {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.eink-content h2 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  border-bottom: 1.5px solid var(--carta-ink);
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+.eink-content ul {
+  padding-left: 16px;
+  margin-bottom: 10px;
+}
+.eink-content li {
+  margin-bottom: 5px;
+}
+.eink-code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(35, 37, 40, 0.1);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.eink-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Decree Inspection Surface */
+.decree-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tool-rack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(12, 8, 5, 0.68);
+  border: 1px solid rgba(212, 163, 89, 0.25);
+}
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.brass-btn {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 163, 89, 0.35);
+  background: linear-gradient(180deg, #3a2b1e 0%, #241911 100%);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 0 #0d0805;
+  transition: transform 0.06s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.brass-btn:active { transform: translateY(2px); box-shadow: none; }
+.brass-btn.active {
+  border-color: var(--brass-hi);
+  background: linear-gradient(180deg, #6e4e26 0%, #442f14 100%);
+  color: #fff6df;
+  box-shadow: 0 0 12px rgba(212, 163, 89, 0.32);
+}
+.brass-btn.approve {
+  border-color: #d9534f;
+  background: linear-gradient(180deg, #8b1a1a 0%, #5c0f0f 100%);
+  color: #fff;
+}
+.brass-btn.reject {
+  border-color: #3da87a;
+  background: linear-gradient(180deg, #1b4332 0%, #102a1f 100%);
+  color: #e6fff3;
+}
+
+.canvas-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(212, 163, 89, 0.32);
+  background: #1a120d;
+  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.75);
+}
+#decree-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.verdict-banner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(12, 8, 5, 0.85);
+  border: 1px solid rgba(212, 163, 89, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.verdict-banner.ok { border-color: #3da87a; color: #b7f7d8; }
+.verdict-banner.bad { border-color: #e05246; color: #ffd0cc; }

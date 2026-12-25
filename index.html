@@ -39,6 +39,9 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <a href="mobile.html" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition no-underline" title="Bản Mobile Lite riêng biệt (Max 2 WebGL · 30fps) — Không ảnh hưởng chất lượng PC">
+          📱 Bản Mobile
+        </a>
         <button id="compare-open-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition cursor-pointer">
           ⚖ So sánh A/B
         </button>
@@ -82,7 +85,7 @@
         🔊 Foley Audio &amp; Spring Lab
       </button>
       <button data-section="abyssal" type="button" class="section-tab px-4 py-2 rounded-xl text-xs font-semibold text-cyan-600 dark:text-cyan-300 hover:text-[var(--v-fg)] transition cursor-pointer">
-        🚤 ABYSSAL P7 (Game Thật)
+        🕹️ Showcase Games (2)
       </button>
     </nav>
 
@@ -327,26 +330,34 @@
       </div>
     </section>
 
-    <!-- Tab 6: Flagship Showcase Game — ABYSSAL P7 (Lazy-loaded iframe + Fullscreen Launcher) -->
+    <!-- Tab 6: Flagship Showcase Games (ABYSSAL P7 + ROYAL SEAL — Lazy-loaded iframe + Switcher) -->
     <section id="view-abyssal" class="hidden space-y-3">
-      <div class="p-4 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-        <div>
+      <div class="p-4 rounded-2xl bg-[var(--v-card)] border border-[var(--v-border)] space-y-3 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="text-base font-bold">🚤 ABYSSAL P7 — Tàu Ngầm Biển Sâu (Showcase Game Hoàn Chỉnh)</h2>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40">SONAR P7 · FLIR LWIR · BIOLUMINESCENCE</span>
+            <button data-showcase-game="abyssal" type="button" class="showcase-game-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shadow-sm transition cursor-pointer">
+              🚤 ABYSSAL P7 v2.0 (Tàu Ngầm Biển Sâu)
+            </button>
+            <button data-showcase-game="royal" type="button" class="showcase-game-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer">
+              🕯️ ROYAL SEAL (Thẩm Định Sắc Lệnh Hoàng Gia)
+            </button>
           </div>
-          <p class="text-xs text-[var(--v-muted)] mt-0.5">
-            Game sinh tồn 3 tầng vực sâu dựng trực tiếp từ shader &amp; Foley WebAudio của Tactile Style Vault. Bấm vào cửa sổ tàu để điều khiển <strong>WASD</strong> / <strong>1·2·3</strong> / <strong>SPACE</strong> / <strong>F</strong> / <strong>N</strong>.
-          </p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <a href="games/abyssal-p7/index.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 transition no-underline">
+          <a id="showcase-fullscreen-link" href="games/abyssal-p7/index.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] hover:opacity-90 transition no-underline shrink-0 w-fit">
             ↗ Mở Toàn Màn Hình
           </a>
         </div>
+        <div class="pt-2 border-t border-[var(--v-border)]/70">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="showcase-title" class="text-base font-bold">🚤 ABYSSAL P7 v2.0 — Tàu Ngầm Biển Sâu</h2>
+            <span id="showcase-badges" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40">SONAR P7 · FLIR LWIR · BIOLUMINESCENCE · BOSS QUEEN</span>
+          </div>
+          <p id="showcase-desc" class="text-xs text-[var(--v-muted)] mt-0.5">
+            Game sinh tồn 3 tầng vực sâu dựng trực tiếp từ shader &amp; Foley WebAudio của Tactile Style Vault. Bấm vào cửa sổ tàu để điều khiển <strong>WASD</strong> / <strong>1·2·3</strong> / <strong>SPACE</strong> / <strong>F</strong> / <strong>N</strong>.
+          </p>
+        </div>
       </div>
       <div class="rounded-2xl overflow-hidden border border-[var(--v-border)] bg-[#07090C] shadow-xl">
-        <iframe id="abyssal-frame" data-src="games/abyssal-p7/index.html" title="ABYSSAL P7 — Tàu Ngầm Biển Sâu" class="w-full h-[690px] block border-0"></iframe>
+        <iframe id="abyssal-frame" data-src="games/abyssal-p7/index.html" title="Showcase Game — Tactile Style Vault" class="w-full h-[700px] block border-0"></iframe>
       </div>
     </section>
   </div>
@@ -535,6 +546,6 @@
   <script defer src="src/ui/sandbox-view.js?v=60"></script>
   <script defer src="src/ui/mixer-view.js?v=50"></script>
   <script defer src="src/ui/foley-motion-view.js?v=65"></script>
-  <script defer src="src/ui/app.js?v=75"></script>
+  <script defer src="src/ui/app.js?v=80"></script>
 </body>
 </html>
