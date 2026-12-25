@@ -1,5 +1,5 @@
 // ============================================================================
-// APP CONTROLLER — Theme/Sound Controls, Add Style Modal & JSON Backup/Restore
+// APP CONTROLLER — Theme/Sound Controls, Workspace Tabs, Showcase Switcher & Backup
 // ============================================================================
 window.Vault = window.Vault || {};
 
@@ -9,7 +9,7 @@ window.Vault.App = (() => {
   function init() {
     document.getElementById('sound-toggle')?.addEventListener('click', (e) => {
       const on = window.Vault.Audio.toggle();
-      e.currentTarget.textContent = on ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+      e.currentTarget.textContent = on ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
     });
 
     document.getElementById('theme-toggle')?.addEventListener('click', () => {
@@ -25,7 +25,7 @@ window.Vault.App = (() => {
       a.download = 'tactile-style-vault-backup.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Đã xuất bản sao lưu JSON (gồm Style, Ghi chú & Bảng màu)!');
+      showToast('Đã xuất bản sao lưu JSON.');
     });
 
     document.getElementById('import-input')?.addEventListener('change', (e) => {
@@ -38,7 +38,7 @@ window.Vault.App = (() => {
           if (window.Vault.Storage.replaceAll(parsed)) {
             window.Vault.UI.StylesView.renderAll();
             window.Vault.UI.HudFontsView?.renderAll();
-            showToast('Đã khôi phục toàn bộ dữ liệu Vault!');
+            showToast('Đã khôi phục dữ liệu Vault.');
           }
         } catch {
           showToast('File JSON không hợp lệ.');
@@ -68,7 +68,7 @@ window.Vault.App = (() => {
         isCustom: true,
         title: String(fd.get('title')).trim(),
         cat: String(fd.get('cat')),
-        genre: String(fd.get('genre')).trim() || 'Custom',
+        genre: String(fd.get('genre')).trim() || 'Tùy chỉnh',
         keywords: String(fd.get('keywords')).split(',').map((x) => x.trim()).filter(Boolean),
         palette: String(fd.get('palette')).split(',').map((x) => x.trim()).filter(Boolean),
         desc: String(fd.get('desc')).trim() || 'Phong cách sưu tầm cá nhân.'
@@ -80,24 +80,22 @@ window.Vault.App = (() => {
       e.target.reset();
       toggleModal(false);
       window.Vault.UI.StylesView.prependCustomStyle(item);
-      showToast(`Đã thêm style "${item.title}"!`);
+      showToast(`Đã thêm mẫu "${item.title}".`);
     });
 
-    // Primary section switcher (Styles | HUD Typography | Sandbox | Style Mixer | Foley & Spring Lab | Showcase Games)
+    // Showcase Games switcher (ABYSSAL P7 v2.0 & ROYAL SEAL)
     const SHOWCASE_GAMES = {
       abyssal: {
         src: 'games/abyssal-p7/index.html',
-        title: '🚤 ABYSSAL P7 v2.0 — Tàu Ngầm Biển Sâu',
-        badges: 'SONAR P7 · FLIR LWIR · BIOLUMINESCENCE · BOSS QUEEN',
-        badgeClass: 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40',
-        desc: 'Game sinh tồn 3 tầng vực sâu dựng trực tiếp từ shader & Foley WebAudio của Tactile Style Vault. Bấm vào cửa sổ tàu để điều khiển <strong>WASD</strong> / <strong>1·2·3</strong> / <strong>SPACE</strong> / <strong>F</strong> / <strong>N</strong>.'
+        title: 'ABYSSAL P7 v2.0 — Tàu ngầm biển sâu',
+        badges: 'Sonar P7 · FLIR LWIR · Bioluminescence · Boss Queen',
+        desc: 'Game sinh tồn 3 tầng vực sâu dựng từ shader và WebAudio của Vault. Bấm vào cửa sổ game để điều khiển <strong>WASD</strong> / <strong>1·2·3</strong> / <strong>Space</strong> / <strong>F</strong> / <strong>N</strong>.'
       },
       royal: {
         src: 'games/royal-seal/index.html',
-        title: '🕯️ ROYAL SEAL — Hồ Sơ Hoàng Gia (Trinh Thám Vật Liệu Wave 6)',
-        badges: 'E-INK CARTA 1300 · KÍNH LÚP ĐỒNG 1.85× · GIẤY NHIỆT POS · DẤU SÁP 3D',
-        badgeClass: 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40',
-        desc: 'Game thẩm định 6 sắc lệnh Hoàng gia (cảm hứng Papers, Please) dùng bộ vật liệu Wave 6: soi mộc ép kim bằng <strong>[1] Kính Lúp</strong>, cào cháy biên lai bằng <strong>[2] Móng Tay Nhiệt</strong>, đóng dấu <strong>[3] Phê Duyệt</strong> / <strong>[4] Bác Bỏ</strong> &amp; tra sổ tay <strong>E-Ink</strong>.'
+        title: 'ROYAL SEAL — Hồ sơ Hoàng gia',
+        badges: 'E-Ink Carta 1300 · Kính lúp đồng 1.85× · Giấy nhiệt POS · Dấu sáp 3D',
+        desc: 'Game thẩm định 6 sắc lệnh Hoàng gia từ bộ chất liệu Wave 6: soi mộc bằng <strong>[1] Kính lúp</strong>, cào biên lai bằng <strong>[2] Móng tay nhiệt</strong>, đóng dấu <strong>[3] Phê duyệt</strong> / <strong>[4] Bác bỏ</strong> và tra sổ <strong>E-Ink</strong>.'
       }
     };
     let activeShowcaseGame = 'abyssal';
@@ -112,10 +110,7 @@ window.Vault.App = (() => {
       const fullLink = document.getElementById('showcase-fullscreen-link');
 
       if (titleEl) titleEl.textContent = cfg.title;
-      if (badgeEl) {
-        badgeEl.textContent = cfg.badges;
-        badgeEl.className = cfg.badgeClass;
-      }
+      if (badgeEl) badgeEl.textContent = cfg.badges;
       if (descEl) descEl.innerHTML = cfg.desc;
       if (fullLink) fullLink.setAttribute('href', cfg.src);
       if (frame) {
@@ -128,8 +123,8 @@ window.Vault.App = (() => {
       document.querySelectorAll('.showcase-game-btn').forEach((btn) => {
         const active = btn.dataset.showcaseGame === activeShowcaseGame;
         btn.className = active
-          ? 'showcase-game-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shadow-sm transition cursor-pointer'
-          : 'showcase-game-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--v-bg)] border border-[var(--v-border)] text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer';
+          ? 'showcase-game-btn vault-btn vault-btn-primary'
+          : 'showcase-game-btn vault-btn';
       });
     }
 
@@ -154,15 +149,11 @@ window.Vault.App = (() => {
         Object.entries(sectionMap).forEach(([key, el]) => {
           el?.classList.toggle('hidden', key !== target);
         });
-        // Lazy-mount active showcase game iframe only when Tab 6 is opened (zero startup GPU cost!)
         if (target === 'abyssal') {
           selectShowcaseGame(activeShowcaseGame, true);
         }
         document.querySelectorAll('.section-tab').forEach((b) => {
-          const active = b === tab;
-          b.className = active
-            ? 'section-tab px-4 py-2 rounded-xl text-xs font-bold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shadow-sm transition cursor-pointer'
-            : 'section-tab px-4 py-2 rounded-xl text-xs font-semibold text-[var(--v-muted)] hover:text-[var(--v-fg)] transition cursor-pointer';
+          b.classList.toggle('is-active', b === tab);
         });
         window.Vault.Audio.play('mech');
       });

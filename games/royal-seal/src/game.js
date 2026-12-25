@@ -232,8 +232,8 @@
     g.font = '600 11px "IBM Plex Mono", monospace';
     g.fillText(`${c.guild}  ·  ${c.year}`, W * 0.5, 134);
 
-    // Letterpress debossed title (light pillow highlight below + deep ink above)
-    g.font = '700 21px "Cinzel", Georgia, serif';
+    // Letterpress debossed title (full Vietnamese serif coverage via Cormorant Garamond)
+    g.font = '700 24px "Cormorant Garamond", "EB Garamond", Georgia, serif';
     g.fillStyle = 'rgba(255,255,255,0.75)';
     g.fillText(c.title, W * 0.5, 165);
     g.fillStyle = '#241c17';

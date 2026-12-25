@@ -1,6 +1,5 @@
 /* ============================================================================
-   TACTILE STYLE VAULT — Material Surfaces & Component Styles
-   (Semantic tokens live in css/tokens.css)
+   TACTILE STYLE VAULT — Archival Studio Chrome & Tactile Material Surfaces
    ============================================================================ */
 * {
   box-sizing: border-box;
@@ -9,12 +8,227 @@
 body {
   background-color: var(--v-bg);
   color: var(--v-fg);
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   margin: 0;
   padding: 0;
 }
 
-/* Subtle procedural paper grain */
+.font-mono,
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Studio Controls — Crisp Architectural Geometry (Zero Bubble-Pill Slop) */
+.vault-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 3px;
+  border: 1px solid var(--v-border);
+  background: var(--v-card);
+  color: var(--v-fg);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+}
+.vault-btn:hover {
+  border-color: var(--v-border-strong);
+  background: var(--v-surface);
+}
+.vault-btn-primary {
+  background: var(--v-primary);
+  color: var(--v-primary-fg);
+  border-color: var(--v-primary);
+  font-weight: 600;
+}
+.vault-btn-primary:hover {
+  background: var(--v-accent);
+  border-color: var(--v-accent);
+  color: #ffffff;
+}
+.vault-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--v-muted);
+}
+.vault-btn-ghost:hover {
+  color: var(--v-fg);
+  background: var(--v-surface);
+  border-color: transparent;
+}
+
+/* Architectural Underline Navigation Tabs */
+.studio-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--v-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.studio-nav::-webkit-scrollbar {
+  display: none;
+}
+.section-tab {
+  position: relative;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--v-muted);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms ease-out, border-color 160ms ease-out;
+}
+.section-tab:hover {
+  color: var(--v-fg);
+}
+.section-tab.is-active {
+  color: var(--v-fg);
+  font-weight: 700;
+  border-bottom-color: var(--v-accent);
+}
+.section-tab .tab-count {
+  margin-left: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--v-muted);
+}
+.section-tab.is-active .tab-count {
+  color: var(--v-accent);
+}
+
+/* Flat Editorial Filter Strip */
+.filter-btn {
+  padding: 6px 10px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--v-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.filter-btn:hover {
+  color: var(--v-fg);
+  background: var(--v-surface);
+}
+.filter-btn.is-active {
+  background: var(--v-primary);
+  color: var(--v-primary-fg);
+  border-color: var(--v-primary);
+  font-weight: 600;
+}
+
+/* Search Input */
+.vault-input {
+  padding: 7px 11px;
+  border-radius: 3px;
+  border: 1px solid var(--v-border);
+  background: var(--v-card);
+  color: var(--v-fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  transition: border-color 150ms ease-out;
+}
+.vault-input:focus {
+  outline: none;
+  border-color: var(--v-accent);
+}
+.vault-input::placeholder {
+  color: var(--v-muted);
+}
+
+/* Specimen Card (Clean Editorial Sheet — Zero Nested Card Cages) */
+.style-card {
+  background: var(--v-card);
+  border: 1px solid var(--v-border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--v-shadow);
+  transition: border-color 180ms ease-out;
+}
+.style-card:hover {
+  border-color: var(--v-border-strong);
+}
+.style-card > div:first-child {
+  border-bottom: 1px solid var(--v-border);
+}
+
+.spec-drawer {
+  border-top: 1px solid var(--v-border);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+.spec-kw {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--v-muted);
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--v-border-strong);
+  text-underline-offset: 3px;
+  transition: color 140ms ease-out, text-decoration-color 140ms ease-out;
+}
+.spec-kw:hover {
+  color: var(--v-accent);
+  text-decoration-color: var(--v-accent);
+}
+
+.card-action-link {
+  background: transparent;
+  border: 0;
+  padding: 3px 4px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--v-muted);
+  cursor: pointer;
+  transition: color 140ms ease-out;
+}
+.card-action-link:hover {
+  color: var(--v-fg);
+}
+.card-action-link.is-accent {
+  color: var(--v-fg);
+  font-weight: 600;
+}
+.card-action-link.is-accent:hover {
+  color: var(--v-accent);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================================
+   LIVE DEMO MATERIAL SURFACES (Preserved 100% for all 52 Specimens)
+   ============================================================================ */
 .paper-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
 }
@@ -139,7 +353,7 @@ body {
   background-size: 24px 24px;
 }
 
-/* 8. Liquid Glass Game HUD (Clear / Tinted / High-Contrast WCAG 4.5:1) */
+/* 8. Liquid Glass Game HUD */
 .game-liquid-hud {
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -188,10 +402,9 @@ body {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55), inset 0 -2px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* 10. 7-Layer CRT Glass Curvature + Aperture Grille + Dust Glare */
+/* 10. 7-Layer CRT Glass Curvature + Aperture Grille */
 .crt-glass-overlay {
   background:
-    /* Aperture Grille vertical micro-bars */
     repeating-linear-gradient(
       90deg,
       rgba(255, 176, 0, 0.04) 0px,
@@ -199,7 +412,6 @@ body {
       rgba(0, 0, 0, 0.22) 1px,
       rgba(0, 0, 0, 0.22) 3px
     ),
-    /* Horizontal Scanlines */
     repeating-linear-gradient(
       0deg,
       rgba(0, 0, 0, 0.28) 0px,
@@ -207,7 +419,6 @@ body {
       transparent 1px,
       transparent 3px
     ),
-    /* Subtle glass glare reflection */
     radial-gradient(ellipse at 24% 18%, rgba(255, 232, 180, 0.12) 0%, transparent 45%);
   box-shadow:
     inset 0 0 46px rgba(0, 0, 0, 0.85),
@@ -241,29 +452,30 @@ body {
   image-rendering: crisp-edges;
 }
 
-/* Upgraded Badge */
-.badge-upgraded {
-  background: linear-gradient(135deg, #c87d32 0%, #a54e1d 100%);
-  color: #fff9f0;
-}
-
-/* Skip offscreen layout/paint cost across 42+ cards with zero visual change */
+/* Skip offscreen layout/paint cost across 52 cards with zero visual change */
 .style-card:not(.card-expanded) {
   content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  contain-intrinsic-size: auto 390px;
 }
 
 /* Cinema Inspector Fullscreen Mode (preserves live WebGL2 contexts!) */
 .style-card.card-expanded {
   position: fixed;
-  inset: 64px 4vw 3vh 4vw;
+  inset: 60px 4vw 3vh 4vw;
   max-width: 1080px;
-  max-height: calc(97vh - 64px);
+  max-height: calc(97vh - 60px);
   margin: auto;
   z-index: 60;
   overflow-y: auto;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
 }
 .style-card.card-expanded > div:first-child {
-  height: min(50vh, 450px) !important;
+  height: min(52vh, 460px) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

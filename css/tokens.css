@@ -1,49 +1,57 @@
 /* ============================================================================
-   TACTILE STYLE VAULT — Design Tokens (4px Grid, Semantic Light/Dark)
+   TACTILE STYLE VAULT — Archival Swiss Specimen Design Tokens
+   4px grid · 2 font families (Space Grotesk + IBM Plex Mono) · 1 signal accent
+   WCAG AA+ contrast in both Archival Paper (Light) & Anodized Graphite (Dark)
    ============================================================================ */
 :root {
-  --v-bg: #f6f4ef;
-  --v-surface: #efece4;
-  --v-card: #ffffff;
-  --v-border: #e0dad0;
-  --v-fg: #1b1d21;
-  --v-muted: #5a6270;
-  --v-primary: #1b365d;
-  --v-primary-fg: #ffffff;
-  --v-accent: #c85a32;
-  --v-code-bg: #f1eee7;
-  --v-code-fg: #2b2723;
-  --v-shadow: 0 2px 10px rgba(27, 29, 33, 0.05);
+  --v-bg: #f2efe9;
+  --v-surface: #e8e3d9;
+  --v-card: #faf8f4;
+  --v-border: #d5cec1;
+  --v-border-strong: #b6aea0;
+  --v-fg: #161614;
+  --v-muted: #55524b;
+  --v-primary: #161614;
+  --v-primary-fg: #faf8f4;
+  --v-accent: #d64218;
+  --v-code-bg: #ebe6dc;
+  --v-code-fg: #22201c;
+  --v-shadow: 0 1px 2px rgba(22, 22, 20, 0.06);
+
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   body.auto-theme {
-    --v-bg: #121418;
-    --v-surface: #181b21;
-    --v-card: #1d2128;
-    --v-border: #2e3440;
-    --v-fg: #f2f1ed;
-    --v-muted: #9aa3b2;
-    --v-primary: #e8b85a;
-    --v-primary-fg: #14161b;
-    --v-accent: #ff6b35;
-    --v-code-bg: #111317;
+    --v-bg: #101113;
+    --v-surface: #16171a;
+    --v-card: #1b1c20;
+    --v-border: #2c2e35;
+    --v-border-strong: #434752;
+    --v-fg: #f0ede6;
+    --v-muted: #9a9891;
+    --v-primary: #f0ede6;
+    --v-primary-fg: #101113;
+    --v-accent: #ff5a26;
+    --v-code-bg: #121316;
     --v-code-fg: #e2dfd7;
-    --v-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --v-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   }
 }
 
 body.theme-dark {
-  --v-bg: #121418;
-  --v-surface: #181b21;
-  --v-card: #1d2128;
-  --v-border: #2e3440;
-  --v-fg: #f2f1ed;
-  --v-muted: #9aa3b2;
-  --v-primary: #e8b85a;
-  --v-primary-fg: #14161b;
-  --v-accent: #ff6b35;
-  --v-code-bg: #111317;
+  --v-bg: #101113;
+  --v-surface: #16171a;
+  --v-card: #1b1c20;
+  --v-border: #2c2e35;
+  --v-border-strong: #434752;
+  --v-fg: #f0ede6;
+  --v-muted: #9a9891;
+  --v-primary: #f0ede6;
+  --v-primary-fg: #101113;
+  --v-accent: #ff5a26;
+  --v-code-bg: #121316;
   --v-code-fg: #e2dfd7;
-  --v-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --v-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }

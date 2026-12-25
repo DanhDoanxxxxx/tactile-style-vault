@@ -1,5 +1,5 @@
 // ============================================================================
-// UI VIEW — Styles Vault (32 Interactive Styles + Editable Swatches + Safe XSS)
+// UI VIEW — Styles Vault (52 Clean Archival Specimen Sheets + Cinema Inspector)
 // ============================================================================
 window.Vault = window.Vault || {};
 window.Vault.UI = window.Vault.UI || {};
@@ -60,10 +60,10 @@ window.Vault.UI.StylesView = (() => {
     const ldBtn = document.getElementById('insp-lookdev-btn');
     if (ldBtn) {
       const mod = window.Vault.GpuPool?.isLookDevModified?.();
-      ldBtn.textContent = mod ? '🎛️ Look-Dev ●' : '🎛️ Look-Dev';
+      ldBtn.textContent = mod ? 'Look-Dev •' : 'Look-Dev';
     }
     const speedBtn = document.getElementById('insp-speed-btn');
-    if (speedBtn) speedBtn.textContent = `⚡ ${ld.speed.toFixed(ld.speed % 1 === 0 ? 0 : 2)}×`;
+    if (speedBtn) speedBtn.textContent = `${ld.speed.toFixed(ld.speed % 1 === 0 ? 0 : 2)}×`;
     applyLookDevToExpanded();
   }
 
@@ -88,13 +88,13 @@ window.Vault.UI.StylesView = (() => {
     const idx = visible.indexOf(expandedCard);
     const titleEl = expandedCard.querySelector('h2');
     const lbl = document.getElementById('insp-label');
-    if (lbl) lbl.textContent = `${idx >= 0 ? `[${idx + 1}/${visible.length}] ` : ''}${titleEl ? titleEl.textContent : ''}`;
+    if (lbl) lbl.textContent = `${idx >= 0 ? `${idx + 1}/${visible.length} · ` : ''}${titleEl ? titleEl.textContent : ''}`;
     const snapBtn = document.getElementById('insp-snap-btn');
     if (snapBtn) snapBtn.disabled = !expandedCard.querySelector('canvas');
     const pauseBtn = document.getElementById('insp-pause-btn');
     if (pauseBtn) {
       const p = window.Vault.GpuPool?.isPaused();
-      pauseBtn.textContent = p ? '▶ Chạy tiếp' : '⏸ Đóng băng';
+      pauseBtn.textContent = p ? 'Chạy tiếp' : 'Đóng băng';
     }
     syncLookDevInputs();
   }
@@ -112,7 +112,7 @@ window.Vault.UI.StylesView = (() => {
     if (!expandedCard) return;
     const cv = expandedCard.querySelector('canvas');
     if (!cv) {
-      showToast('Phong cách này dùng thuần CSS/SVG — hãy dùng ⚡ Export để lấy mã nguồn!');
+      showToast('Mẫu này dựng bằng CSS/SVG — hãy dùng Export để lấy mã nguồn.');
       return;
     }
     const dataUrl = window.Vault.GpuPool?.snapshotCanvas(cv);
@@ -125,7 +125,7 @@ window.Vault.UI.StylesView = (() => {
     a.download = `tactile-vault-${expandedCard.dataset.id || 'snapshot'}.png`;
     a.click();
     window.Vault.Audio.play('stamp');
-    showToast(`Đã chụp ảnh PNG sắc nét (${a.download})!`);
+    showToast(`Đã lưu ảnh PNG (${a.download})`);
   }
 
   function setExpandedCard(card) {
@@ -153,7 +153,7 @@ window.Vault.UI.StylesView = (() => {
     expandedCard = card;
     card.classList.add('card-expanded');
     const btn = card.querySelector('.expand-btn');
-    if (btn) btn.textContent = '✕ Thu nhỏ';
+    if (btn) btn.textContent = 'Thu nhỏ';
     backdrop?.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     syncInspectorBar();
@@ -167,80 +167,83 @@ window.Vault.UI.StylesView = (() => {
     const pal = window.Vault.Storage.getPalette(s.id, s.palette);
 
     const card = document.createElement('article');
-    card.className = 'style-card bg-[var(--v-card)] border border-[var(--v-border)] rounded-2xl overflow-hidden flex flex-col shadow-sm';
+    card.className = 'style-card';
     card.dataset.id = s.id;
     card.dataset.cat = s.cat;
     card.dataset.upgraded = s.upgraded ? '1' : '0';
-    card.dataset.search = `${s.title} ${s.genre || ''} ${(s.keywords || []).join(' ')} ${s.desc || ''}`.toLowerCase();
+    card.dataset.search = `${s.title} ${s.genre || ''} ${(s.keywords || []).join(' ')} ${s.desc || ''} ${s.pitfall || ''} ${s.upgradeNote || ''}`.toLowerCase();
 
     const stageHtml = s.isCustom
-      ? `<div class="custom-stage h-44 p-5 flex flex-col justify-between transition-all" style="background: linear-gradient(135deg, ${escapeHtml(pal[0] || '#1B365D')}, ${escapeHtml(pal[1] || '#D95D39')})">
-           <span class="self-start px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-black/45 text-white">CUSTOM STYLE</span>
-           <div class="text-white/90 text-xs font-medium">Bấm 🎨 Đổi màu bên dưới để phối lại gradient trực tiếp</div>
+      ? `<div class="custom-stage h-44 p-5 flex flex-col justify-between transition-all" style="background: linear-gradient(135deg, ${escapeHtml(pal[0] || '#161614')}, ${escapeHtml(pal[1] || '#D64218')})">
+           <span class="self-start text-[11px] font-mono font-semibold text-white/90">CUSTOM</span>
+           <div class="text-white/90 text-[13px]">Chọn Đổi màu bên dưới để phối lại dải màu trực tiếp</div>
          </div>`
       : getStageMarkup(s.id);
 
-    const upgradeBanner = s.upgraded && s.upgradeNote
-      ? `<div class="px-2.5 py-1.5 rounded-lg text-[11px] bg-amber-500/12 border border-amber-500/30 font-medium">✨ ${escapeHtml(s.upgradeNote)}</div>`
-      : '';
+    const hasSpecs = Boolean(s.upgradeNote || s.pitfall || (s.keywords && s.keywords.length) || s.recipe);
 
-    const pitfallBox = s.pitfall
-      ? `<div class="text-[11px] text-[var(--v-muted)] bg-[var(--v-bg)] px-2.5 py-1.5 rounded-lg border-l-2 border-[var(--v-accent)]"><strong class="text-[var(--v-fg)]">Bẫy kỹ thuật:</strong> ${escapeHtml(s.pitfall)}</div>`
-      : '';
+    const specSections = [];
+    if (s.upgradeNote) {
+      specSections.push(`<p class="text-[12.5px] leading-relaxed"><strong class="text-[var(--v-fg)]">Chuẩn 2026:</strong> <span class="text-[var(--v-muted)]">${escapeHtml(s.upgradeNote)}</span></p>`);
+    }
+    if (s.pitfall) {
+      specSections.push(`<p class="text-[12.5px] leading-relaxed"><strong class="text-[var(--v-accent)]">Bẫy kỹ thuật:</strong> <span class="text-[var(--v-muted)]">${escapeHtml(s.pitfall)}</span></p>`);
+    }
+    if (s.keywords && s.keywords.length) {
+      const kws = s.keywords
+        .map((kw) => `<button type="button" class="spec-kw" title="Bấm để copy từ khóa nghiên cứu">${escapeHtml(kw)}</button>`)
+        .join('<span class="text-[var(--v-border-strong)] mx-1.5">·</span>');
+      specSections.push(`<div class="flex flex-wrap items-center leading-relaxed"><span class="text-[11.5px] font-mono text-[var(--v-muted)] mr-2">Từ khóa:</span>${kws}</div>`);
+    }
+    if (s.recipe) {
+      specSections.push(`<pre class="p-2.5 rounded-[3px] text-[11.5px] font-mono bg-[var(--v-code-bg)] text-[var(--v-code-fg)] border border-[var(--v-border)] overflow-x-auto m-0">${escapeHtml(s.recipe)}</pre>`);
+    }
 
     card.innerHTML = `
       ${stageHtml}
-      <div class="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
-        <div class="space-y-2">
+      <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+        <div class="space-y-1.5">
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold leading-snug">${s.num ? s.num + '. ' : ''}${escapeHtml(s.title)}</h2>
-              <span class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded bg-[var(--v-bg)] border border-[var(--v-border)] text-[var(--v-muted)]">${escapeHtml(s.genre || 'Custom')}</span>
+            <div class="min-w-0">
+              <h2 class="text-[15px] font-bold tracking-[-0.015em] leading-snug text-[var(--v-fg)]">${escapeHtml(s.title)}</h2>
+              <div class="text-[12.5px] text-[var(--v-muted)] mt-0.5">${escapeHtml(s.genre || 'Tùy chỉnh')}${s.cat === 'webgpu' ? ' · WebGL2 Shader' : ''}</div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" class="expand-btn px-2 py-1 rounded-lg border border-[var(--v-border)] text-xs leading-none cursor-pointer opacity-75 hover:opacity-100 hover:border-[var(--v-primary)] transition" title="Phóng to Cinema Inspector">
-                ⛶
-              </button>
-              <button type="button" class="fav-btn px-2 py-1 rounded-lg border border-[var(--v-border)] text-sm leading-none cursor-pointer transition ${isFav ? 'bg-amber-400/20 text-amber-500 border-amber-400/50' : 'opacity-60 hover:opacity-100'}" title="Lưu vào Yêu thích">
-                ${isFav ? '★' : '☆'}
-              </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="expand-btn px-2 py-1 rounded-[2px] border border-transparent hover:border-[var(--v-border)] text-[13px] leading-none text-[var(--v-muted)] hover:text-[var(--v-fg)] cursor-pointer transition-colors duration-150" title="Phóng to Cinema Inspector">⛶</button>
+              <button type="button" class="fav-btn px-2 py-1 rounded-[2px] border border-transparent hover:border-[var(--v-border)] text-[14px] leading-none cursor-pointer transition-colors duration-150 ${isFav ? 'text-[var(--v-accent)]' : 'text-[var(--v-muted)] hover:text-[var(--v-fg)]'}" title="Lưu mẫu yêu thích">${isFav ? '★' : '☆'}</button>
             </div>
           </div>
-          ${upgradeBanner}
-          <p class="text-xs text-[var(--v-muted)] leading-relaxed">${escapeHtml(s.desc)}</p>
-          ${pitfallBox}
-          <div class="flex flex-wrap gap-1 pt-0.5">
-            ${(s.keywords || []).map((kw) => `<button type="button" class="kw-pill px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--v-bg)] border border-[var(--v-border)] text-[var(--v-muted)] hover:text-[var(--v-fg)] cursor-pointer" title="Bấm để copy từ khóa nghiên cứu">${escapeHtml(kw)}</button>`).join('')}
-          </div>
+
+          <p class="text-[13px] text-[var(--v-muted)] leading-relaxed">${escapeHtml(s.desc)}</p>
+
+          ${hasSpecs ? `<div class="spec-drawer hidden space-y-2">${specSections.join('')}</div>` : ''}
         </div>
 
         <div class="space-y-2 pt-2.5 border-t border-[var(--v-border)]">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="style-palette-slot"></div>
-            <div class="flex items-center gap-2.5 text-xs font-medium">
-              <button type="button" class="export-pack-btn px-2 py-0.5 rounded-md bg-[var(--v-bg)] border border-[var(--v-border)] text-[var(--v-primary)] font-semibold hover:border-[var(--v-primary)] cursor-pointer transition" title="Xuất CSS Tokens, GLSL/TSL & Art Direction Prompt">⚡ Export</button>
-              ${s.recipe ? `<button type="button" class="recipe-toggle text-[var(--v-primary)] hover:underline cursor-pointer">Công thức</button>` : ''}
-              <button type="button" class="note-toggle text-[var(--v-muted)] hover:text-[var(--v-fg)] cursor-pointer">${noteText ? '📝 Đã ghi chú' : '+ Ghi chú'}</button>
-              ${s.isCustom ? `<button type="button" class="del-custom-btn text-rose-500 hover:underline cursor-pointer">Xóa</button>` : ''}
+            <div class="flex items-center gap-2.5">
+              <button type="button" class="export-pack-btn card-action-link is-accent" title="Xuất CSS Tokens, GLSL/TSL, Godot 4 & Art Prompt">Export</button>
+              ${hasSpecs ? `<button type="button" class="spec-toggle card-action-link">Thông số</button>` : ''}
+              <button type="button" class="note-toggle card-action-link">${noteText ? 'Ghi chú •' : 'Ghi chú'}</button>
+              ${s.isCustom ? `<button type="button" class="del-custom-btn card-action-link hover:!text-rose-600">Xóa</button>` : ''}
             </div>
           </div>
-          ${s.recipe ? `<pre class="recipe-box hidden p-2.5 rounded-xl text-[11px] font-mono bg-[var(--v-code-bg)] text-[var(--v-code-fg)] overflow-x-auto m-0">${escapeHtml(s.recipe)}</pre>` : ''}
-          <div class="note-box hidden space-y-1.5">
-            <textarea class="note-input w-full p-2 rounded-lg text-xs bg-[var(--v-bg)] border border-[var(--v-border)]" rows="2" placeholder="Ghi lại ý tưởng game, link Are.na/Cosmos hoặc thông số...">${escapeHtml(noteText)}</textarea>
+          <div class="note-box hidden">
+            <textarea class="note-input vault-input w-full text-[12.5px]" rows="2" placeholder="Ghi lại ý tưởng game, link Are.na/Cosmos hoặc thông số...">${escapeHtml(noteText)}</textarea>
           </div>
         </div>
       </div>
     `;
 
-    // Mount live editable swatch bar on every style card!
+    // Mount Pantone-style live editable ink chip bar
     window.Vault.UI.PaletteBar.mount(card.querySelector('.style-palette-slot'), {
       id: s.id,
-      defaultPalette: s.palette || ['#1B365D', '#D95D39'],
+      defaultPalette: s.palette || ['#161614', '#D64218'],
       onChange: (updatedPalette) => {
-        // For custom style cards, live-update their hero gradient!
         const customStage = card.querySelector('.custom-stage');
         if (customStage) {
-          customStage.style.background = `linear-gradient(135deg, ${updatedPalette[0] || '#1B365D'}, ${updatedPalette[1] || '#D95D39'})`;
+          customStage.style.background = `linear-gradient(135deg, ${updatedPalette[0] || '#161614'}, ${updatedPalette[1] || '#D64218'})`;
         }
       }
     });
@@ -257,13 +260,13 @@ window.Vault.UI.StylesView = (() => {
       window.Vault.Storage.save();
       const nowFav = st.favorites.includes(s.id);
       e.currentTarget.textContent = nowFav ? '★' : '☆';
-      e.currentTarget.className = `fav-btn px-2 py-1 rounded-lg border text-sm leading-none cursor-pointer transition ${nowFav ? 'bg-amber-400/20 text-amber-500 border-amber-400/50' : 'border-[var(--v-border)] opacity-60 hover:opacity-100'}`;
+      e.currentTarget.className = `fav-btn px-2 py-1 rounded-[2px] border border-transparent hover:border-[var(--v-border)] text-[14px] leading-none cursor-pointer transition-colors duration-150 ${nowFav ? 'text-[var(--v-accent)]' : 'text-[var(--v-muted)] hover:text-[var(--v-fg)]'}`;
       updateFavCounter();
       window.Vault.Audio.play('chime');
       applyFilters();
     });
 
-    card.querySelectorAll('.kw-pill').forEach((btn) => {
+    card.querySelectorAll('.spec-kw').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.Vault.Audio.play('mech');
         copyText(btn.textContent, `Đã copy từ khóa: ${btn.textContent}`);
@@ -274,8 +277,12 @@ window.Vault.UI.StylesView = (() => {
       window.Vault.UI.Exporter?.open(s);
     });
 
-    card.querySelector('.recipe-toggle')?.addEventListener('click', () => {
-      card.querySelector('.recipe-box').classList.toggle('hidden');
+    card.querySelector('.spec-toggle')?.addEventListener('click', (e) => {
+      const drawer = card.querySelector('.spec-drawer');
+      if (!drawer) return;
+      const open = drawer.classList.toggle('hidden') === false;
+      e.currentTarget.textContent = open ? 'Ẩn thông số' : 'Thông số';
+      window.Vault.Audio.play('mech');
     });
 
     card.querySelector('.note-toggle')?.addEventListener('click', () => {
@@ -286,17 +293,16 @@ window.Vault.UI.StylesView = (() => {
       const st = window.Vault.Storage.get();
       st.notes[s.id] = e.target.value;
       window.Vault.Storage.save();
-      card.querySelector('.note-toggle').textContent = e.target.value.trim() ? '📝 Đã ghi chú' : '+ Ghi chú';
+      card.querySelector('.note-toggle').textContent = e.target.value.trim() ? 'Ghi chú •' : 'Ghi chú';
     });
 
     card.querySelector('.del-custom-btn')?.addEventListener('click', () => {
       const st = window.Vault.Storage.get();
       st.customStyles = st.customStyles.filter((c) => c.id !== s.id);
       window.Vault.Storage.save();
-      // Non-destructive DOM removal (keeps all 32 built-in GPU/2D engines intact!)
       card.remove();
       updateFavCounter();
-      showToast('Đã xóa style tùy chỉnh');
+      showToast('Đã xóa mẫu tùy chỉnh');
     });
 
     return card;
@@ -317,7 +323,6 @@ window.Vault.UI.StylesView = (() => {
     const all = [...window.Vault.Storage.get().customStyles, ...window.Vault.StylesCatalog];
     all.forEach((s) => grid.appendChild(buildCard(s)));
 
-    // Mount all 8 engines cleanly once
     const E = window.Vault.Engines;
     E.Core.mountAll();
     E.Wave1.mountAll();
@@ -332,7 +337,6 @@ window.Vault.UI.StylesView = (() => {
     applyFilters();
   }
 
-  // Incremental prepend so adding a custom style NEVER tears down WebGL2 contexts!
   function prependCustomStyle(item) {
     const grid = document.getElementById('style-grid');
     if (!grid) return;
@@ -362,10 +366,7 @@ window.Vault.UI.StylesView = (() => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
         document.querySelectorAll('.filter-btn').forEach((b) => {
-          const active = b === btn;
-          b.className = active
-            ? 'filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--v-primary)] text-[var(--v-primary-fg)] shrink-0 cursor-pointer'
-            : 'filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--v-card)] border border-[var(--v-border)] shrink-0 cursor-pointer';
+          b.classList.toggle('is-active', b === btn);
         });
         applyFilters();
       });
@@ -399,7 +400,6 @@ window.Vault.UI.StylesView = (() => {
       window.Vault.Audio.play('mech');
     });
 
-    // Live Look-Dev Sliders inside Cinema Inspector Pro
     document.getElementById('ld-speed')?.addEventListener('input', (e) => {
       window.Vault.GpuPool?.setSpeed(parseFloat(e.target.value));
       syncLookDevInputs();
