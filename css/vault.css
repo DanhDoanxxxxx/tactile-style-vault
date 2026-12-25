@@ -458,7 +458,23 @@ pre {
   contain-intrinsic-size: auto 390px;
 }
 
-/* Cinema Inspector Fullscreen Mode (preserves live WebGL2 contexts!) */
+/* Cinema Inspector Fullscreen Mode (preserves live WebGL2/WebGPU contexts!) */
+#inspector-backdrop {
+  background: rgba(10, 11, 13, 0.82);
+}
+#inspector-bar,
+#inspector-lookdev {
+  background: rgba(20, 21, 24, 0.96);
+  color: #f0ede6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+#inspector-bar button:not(#insp-snap-btn) {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f0ede6;
+}
+#inspector-bar button:not(#insp-snap-btn):hover {
+  background: rgba(255, 255, 255, 0.18);
+}
 .style-card.card-expanded {
   position: fixed;
   inset: 60px 4vw 3vh 4vw;

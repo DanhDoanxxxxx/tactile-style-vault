@@ -429,27 +429,43 @@ fn fs_render(in: VsOut) -> @location(0) vec4<f32> {
       });
       const uArr = new Float32Array(8);
 
-      const mod = device.createShaderModule({ code: SAND_WGSL });
-      const bgl = device.createBindGroupLayout({
+      const compMod = device.createShaderModule({ code: SAND_WGSL });
+      const rendMod = device.createShaderModule({
+        code: SAND_WGSL.replace('var<storage, read_write> grains', 'var<storage, read> grains')
+          .replace(/@compute[\s\S]*?struct VsOut/, 'struct VsOut')
+      });
+      const compBgl = device.createBindGroupLayout({
         entries: [
-          { binding: 0, visibility: GPUShaderStage.COMPUTE | GPUShaderStage.VERTEX, buffer: { type: 'uniform' } },
-          { binding: 1, visibility: GPUShaderStage.COMPUTE | GPUShaderStage.VERTEX, buffer: { type: 'storage' } }
+          { binding: 0, visibility: GPUShaderStage.COMPUTE, buffer: { type: 'uniform' } },
+          { binding: 1, visibility: GPUShaderStage.COMPUTE, buffer: { type: 'storage' } }
         ]
       });
-      const layout = device.createPipelineLayout({ bindGroupLayouts: [bgl] });
+      const rendBgl = device.createBindGroupLayout({
+        entries: [
+          { binding: 0, visibility: GPUShaderStage.VERTEX, buffer: { type: 'uniform' } },
+          { binding: 1, visibility: GPUShaderStage.VERTEX, buffer: { type: 'read-only-storage' } }
+        ]
+      });
 
       const compPipe = device.createComputePipeline({
-        layout,
-        compute: { module: mod, entryPoint: 'cs_main' }
+        layout: device.createPipelineLayout({ bindGroupLayouts: [compBgl] }),
+        compute: { module: compMod, entryPoint: 'cs_main' }
       });
       const renderPipe = device.createRenderPipeline({
-        layout,
-        vertex: { module: mod, entryPoint: 'vs_main' },
-        fragment: { module: mod, entryPoint: 'fs_main', targets: [{ format }] },
+        layout: device.createPipelineLayout({ bindGroupLayouts: [rendBgl] }),
+        vertex: { module: rendMod, entryPoint: 'vs_main' },
+        fragment: { module: rendMod, entryPoint: 'fs_main', targets: [{ format }] },
         primitive: { topology: 'triangle-list' }
       });
-      const bindGroup = device.createBindGroup({
-        layout: bgl,
+      const compGroup = device.createBindGroup({
+        layout: compBgl,
+        entries: [
+          { binding: 0, resource: { buffer: uniformBuf } },
+          { binding: 1, resource: { buffer: grainBuf } }
+        ]
+      });
+      const rendGroup = device.createBindGroup({
+        layout: rendBgl,
         entries: [
           { binding: 0, resource: { buffer: uniformBuf } },
           { binding: 1, resource: { buffer: grainBuf } }
@@ -472,7 +488,7 @@ fn fs_render(in: VsOut) -> @location(0) vec4<f32> {
         const enc = device.createCommandEncoder();
         const cp = enc.beginComputePass();
         cp.setPipeline(compPipe);
-        cp.setBindGroup(0, bindGroup);
+        cp.setBindGroup(0, compGroup);
         cp.dispatchWorkgroups(Math.ceil(COUNT / 64));
         cp.end();
 
@@ -485,7 +501,7 @@ fn fs_render(in: VsOut) -> @location(0) vec4<f32> {
           }]
         });
         rp.setPipeline(renderPipe);
-        rp.setBindGroup(0, bindGroup);
+        rp.setBindGroup(0, rendGroup);
         rp.draw(6, COUNT);
         rp.end();
         device.queue.submit([enc.finish()]);
