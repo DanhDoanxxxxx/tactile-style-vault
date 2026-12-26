@@ -882,6 +882,47 @@ fn cs_diffuse(@builtin(global_invocation_id) gid: vec3<u32>) {
   let lap = (n + s + e + w) * 0.25 - c;
   dstBuf[idx] = c + lap * (0.22 * washiFiber(gid.x, gid.y) * wetness);
 }`
+  },
+  {
+    id: 'bento-grid',
+    num: 55,
+    title: 'Bento Grid SaaS AI (12-Col OKLCH · Squircle · 60fps Spotlight)',
+    cat: 'graphic',
+    genre: 'SaaS AI / DevTools / Analytics Dashboard / Sci-Fi Menu',
+    upgraded: true,
+    upgradeNote: 'UI Systems 2026: Lưới 12 cột khép kín [7+5] & [4+3+5] chuẩn WCAG (không dense), hệ màu OKLCH Sáng/Tối, bo góc đồng tâm + corner-shape: squircle & Mouse Spotlight CSS vars',
+    keywords: ['Bento Grid 12-Col [7+5]', 'OKLCH 60-30-10 Dark Mode', 'corner-shape: squircle', 'Zero-Rerender Mouse Spotlight'],
+    desc: 'Chuẩn mực giao diện SaaS AI (Linear, Raycast, Vercel, Apple): lưới 12 cột bất đối xứng khép kín phân cấp bằng diện tích ô, chứa lát cắt UI sản phẩm thật (Agent Trace, Smart Router, P99 Sparkline, PII Redact, SDK). Bấm Light/Dark để kiểm tra độ nâng tầng OKLCH không dùng #000/#FFF, bấm ⌘K Route và rê chuột để xem đèn Spotlight 60fps chạy hoàn toàn bằng CSS variables.',
+    pitfall: 'Tuyệt đối không dùng grid-auto-flow: dense (phá vỡ thứ tự Tab WCAG 2.2), không dán icon/ảnh stock vô nghĩa vào ô, và không dùng nền #000 chữ #FFF gây quầng sáng halation.',
+    palette: ['#09090B', '#141417', '#6366F1', '#22D3EE', '#F4F4F5'],
+    recipe: `/* Bo góc đồng tâm + nâng cấp Squircle + 60fps Mouse Spotlight */
+.bento-cell {
+  --r: 14px; border-radius: var(--r);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
+  background: radial-gradient(240px circle at var(--mx) var(--my), oklch(0.673 0.182 276.9 / 0.16), transparent 65%), #141417;
+}
+@supports (corner-shape: squircle) { .bento-cell { corner-shape: squircle; } }`
+  },
+  {
+    id: 'neobrutalism',
+    num: 56,
+    title: 'Neo-Brutalism / Pop-Art Print (Hard 0-Blur Shadow · 3px Ink)',
+    cat: 'graphic',
+    genre: 'Indie Creator / Arcade Menu / Zine / Pop-Art Game UI',
+    upgraded: true,
+    upgradeNote: 'UI Systems 2026: Đối trọng chống SaaS bóng bẩy — nền giấy kem #FFFDF5, viền mực 3px #0B0B0B, bóng cứng blur=0 khớp hành trình bấm + nhãn dán xoay góc',
+    keywords: ['Neubrutalism Gumroad UI', 'Hard Offset Shadow 0-Blur', 'Pop-Art Print Contrast', 'Mechanical Press Travel'],
+    desc: 'Ngôn ngữ chống lại vẻ bóng bẩy rập khuôn của AI SaaS: nền giấy kem ấm #FFFDF5 phối mảng màu bão hòa cao (#FFD23F, #FF6B6B, #74B9FF), viền đen 3px sắc lẹm và bóng cứng dịch góc 4px 4px 0 #0B0B0B (blur = 0). Bấm nút CTA để cảm nhận hành trình lún +3px khớp độ dày bóng, đổi bán kính 0px/6px/10px và đổi màu giấy ngay trực tiếp.',
+    pitfall: 'Đừng thêm blur mờ vào bóng đổ hoặc dùng độ dày viền mảnh 1px xám nhạt — sức nặng thị giác của Neo-Brutalism nằm ở độ tương phản mực in tuyệt đối và khoảng nghỉ thoáng.',
+    palette: ['#FFFDF5', '#0B0B0B', '#FFD23F', '#FF6B6B', '#74B9FF'],
+    recipe: `/* Neo-Brutalism: Viền mực dày + Bóng cứng 0-blur + Hành trình lún khớp bóng */
+.nb-btn {
+  border: 3px solid #0B0B0B;
+  box-shadow: 4px 4px 0 0 #0B0B0B;
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+.nb-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 0 #0B0B0B; }`
   }
 ];
 

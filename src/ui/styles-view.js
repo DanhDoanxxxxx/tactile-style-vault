@@ -13,6 +13,7 @@ window.Vault.UI.StylesView = (() => {
   function getStageMarkup(id) {
     const E = window.Vault.Engines;
     return (
+      (E.UiSystems && E.UiSystems.getStageMarkup(id)) ||
       (E.ShadersWebGPU && E.ShadersWebGPU.getStageMarkup(id)) ||
       (E.ShadersWave6 && E.ShadersWave6.getStageMarkup(id)) ||
       (E.ShadersWave5 && E.ShadersWave5.getStageMarkup(id)) ||
@@ -401,6 +402,7 @@ window.Vault.UI.StylesView = (() => {
     if (E.ShadersWave5) E.ShadersWave5.mountAll();
     if (E.ShadersWave6) E.ShadersWave6.mountAll();
     if (E.ShadersWebGPU) E.ShadersWebGPU.mountAll();
+    if (E.UiSystems) E.UiSystems.mountAll();
 
     updateFavCounter();
     applyFilters();
@@ -456,8 +458,8 @@ window.Vault.UI.StylesView = (() => {
       const title = isFavEmpty ? 'Chưa có mẫu nào trong mục Đã lưu' : `Không tìm thấy mẫu khớp "${escapeHtml(searchQuery.trim() || activeFilter)}"`;
       const desc = isFavEmpty
         ? 'Bấm biểu tượng ★ trên bất kỳ thẻ mẫu nào để lưu nhanh vào bộ sưu tập cá nhân và đưa sang Project Art Bible.'
-        : 'Hãy thử từ khóa ngắn hơn (như WebGPU, Opal, Riso, Wax, FLIR) hoặc xóa bộ lọc hiện tại để xem toàn bộ 54 mẫu.';
-      const ctaLabel = isFavEmpty ? 'Xem tất cả 54 mẫu' : 'Xóa bộ lọc';
+        : 'Hãy thử từ khóa ngắn hơn (như Bento, WebGPU, Opal, Riso, Wax, FLIR) hoặc xóa bộ lọc hiện tại để xem toàn bộ 56 mẫu.';
+      const ctaLabel = isFavEmpty ? 'Xem tất cả 56 mẫu' : 'Xóa bộ lọc';
       emptyEl.innerHTML = `
         <h3 class="text-[15px] font-bold text-[var(--v-fg)]">${title}</h3>
         <p>${desc}</p>
@@ -473,6 +475,32 @@ window.Vault.UI.StylesView = (() => {
   }
 
   function bindToolbar() {
+    // Delegated 60fps Dark-Mode Mouse Spotlight on Specimen Cards (hover devices only, zero per-card listeners)
+    const gridEl = document.getElementById('style-grid');
+    if (gridEl && !gridEl.dataset.spotBound && window.matchMedia('(hover: hover)').matches) {
+      gridEl.dataset.spotBound = '1';
+      let lastSpotCard = null;
+      gridEl.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.style-card');
+        if (lastSpotCard && lastSpotCard !== card) {
+          lastSpotCard.style.removeProperty('--spot-x');
+          lastSpotCard.style.removeProperty('--spot-y');
+        }
+        lastSpotCard = card;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', `${(e.clientX - r.left).toFixed(1)}px`);
+        card.style.setProperty('--spot-y', `${(e.clientY - r.top).toFixed(1)}px`);
+      });
+      gridEl.addEventListener('pointerleave', () => {
+        if (lastSpotCard) {
+          lastSpotCard.style.removeProperty('--spot-x');
+          lastSpotCard.style.removeProperty('--spot-y');
+          lastSpotCard = null;
+        }
+      });
+    }
+
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;

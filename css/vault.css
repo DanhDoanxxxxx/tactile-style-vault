@@ -181,8 +181,9 @@ pre {
   color: var(--v-muted);
 }
 
-/* Specimen Card (Concentric Radius + Layered Physical Elevation) */
+/* Specimen Card (Concentric Radius + Squircle + Layered Physical Elevation + Dark Spotlight) */
 .style-card {
+  position: relative;
   background: var(--v-card);
   border: 1px solid var(--v-border);
   border-radius: var(--v-radius);
@@ -191,6 +192,36 @@ pre {
   flex-direction: column;
   box-shadow: var(--v-shadow-card);
   transition: border-color 180ms var(--ease-ui-out);
+}
+@supports (corner-shape: squircle) {
+  .style-card,
+  .vault-btn {
+    corner-shape: squircle;
+  }
+}
+.style-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-ui-out);
+  background: radial-gradient(
+    280px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    oklch(0.76 0.08 55 / 0.085),
+    transparent 68%
+  );
+}
+@media (hover: hover) {
+  body.theme-dark .style-card:hover::after {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (prefers-color-scheme: dark) {
+  body.auto-theme .style-card:hover::after {
+    opacity: 1;
+  }
 }
 .style-card:hover {
   border-color: var(--v-border-strong);
@@ -539,5 +570,263 @@ pre {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   #55 BENTO GRID SAAS AI — OKLCH · Concentric Squircle · Zero-Rerender Spotlight
+   ============================================================================ */
+.bento-stage {
+  --bento-r: 12px;
+  --bento-pad: 8px;
+  --bento-bg: oklch(0.141 0.004 285.8);
+  --bento-surface: oklch(0.191 0.006 285.8);
+  --bento-chip: oklch(0.242 0.008 285.8);
+  --bento-fg: oklch(0.967 0.001 286.4);
+  --bento-muted: oklch(0.705 0.015 286.1);
+  --bento-border: oklch(1 0 0 / 0.09);
+  --bento-rim: inset 0 1px 0 oklch(1 0 0 / 0.07);
+  --bento-accent: oklch(0.673 0.182 276.9);
+  --bento-spot: oklch(0.673 0.182 276.9 / 0.18);
+  background: var(--bento-bg);
+  color: var(--bento-fg);
+}
+.bento-stage.bento-light {
+  --bento-bg: oklch(0.962 0.004 286);
+  --bento-surface: oklch(0.996 0.001 286);
+  --bento-chip: oklch(0.942 0.006 286);
+  --bento-fg: oklch(0.175 0.008 286);
+  --bento-muted: oklch(0.365 0.012 286);
+  --bento-border: oklch(0.18 0.01 286 / 0.14);
+  --bento-rim: 0 1px 2px oklch(0.18 0.01 286 / 0.06);
+  --bento-accent: oklch(0.475 0.215 276.9);
+  --bento-spot: oklch(0.511 0.214 276.9 / 0.11);
+}
+.bento-stage.bento-light .bento-step.is-on {
+  background: oklch(0.511 0.214 276.9 / 0.13);
+  color: oklch(0.34 0.19 276.9);
+}
+.bento-stage.bento-light .bento-pii-warn {
+  color: oklch(0.48 0.2 28);
+}
+.bento-dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: oklch(0.78 0.16 196);
+  box-shadow: 0 0 8px oklch(0.78 0.16 196 / 0.7);
+}
+.bento-ctrl-btn {
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--bento-border);
+  background: var(--bento-surface);
+  color: var(--bento-fg);
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-ui-out), transform 100ms var(--ease-ui-out);
+}
+.bento-ctrl-btn:hover {
+  border-color: var(--bento-accent);
+}
+.bento-ctrl-btn:active {
+  transform: scale(0.96);
+}
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1.25fr 0.95fr;
+  gap: 7px;
+}
+.bento-span-7 { grid-column: span 7 / span 7; }
+.bento-span-5 { grid-column: span 5 / span 5; }
+.bento-span-4 { grid-column: span 4 / span 4; }
+.bento-span-3 { grid-column: span 3 / span 3; }
+
+.bento-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--bento-pad);
+  border-radius: var(--bento-r);
+  border: 1px solid var(--bento-border);
+  background:
+    radial-gradient(210px circle at var(--mx, -999px) var(--my, -999px), var(--bento-spot), transparent 68%),
+    var(--bento-surface);
+  box-shadow: var(--bento-rim);
+  overflow: hidden;
+  min-width: 0;
+  transition: border-color 160ms var(--ease-ui-out);
+}
+@supports (corner-shape: squircle) {
+  .bento-cell {
+    corner-shape: squircle;
+  }
+}
+.bento-cell:hover {
+  border-color: oklch(0.673 0.182 276.9 / 0.42);
+}
+.bento-kicker {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--bento-muted);
+}
+.bento-accent-txt {
+  color: var(--bento-accent);
+}
+/* Concentric nested inner radius: max(4px, outerR - pad - border) */
+.bento-inner-chip {
+  padding: 3px 6px;
+  border-radius: max(4px, calc(var(--bento-r) - var(--bento-pad) - 1px));
+  background: var(--bento-chip);
+  border: 1px solid var(--bento-border);
+  color: var(--bento-fg);
+}
+.bento-pii-warn {
+  border-color: oklch(0.66 0.2 28 / 0.65);
+  color: oklch(0.72 0.19 28);
+}
+.bento-trace-steps {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.bento-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--bento-border);
+  background: var(--bento-chip);
+  color: var(--bento-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  cursor: pointer;
+  transition: border-color 140ms, color 140ms, background-color 140ms;
+}
+.bento-step.is-on {
+  border-color: var(--bento-accent);
+  color: var(--bento-fg);
+  background: oklch(0.673 0.182 276.9 / 0.18);
+}
+.bento-step-idx {
+  font-size: 8.5px;
+  opacity: 0.65;
+}
+.bento-arrow {
+  font-size: 9px;
+  color: var(--bento-muted);
+}
+.bento-tier-btn {
+  flex: 1;
+  padding: 2px 4px;
+  border-radius: 5px;
+  border: 1px solid var(--bento-border);
+  background: var(--bento-chip);
+  color: var(--bento-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bento-tier-btn.is-on {
+  background: var(--bento-accent);
+  border-color: var(--bento-accent);
+  color: #ffffff;
+}
+.bento-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bento-chip);
+  overflow: hidden;
+}
+.bento-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bento-accent), oklch(0.78 0.15 196));
+  transition: width 260ms var(--ease-ui-out);
+}
+
+/* ============================================================================
+   #56 NEO-BRUTALISM — Warm Cream Paper · 3px Ink · Hard 0-Blur Offset Shadows
+   ============================================================================ */
+.neobrut-stage {
+  --nb-r: 6px;
+  background-color: #FFFDF5;
+  background-image: radial-gradient(rgba(11, 11, 11, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.nb-box {
+  border: 2.5px solid #0B0B0B;
+  border-radius: var(--nb-r);
+  box-shadow: 4px 4px 0 0 #0B0B0B;
+}
+.nb-sticker {
+  padding: 2px 8px;
+  border: 2px solid #0B0B0B;
+  border-radius: 2px;
+  background: #FF6B6B;
+  color: #0B0B0B;
+  box-shadow: 2.5px 2.5px 0 0 #0B0B0B;
+  transform: rotate(-3deg);
+  cursor: pointer;
+  transition: transform 110ms var(--ease-ui-out);
+}
+.nb-chip {
+  padding: 2px 7px;
+  border: 2px solid #0B0B0B;
+  border-radius: var(--nb-r);
+  background: #FFFDF5;
+  color: #0B0B0B;
+  box-shadow: 2px 2px 0 0 #0B0B0B;
+  cursor: pointer;
+}
+.nb-chip:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #0B0B0B;
+}
+.nb-swatch {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #0B0B0B;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 0 #0B0B0B;
+  cursor: pointer;
+}
+.nb-cta {
+  border: 2.5px solid #0B0B0B;
+  border-radius: var(--nb-r);
+  background: #FF6B6B;
+  box-shadow: 3px 3px 0 0 #0B0B0B;
+  cursor: pointer;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.nb-cta:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 #0B0B0B;
+}
+.nb-pill {
+  padding: 2px 6px;
+  border: 2px solid #0B0B0B;
+  border-radius: var(--nb-r);
+  line-height: 1.25;
+}
+.nb-confetti {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #0B0B0B;
+  animation: nbBurst 500ms var(--ease-ui-out) forwards;
+}
+@keyframes nbBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7);
   }
 }
