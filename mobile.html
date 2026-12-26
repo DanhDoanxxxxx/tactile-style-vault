@@ -10,20 +10,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="css/tailwind-static.css?v=90" />
-  <link rel="stylesheet" href="css/tokens.css?v=85" />
-  <link rel="stylesheet" href="css/vault.css?v=85" />
+  <link rel="stylesheet" href="css/tokens.css?v=101" />
+  <link rel="stylesheet" href="css/vault.css?v=101" />
   <style>
-    /* Mobile Lite layout rules — crisp 1-column specimen feed, zero horizontal overflow */
+    /* Mobile Lite layout rules — 44px touch targets & 16px input (prevents iOS auto-zoom) */
     body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
     #style-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
     .style-card > div:first-child { min-height: 188px; }
     .mobile-sticky {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: var(--z-sticky, 20);
       background: var(--v-bg);
       border-bottom: 1px solid var(--v-border);
     }
+    .mobile-sticky .vault-input { font-size: 16px; min-height: 44px; }
+    .mobile-sticky .vault-btn,
+    .mobile-sticky .filter-btn { min-height: 40px; }
   </style>
 </head>
 <body class="auto-theme antialiased">
@@ -98,8 +101,8 @@
     </section>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2 rounded-[3px] text-[13px] font-medium bg-[var(--v-fg)] text-[var(--v-bg)] border border-[var(--v-border-strong)] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap max-w-[92vw] truncate"></div>
+  <!-- Toast (Accessible ARIA Live Region) -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2 rounded-[4px] text-[13px] font-medium bg-[var(--v-fg)] text-[var(--v-bg)] border border-[var(--v-border-strong)] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap max-w-[92vw] truncate"></div>
 
   <!-- Cinema Inspector Backdrop + Compact Mobile Bar -->
   <div id="inspector-backdrop" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden"></div>

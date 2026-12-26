@@ -16,19 +16,36 @@ body {
   padding: 0;
 }
 
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* WCAG 2.2 SC 2.4.13 Focus Appearance (>=2px high-contrast ring for keyboard navigation) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--v-accent);
+  outline-offset: 2px;
+}
+
 .font-mono,
 code,
 pre {
   font-family: var(--font-mono);
 }
 
-/* Studio Controls — Crisp Architectural Geometry (Zero Bubble-Pill Slop) */
+/* Studio Controls — Crisp Architectural Geometry + Emil Kowalski Motion Curves */
 .vault-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 11px;
-  border-radius: 3px;
+  border-radius: max(2px, calc(var(--v-radius) - 2px));
   border: 1px solid var(--v-border);
   background: var(--v-card);
   color: var(--v-fg);
@@ -38,11 +55,30 @@ pre {
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+  transition:
+    border-color 160ms var(--ease-ui-out),
+    background-color 160ms var(--ease-ui-out),
+    color 160ms var(--ease-ui-out),
+    transform 120ms var(--ease-ui-out);
 }
-.vault-btn:hover {
-  border-color: var(--v-border-strong);
-  background: var(--v-surface);
+.vault-btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .vault-btn:hover {
+    border-color: var(--v-border-strong);
+    background: var(--v-surface);
+  }
+  .vault-btn-primary:hover {
+    background: var(--v-accent);
+    border-color: var(--v-accent);
+    color: #ffffff;
+  }
+  .vault-btn-ghost:hover {
+    color: var(--v-fg);
+    background: var(--v-surface);
+    border-color: transparent;
+  }
 }
 .vault-btn-primary {
   background: var(--v-primary);
@@ -50,20 +86,10 @@ pre {
   border-color: var(--v-primary);
   font-weight: 600;
 }
-.vault-btn-primary:hover {
-  background: var(--v-accent);
-  border-color: var(--v-accent);
-  color: #ffffff;
-}
 .vault-btn-ghost {
   border-color: transparent;
   background: transparent;
   color: var(--v-muted);
-}
-.vault-btn-ghost:hover {
-  color: var(--v-fg);
-  background: var(--v-surface);
-  border-color: transparent;
 }
 
 /* Architectural Underline Navigation Tabs */
@@ -155,22 +181,42 @@ pre {
   color: var(--v-muted);
 }
 
-/* Specimen Card (Clean Editorial Sheet — Zero Nested Card Cages) */
+/* Specimen Card (Concentric Radius + Layered Physical Elevation) */
 .style-card {
   background: var(--v-card);
   border: 1px solid var(--v-border);
-  border-radius: 4px;
+  border-radius: var(--v-radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--v-shadow);
-  transition: border-color 180ms ease-out;
+  box-shadow: var(--v-shadow-card);
+  transition: border-color 180ms var(--ease-ui-out);
 }
 .style-card:hover {
   border-color: var(--v-border-strong);
 }
 .style-card > div:first-child {
   border-bottom: 1px solid var(--v-border);
+}
+
+/* Contextual Empty State Panel (Zero Dead-Ends) */
+.vault-empty-state {
+  grid-column: 1 / -1;
+  padding: 40px 24px;
+  border-radius: var(--v-radius);
+  border: 1px dashed var(--v-border-strong);
+  background: var(--v-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.vault-empty-state p {
+  max-width: 52ch;
+  color: var(--v-muted);
+  font-size: 13.5px;
+  margin: 0;
 }
 
 .spec-drawer {

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=VT323&display=swap" />
   <link rel="stylesheet" href="css/tailwind-static.css?v=90" />
-  <link rel="stylesheet" href="css/tokens.css?v=85" />
-  <link rel="stylesheet" href="css/vault.css?v=85" />
+  <link rel="stylesheet" href="css/tokens.css?v=101" />
+  <link rel="stylesheet" href="css/vault.css?v=101" />
 </head>
 <body class="auto-theme antialiased">
   <!-- Shared SVG Filters: #8 Liquid Glass Lens + #11 Watercolor Paper Bleed -->
@@ -52,8 +52,8 @@
       </div>
     </header>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 px-3.5 py-2 rounded-[3px] text-[13px] font-medium bg-[var(--v-fg)] text-[var(--v-bg)] border border-[var(--v-border-strong)] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <!-- Toast Notification (Accessible ARIA Live Region) -->
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-5 right-5 z-50 px-3.5 py-2 rounded-[4px] text-[13px] font-medium bg-[var(--v-fg)] text-[var(--v-bg)] border border-[var(--v-border-strong)] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
     <!-- Clean Architectural Underline Workspace Navigation -->
     <nav class="studio-nav" aria-label="Phân khu làm việc">

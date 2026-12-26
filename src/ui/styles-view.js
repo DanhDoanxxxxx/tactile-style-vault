@@ -415,9 +415,19 @@ window.Vault.UI.StylesView = (() => {
     applyFilters();
   }
 
+  function resetFilters() {
+    activeFilter = 'all';
+    searchQuery = '';
+    const si = document.getElementById('search-input');
+    if (si) si.value = '';
+    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+    applyFilters();
+  }
+
   function applyFilters() {
     const q = searchQuery.trim().toLowerCase();
     const favs = window.Vault.Storage.get().favorites;
+    let shown = 0;
     document.querySelectorAll('.style-card').forEach((card) => {
       const id = card.dataset.id;
       const catMatch =
@@ -426,8 +436,40 @@ window.Vault.UI.StylesView = (() => {
         (activeFilter === 'favorites' && favs.includes(id)) ||
         card.dataset.cat === activeFilter;
       const textMatch = !q || card.dataset.search.includes(q);
-      card.style.display = catMatch && textMatch ? 'flex' : 'none';
+      const visible = catMatch && textMatch;
+      card.style.display = visible ? 'flex' : 'none';
+      if (visible) shown += 1;
     });
+
+    // Contextual Empty State (Never show a dead-end blank grid!)
+    const grid = document.getElementById('style-grid');
+    if (!grid) return;
+    let emptyEl = document.getElementById('styles-empty-state');
+    if (shown === 0) {
+      if (!emptyEl) {
+        emptyEl = document.createElement('div');
+        emptyEl.id = 'styles-empty-state';
+        emptyEl.className = 'vault-empty-state';
+        grid.appendChild(emptyEl);
+      }
+      const isFavEmpty = activeFilter === 'favorites' && !q;
+      const title = isFavEmpty ? 'Chưa có mẫu nào trong mục Đã lưu' : `Không tìm thấy mẫu khớp "${escapeHtml(searchQuery.trim() || activeFilter)}"`;
+      const desc = isFavEmpty
+        ? 'Bấm biểu tượng ★ trên bất kỳ thẻ mẫu nào để lưu nhanh vào bộ sưu tập cá nhân và đưa sang Project Art Bible.'
+        : 'Hãy thử từ khóa ngắn hơn (như WebGPU, Opal, Riso, Wax, FLIR) hoặc xóa bộ lọc hiện tại để xem toàn bộ 54 mẫu.';
+      const ctaLabel = isFavEmpty ? 'Xem tất cả 54 mẫu' : 'Xóa bộ lọc';
+      emptyEl.innerHTML = `
+        <h3 class="text-[15px] font-bold text-[var(--v-fg)]">${title}</h3>
+        <p>${desc}</p>
+        <button id="styles-empty-reset" type="button" class="vault-btn vault-btn-primary mt-1">${ctaLabel}</button>
+      `;
+      emptyEl.querySelector('#styles-empty-reset')?.addEventListener('click', () => {
+        window.Vault.Audio.play('mech');
+        resetFilters();
+      });
+    } else if (emptyEl) {
+      emptyEl.remove();
+    }
   }
 
   function bindToolbar() {
