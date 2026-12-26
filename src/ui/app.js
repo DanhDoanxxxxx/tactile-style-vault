@@ -31,14 +31,22 @@ window.Vault.App = (() => {
     document.getElementById('import-input')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      // Zero-Trust payload size guard before parsing (OWASP ASVS v5.0.0-2.2.1)
+      if (file.size > 512 * 1024) {
+        showToast('File JSON vượt quá giới hạn an toàn 512 KB.');
+        e.target.value = '';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
+          const parsed = JSON.parse(String(reader.result || ''));
           if (window.Vault.Storage.replaceAll(parsed)) {
             window.Vault.UI.StylesView.renderAll();
             window.Vault.UI.HudFontsView?.renderAll();
-            showToast('Đã khôi phục dữ liệu Vault.');
+            showToast('Đã xác thực schema và khôi phục dữ liệu Vault.');
+          } else {
+            showToast('Cấu trúc JSON không hợp lệ.');
           }
         } catch {
           showToast('File JSON không hợp lệ.');
@@ -62,16 +70,25 @@ window.Vault.App = (() => {
 
     document.getElementById('add-style-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
+      const { sanitizeText, sanitizeHex } = window.Vault.Utils;
       const fd = new FormData(e.target);
+      const allowedCats = new Set(['webgpu', 'tactile', 'retro', 'graphic', '25d']);
+      const rawCat = String(fd.get('cat') || 'tactile');
+      const title = sanitizeText(fd.get('title'), 120);
+      if (!title) {
+        showToast('Vui lòng nhập tên phong cách hợp lệ.');
+        return;
+      }
+      const rawPal = String(fd.get('palette') || '').split(',').map((x) => sanitizeHex(x, '')).filter(Boolean).slice(0, 6);
       const item = {
         id: 'custom_' + Date.now(),
         isCustom: true,
-        title: String(fd.get('title')).trim(),
-        cat: String(fd.get('cat')),
-        genre: String(fd.get('genre')).trim() || 'Tùy chỉnh',
-        keywords: String(fd.get('keywords')).split(',').map((x) => x.trim()).filter(Boolean),
-        palette: String(fd.get('palette')).split(',').map((x) => x.trim()).filter(Boolean),
-        desc: String(fd.get('desc')).trim() || 'Phong cách sưu tầm cá nhân.'
+        title,
+        cat: allowedCats.has(rawCat) ? rawCat : 'tactile',
+        genre: sanitizeText(fd.get('genre'), 80) || 'Tùy chỉnh',
+        keywords: String(fd.get('keywords') || '').split(',').map((x) => sanitizeText(x, 48)).filter(Boolean).slice(0, 10),
+        palette: rawPal.length ? rawPal : ['#F2EFE9', '#161614', '#D64218', '#C7A35A'],
+        desc: sanitizeText(fd.get('desc'), 600) || 'Phong cách sưu tầm cá nhân.'
       };
       const st = window.Vault.Storage.get();
       st.customStyles.unshift(item);
@@ -169,23 +186,25 @@ window.Vault.App = (() => {
     window.Vault.UI.MixerView?.init();
     window.Vault.UI.FoleyMotionView?.init();
 
-    // Deep-Link URL Router (#style=id, #compare=a,b, #tab=name, #game=abyssal|royal)
+    // Deep-Link URL Router with strict ID allowlist validation (#style=id, #compare=a,b, #tab=name, #game=abyssal|royal)
     function applyHashRoute() {
+      const { isSafeId } = window.Vault.Utils;
       const hash = (window.location.hash || '').replace(/^#/, '');
-      if (!hash) return;
+      if (!hash || hash.length > 160) return;
       const [key, rawVal] = hash.split('=');
-      const val = decodeURIComponent(rawVal || '');
+      let val = '';
+      try { val = decodeURIComponent(rawVal || ''); } catch (_) { return; }
       const activateTab = (name) => {
         const tabBtn = document.querySelector(`.section-tab[data-section="${name}"]`);
         if (tabBtn) tabBtn.click();
       };
-      if (key === 'style' && val) {
+      if (key === 'style' && isSafeId(val)) {
         activateTab('styles');
         setTimeout(() => window.Vault.UI.StylesView.openStyleById?.(val), 80);
       } else if (key === 'compare' && val) {
         const [a, b] = val.split(',');
-        if (a && b) window.Vault.UI.CompareView?.open(a, b);
-      } else if (key === 'tab' && val && sectionMap[val]) {
+        if (isSafeId(a) && isSafeId(b)) window.Vault.UI.CompareView?.open(a, b);
+      } else if (key === 'tab' && isSafeId(val) && sectionMap[val]) {
         activateTab(val);
       } else if (key === 'game' && (val === 'abyssal' || val === 'royal')) {
         activateTab('abyssal');

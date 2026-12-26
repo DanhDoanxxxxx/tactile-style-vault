@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>ROYAL SEAL — Hồ Sơ Hoàng Gia · E-Ink Carta, Kính Lúp &amp; Dấu Sáp 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +19,6 @@
         <h1>🕯️ ROYAL SEAL</h1>
         <span class="mono-tag">E-INK CARTA · 600GSM COTTON · WAX SSS</span>
       </div>
-      <script>if (window.self !== window.top) { const el = document.getElementById('rs-back-vault'); if (el) el.style.display = 'none'; }</script>
       <div class="stats-bar">
         <button id="rs-mode-btn" type="button" class="brass-btn" style="padding:5px 10px;">📜 CA CHUẨN (6)</button>
         <span class="stat-pill">HỒ SƠ: <strong id="rs-case">1/6</strong></span>
@@ -70,6 +71,6 @@
   </main>
 
   <script defer src="src/foley.js?v=1"></script>
-  <script defer src="src/game.js?v=2"></script>
+  <script defer src="src/game.js?v=3"></script>
 </body>
 </html>

@@ -622,6 +622,10 @@
   }
 
   function boot() {
+    if (window.self !== window.top) {
+      const backBtn = document.getElementById('rs-back-vault');
+      if (backBtn) backBtn.style.display = 'none';
+    }
     canvas = document.getElementById('decree-canvas');
     ctx = canvas.getContext('2d');
     paperPattern = buildCottonPattern();

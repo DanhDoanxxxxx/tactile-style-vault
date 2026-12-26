@@ -23,6 +23,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node.js for DevSecOps Gate
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Fail-Closed Security Audit (OWASP ASVS 5.0.0)
+        run: node scripts/security-audit.js
       - name: Prepare lightweight static bundle (exclude binary docs)
         run: |
           mkdir -p _site

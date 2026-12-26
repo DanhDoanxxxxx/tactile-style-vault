@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>Tactile Style Vault — 54 Mẫu Mỹ Thuật Game &amp; 28 GPU Shaders</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -320,7 +322,7 @@
         </div>
       </div>
       <div class="rounded-[4px] overflow-hidden border border-[var(--v-border)] bg-[#07090C]">
-        <iframe id="abyssal-frame" data-src="games/abyssal-p7/index.html" title="Showcase Game — Tactile Style Vault" class="w-full h-[740px] block border-0"></iframe>
+        <iframe id="abyssal-frame" data-src="games/abyssal-p7/index.html" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title="Showcase Game — Tactile Style Vault" class="w-full h-[740px] block border-0"></iframe>
       </div>
     </section>
   </div>
@@ -479,8 +481,8 @@
   </div>
 
   <!-- Ordered Modular Scripts (100% file:// compatible, zero bundler required) -->
-  <script defer src="src/core/utils.js?v=50"></script>
-  <script defer src="src/core/storage.js?v=50"></script>
+  <script defer src="src/core/utils.js?v=95"></script>
+  <script defer src="src/core/storage.js?v=95"></script>
   <script defer src="src/core/audio.js?v=50"></script>
   <script defer src="src/core/scheduler.js?v=50"></script>
   <script defer src="src/core/gpu-pool.js?v=70"></script>
@@ -503,6 +505,6 @@
   <script defer src="src/ui/sandbox-view.js?v=90"></script>
   <script defer src="src/ui/mixer-view.js?v=90"></script>
   <script defer src="src/ui/foley-motion-view.js?v=90"></script>
-  <script defer src="src/ui/app.js?v=90"></script>
+  <script defer src="src/ui/app.js?v=95"></script>
 </body>
 </html>

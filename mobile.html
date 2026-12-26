@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>Tactile Style Vault — Mobile Lite (54 Mẫu · 30fps)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -137,8 +139,8 @@
   </div>
 
   <!-- Mobile-Safe Ordered Scripts (Uses gpu-pool-mobile.js instead of PC gpu-pool.js!) -->
-  <script defer src="src/core/utils.js?v=50"></script>
-  <script defer src="src/core/storage.js?v=50"></script>
+  <script defer src="src/core/utils.js?v=95"></script>
+  <script defer src="src/core/storage.js?v=95"></script>
   <script defer src="src/core/audio.js?v=50"></script>
   <script defer src="src/core/scheduler.js?v=50"></script>
   <script defer src="src/core/gpu-pool-mobile.js?v=80"></script>
@@ -154,26 +156,7 @@
   <script defer src="src/engines/shaders-webgpu.js?v=90"></script>
   <script defer src="src/ui/palette-bar.js?v=85"></script>
   <script defer src="src/ui/exporter.js?v=90"></script>
-  <script defer src="src/ui/styles-view.js?v=90"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('m-sound-toggle')?.addEventListener('click', (e) => {
-        const on = window.Vault.Audio.toggle();
-        e.currentTarget.textContent = on ? 'Âm: Bật' : 'Âm: Tắt';
-      });
-      document.getElementById('m-theme-toggle')?.addEventListener('click', () => {
-        document.body.classList.remove('auto-theme');
-        document.body.classList.toggle('theme-dark');
-      });
-      document.getElementById('m-pause-gpu')?.addEventListener('click', (e) => {
-        const nowPaused = window.Vault.GpuPool.setPaused(!window.Vault.GpuPool.isPaused());
-        e.currentTarget.textContent = nowPaused ? 'Chạy GPU' : 'Dừng GPU';
-        window.Vault.Utils.showToast(nowPaused ? 'Đã tạm dừng GPU shaders.' : 'Đã bật lại GPU shaders (30fps Lite).');
-      });
-      window.Vault.UI.Exporter?.bind();
-      window.Vault.UI.StylesView.bindToolbar();
-      window.Vault.UI.StylesView.renderAll();
-    });
-  </script>
+  <script defer src="src/ui/styles-view.js?v=95"></script>
+  <script defer src="src/ui/mobile-app.js?v=95"></script>
 </body>
 </html>

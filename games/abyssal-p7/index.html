@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>ABYSSAL P7 — Tàu Ngầm Biển Sâu · Sonar P7 / FLIR LWIR / Bioluminescence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +25,6 @@
         <h1 class="brand-title">ABYSSAL P7</h1>
         <span class="serial-tag">MK-VII v2.0 · SN 47-Δ · WEBGL2</span>
       </div>
-      <script>if (window.self !== window.top) { const el = document.getElementById('back-vault-link'); if (el) el.style.display = 'none'; }</script>
       <div class="amber-readouts">
         <div class="crt-chip">TẦNG: <strong id="hud-sector">1/3</strong></div>
         <div class="crt-chip">ĐỘ SÂU: <strong id="hud-depth">1450m</strong></div>
@@ -161,6 +162,6 @@
   <script defer src="src/engine/audio-foley.js?v=2"></script>
   <script defer src="src/engine/world.js?v=2"></script>
   <script defer src="src/engine/renderer-webgl2.js?v=2"></script>
-  <script defer src="src/main.js?v=2"></script>
+  <script defer src="src/main.js?v=3"></script>
 </body>
 </html>

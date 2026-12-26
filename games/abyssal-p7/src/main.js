@@ -298,5 +298,11 @@
     requestAnimationFrame(tick);
   }
 
-  document.addEventListener('DOMContentLoaded', boot);
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.self !== window.top) {
+      const backEl = document.getElementById('back-vault-link');
+      if (backEl) backEl.style.display = 'none';
+    }
+    boot();
+  });
 })();

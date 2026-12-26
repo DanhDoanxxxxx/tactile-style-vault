@@ -1,5 +1,6 @@
 // ============================================================================
-// CORE UTILS — Safe HTML Escaping, WCAG 2.2 Contrast Math, Toast & Color Utils
+// CORE UTILS — Zero-Trust Sanitization, Safe HTML Escaping, WCAG 2.2 & Toast
+// Implements OWASP ASVS 5.0.0 Input Sanitization (v5.0.0-1.2.1, 1.2.4, 2.2.1)
 // ============================================================================
 window.Vault = window.Vault || {};
 
@@ -11,16 +12,40 @@ window.Vault.Utils = (() => {
     '"': '&quot;',
     "'": '&#39;'
   };
+  const HEX_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+  const SAFE_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 
   function escapeHtml(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, (ch) => HTML_MAP[ch]);
   }
 
+  // Strict HEX color allowlist — blocks CSS/style-attribute injection payloads
+  function sanitizeHex(val, fallback = '#161614') {
+    const raw = String(val == null ? '' : val).trim();
+    if (HEX_RE.test(raw)) return raw.toUpperCase();
+    if (fallback === '') return '';
+    return HEX_RE.test(fallback) ? fallback.toUpperCase() : '#161614';
+  }
+
+  // Normalize Unicode NFC & strip control characters (CWE-93 / CWE-20)
+  function sanitizeText(val, maxLen = 400) {
+    return String(val == null ? '' : val)
+      .normalize('NFC')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .trim()
+      .slice(0, maxLen);
+  }
+
+  function isSafeId(val) {
+    return typeof val === 'string' && SAFE_ID_RE.test(val);
+  }
+
   function hexToRgb(hex) {
-    const clean = String(hex || '#000000').replace('#', '').trim();
+    const safe = sanitizeHex(hex, '#000000');
+    const clean = safe.slice(1);
     const full = clean.length === 3
       ? clean.split('').map((c) => c + c).join('')
-      : clean.padEnd(6, '0').slice(0, 6);
+      : clean;
     const num = parseInt(full, 16);
     if (Number.isNaN(num)) return { r: 0, g: 0, b: 0 };
     return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
@@ -55,7 +80,7 @@ window.Vault.Utils = (() => {
   function showToast(msg) {
     const el = document.getElementById('toast');
     if (!el) return;
-    el.textContent = msg;
+    el.textContent = String(msg == null ? '' : msg).slice(0, 200);
     el.style.opacity = '1';
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 1700);
@@ -68,5 +93,5 @@ window.Vault.Utils = (() => {
     showToast(label || `Đã copy: ${text}`);
   }
 
-  return { escapeHtml, hexToRgb, contrastRatio, wcagGrade, showToast, copyText };
+  return { escapeHtml, sanitizeHex, sanitizeText, isSafeId, hexToRgb, contrastRatio, wcagGrade, showToast, copyText };
 })();
