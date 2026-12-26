@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>SUMI CHRONICLE — Phù Chú Thủy Mặc · WebGPU Kubelka–Munk Washi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="css/sumi.css?v=1" />
+</head>
+<body>
+  <main class="sumi-shell">
+    <header class="sumi-header">
+      <div class="sumi-brand">
+        <a id="sc-back-vault" href="../../index.html" class="ink-btn">← VAULT</a>
+        <h1>SUMI CHRONICLE</h1>
+        <span id="sc-engine-badge" class="engine-tag">KHỞI TẠO WEBGPU...</span>
+      </div>
+      <div class="sumi-stats">
+        <button id="sc-mode-btn" type="button" class="ink-btn">CUỘN CHUẨN (6)</button>
+        <span class="stat-box">ẤN: <strong id="sc-stage">1/6</strong></span>
+        <span class="stat-box">ĐỘ KHỚP: <strong id="sc-acc">0%</strong></span>
+        <span class="stat-box">ĐIỂM: <strong id="sc-score">0</strong></span>
+        <button id="sc-mute-btn" type="button" class="ink-btn">SFX: BẬT</button>
+      </div>
+    </header>
+
+    <section class="sumi-workspace">
+      <aside class="sumi-sidebar">
+        <div class="scroll-card">
+          <div class="card-kicker" id="sc-seal-code">PHÙ CHÚ 01</div>
+          <h2 id="sc-seal-title">NHẤT · KHỞI NGUYÊN</h2>
+          <p id="sc-seal-desc">Vẽ một nét mực tàu trầm ổn xuyên qua toàn bộ điểm dẫn từ trái sang phải để đánh thức mạch giấy Washi.</p>
+          <div class="pigment-req">
+            <span>Sắc tố khuyên dùng:</span>
+            <strong id="sc-req-pigment">Mực Tàu Đen [1]</strong>
+          </div>
+        </div>
+
+        <div class="palette-panel">
+          <div class="panel-label">MỰC MỘC BẢN EDO (PHÍM 1·2·3)</div>
+          <button id="pig-0" type="button" class="pig-btn active" data-pig="0">
+            <span class="ink-dot" style="background:#201f1d;"></span>
+            <span>[1] Mực Tàu Đen (Sumi)</span>
+          </button>
+          <button id="pig-1" type="button" class="pig-btn" data-pig="1">
+            <span class="ink-dot" style="background:#1a4b7a;"></span>
+            <span>[2] Xanh Phổ (Bero-ai)</span>
+          </button>
+          <button id="pig-2" type="button" class="pig-btn" data-pig="2">
+            <span class="ink-dot" style="background:#c43022;"></span>
+            <span>[3] Chu Sa Đỏ Son (Shu)</span>
+          </button>
+        </div>
+
+        <div class="brush-panel">
+          <div class="panel-label">
+            <span>CỠ BÚT LÔNG</span>
+            <strong id="sc-brush-val">Vừa</strong>
+          </div>
+          <input id="sc-brush-size" type="range" min="0.7" max="1.6" step="0.1" value="1.0" />
+          <div class="action-row">
+            <button id="sc-clear-btn" type="button" class="ink-btn" style="flex:1;">Giấy mới [R]</button>
+            <button id="sc-save-btn" type="button" class="ink-btn" style="flex:1;">Lưu PNG</button>
+          </div>
+          <button id="sc-stamp-btn" type="button" class="ink-btn hanko-cta">ĐÓNG ẤN CHỐT NÉT [SPACE]</button>
+        </div>
+      </aside>
+
+      <div class="scroll-stage-wrap">
+        <div class="washi-frame" id="sc-stage-frame">
+          <canvas id="sc-ink-canvas" width="768" height="480"></canvas>
+          <canvas id="sc-guide-canvas" width="768" height="480"></canvas>
+        </div>
+        <div class="verdict-strip" id="sc-verdict">
+          <span id="sc-verdict-msg">Kéo cọ theo chuỗi điểm dẫn mờ trên giấy Washi. Mực sẽ loang mao dẫn thật theo thớ giấy dâu tằm — xong bấm [SPACE] để đóng ấn triện!</span>
+          <button id="sc-next-btn" type="button" class="ink-btn hanko-cta" style="display:none;flex-shrink:0;">CUỘN TIẾP THEO →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="src/foley.js?v=1"></script>
+  <script defer src="src/game.js?v=1"></script>
+</body>
+</html>

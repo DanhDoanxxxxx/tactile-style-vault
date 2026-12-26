@@ -37,6 +37,7 @@
       </div>
 
       <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
+        <button id="art-bible-open-btn" type="button" class="vault-btn text-[12.5px] px-2.5 py-1">Art Bible</button>
         <button id="compare-open-btn" type="button" class="vault-btn text-[12.5px] px-2.5 py-1">So sánh A/B</button>
         <button id="add-item-btn" type="button" class="vault-btn vault-btn-primary text-[12.5px] px-2.5 py-1">+ Thêm mẫu</button>
         <button id="export-btn" type="button" class="vault-btn vault-btn-ghost text-[12.5px] px-2 py-1">Xuất JSON</button>
@@ -61,7 +62,7 @@
       <button data-section="sandbox" type="button" class="section-tab">Game Feel Sandbox<span class="tab-count">10</span></button>
       <button data-section="mixer" type="button" class="section-tab">Trộn mẫu HTML</button>
       <button data-section="foley" type="button" class="section-tab">Foley &amp; Lò xo</button>
-      <button data-section="abyssal" type="button" class="section-tab">Showcase Games<span class="tab-count">2</span></button>
+      <button data-section="abyssal" type="button" class="section-tab">Showcase Games<span class="tab-count">3</span></button>
     </nav>
 
     <!-- Tab 1: Styles Vault Filter Strip & 2-Column Specimen Grid -->
@@ -301,10 +302,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 flex-wrap">
             <button data-showcase-game="abyssal" type="button" class="showcase-game-btn vault-btn vault-btn-primary">
-              ABYSSAL P7 v2.0 — Tàu ngầm biển sâu
+              ABYSSAL P7 v2.0 — Tàu ngầm
             </button>
             <button data-showcase-game="royal" type="button" class="showcase-game-btn vault-btn">
-              ROYAL SEAL — Thẩm định sắc lệnh
+              ROYAL SEAL v2.0 — Sắc lệnh
+            </button>
+            <button data-showcase-game="sumi" type="button" class="showcase-game-btn vault-btn">
+              SUMI CHRONICLE — WebGPU Mực loang
             </button>
           </div>
           <a id="showcase-fullscreen-link" href="games/abyssal-p7/index.html" target="_blank" rel="noopener" class="vault-btn w-fit">
@@ -369,6 +373,58 @@
         <button id="ld-reset-btn" type="button" class="px-2.5 py-1 rounded-[2px] bg-white/10 hover:bg-white/20 font-mono cursor-pointer">Mặc định</button>
       </div>
       <button id="ld-export-btn" type="button" class="px-3 py-1 rounded-[2px] bg-[#FF5A26] text-white font-semibold hover:bg-[#e54b1b] cursor-pointer">Export kèm Look-Dev</button>
+    </div>
+  </div>
+
+  <!-- Project Art Bible Builder Modal -->
+  <div id="art-bible-modal" class="fixed inset-0 z-[82] bg-black/72 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-4xl rounded-[4px] bg-[var(--v-card)] border border-[var(--v-border)] p-4 sm:p-5 shadow-2xl space-y-3.5 max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--v-border)]">
+        <div>
+          <h2 class="text-base font-bold tracking-[-0.02em]">Project Art Bible Studio</h2>
+          <p class="text-[12.5px] text-[var(--v-muted)]">Gom 1–5 mẫu chất liệu + 1 bộ chữ HUD + 1 âm Foley + 1 lò xo Spring → xuất trọn gói tài liệu sản xuất game.</p>
+        </div>
+        <button data-close-bible type="button" class="vault-btn vault-btn-ghost">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[12.5px]">
+        <input id="ab-name-in" type="text" value="Project Washi &amp; Brass" placeholder="Tên dự án game..." class="vault-input" />
+        <input id="ab-promise-in" type="text" value="Thế giới thủ công chống AI-slop: giấy dâu tằm 600gsm, mực loang mao dẫn và khí cụ đồng thau khắc máy." placeholder="Lời hứa thị giác (1 câu)..." class="vault-input" />
+        <select id="ab-engine-sel" class="vault-input cursor-pointer">
+          <option value="WebGPU / WebGL2 (HTML5)">WebGPU / WebGL2 (HTML5)</option>
+          <option value="Godot 4.3+ (Forward+ / Compatibility)">Godot 4.3+ (Forward+)</option>
+          <option value="Unity 6 URP / Shader Graph">Unity 6 URP</option>
+          <option value="Playdate / 2D Canvas Engine">Playdate / 2D Canvas</option>
+        </select>
+      </div>
+
+      <div class="space-y-2 text-[12.5px]">
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="ab-add-style" class="vault-input flex-1 min-w-[220px] cursor-pointer"></select>
+          <button id="ab-use-favs-btn" type="button" class="vault-btn">Lấy từ Đã lưu</button>
+        </div>
+        <div id="ab-selected-styles" class="flex items-center gap-1.5 flex-wrap"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[12.5px]">
+        <select id="ab-font-sel" class="vault-input cursor-pointer"></select>
+        <select id="ab-foley-sel" class="vault-input cursor-pointer"></select>
+        <select id="ab-spring-sel" class="vault-input cursor-pointer"></select>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+        <div class="flex items-center gap-1.5">
+          <button data-ab-tab="md" type="button" class="vault-btn vault-btn-primary text-[12.5px]">Art Bible (.md)</button>
+          <button data-ab-tab="css" type="button" class="vault-btn text-[12.5px]">Unified Tokens (.css)</button>
+          <button data-ab-tab="html" type="button" class="vault-btn text-[12.5px]">Trang In / Chia sẻ (.html)</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="ab-download-btn" type="button" class="vault-btn">Tải file</button>
+          <button id="ab-copy-btn" type="button" class="vault-btn vault-btn-primary">Copy nội dung</button>
+        </div>
+      </div>
+
+      <pre id="ab-output" class="flex-1 min-h-[200px] max-h-[38vh] overflow-auto p-3.5 rounded-[3px] text-[12px] font-mono bg-[var(--v-code-bg)] text-[var(--v-code-fg)] border border-[var(--v-border)] m-0 leading-relaxed"></pre>
     </div>
   </div>
 
@@ -499,6 +555,7 @@
   <script defer src="src/engines/shaders-webgpu.js?v=90"></script>
   <script defer src="src/ui/palette-bar.js?v=85"></script>
   <script defer src="src/ui/exporter.js?v=90"></script>
+  <script defer src="src/ui/art-bible-view.js?v=96"></script>
   <script defer src="src/ui/compare-view.js?v=90"></script>
   <script defer src="src/ui/styles-view.js?v=90"></script>
   <script defer src="src/ui/hud-fonts-view.js?v=90"></script>

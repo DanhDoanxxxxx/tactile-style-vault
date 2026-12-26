@@ -110,9 +110,15 @@ window.Vault.App = (() => {
       },
       royal: {
         src: 'games/royal-seal/index.html',
-        title: 'ROYAL SEAL — Hồ sơ Hoàng gia',
-        badges: 'E-Ink Carta 1300 · Kính lúp đồng 1.85× · Giấy nhiệt POS · Dấu sáp 3D',
-        desc: 'Game thẩm định 6 sắc lệnh Hoàng gia từ bộ chất liệu Wave 6: soi mộc bằng <strong>[1] Kính lúp</strong>, cào biên lai bằng <strong>[2] Móng tay nhiệt</strong>, đóng dấu <strong>[3] Phê duyệt</strong> / <strong>[4] Bác bỏ</strong> và tra sổ <strong>E-Ink</strong>.'
+        title: 'ROYAL SEAL v2.0 — Hồ sơ Hoàng gia',
+        badges: 'E-Ink Carta 1300 · Đèn dầu Specular · Giấy nhiệt POS · Trực ca vô tận',
+        desc: 'Game thẩm định sắc lệnh Hoàng gia từ bộ chất liệu Wave 6: soi mộc bằng <strong>[1] Kính lúp</strong>, cào biên lai bằng <strong>[2] Móng tay nhiệt</strong>, đóng dấu <strong>[3] Phê duyệt</strong> / <strong>[4] Bác bỏ</strong> và chế độ <strong>Trực ca vô tận</strong>.'
+      },
+      sumi: {
+        src: 'games/sumi-chronicle/index.html',
+        title: 'SUMI CHRONICLE — Phù chú Thủy mặc (WebGPU Compute)',
+        badges: 'WGSL Compute 256×160 · Kubelka–Munk Washi · 3 Sắc tố Edo · Ấn Triện Hanko',
+        desc: 'Game thư pháp & vẽ phù chú chạy thẳng trên <strong>WebGPU Compute Loang Mực (#54)</strong> (tự động fallback 2D): chọn mực <strong>[1·2·3]</strong>, kéo cọ theo điểm dẫn trên giấy Washi rồi bấm <strong>[Space]</strong> để đóng ấn triện và lưu PNG!'
       }
     };
     let activeShowcaseGame = 'abyssal';
@@ -177,6 +183,7 @@ window.Vault.App = (() => {
     });
 
     window.Vault.UI.Exporter?.bind();
+    window.Vault.UI.ArtBibleView?.bind();
     window.Vault.UI.CompareView?.bind();
     window.Vault.UI.StylesView.bindToolbar();
     window.Vault.UI.StylesView.renderAll();
@@ -206,9 +213,11 @@ window.Vault.App = (() => {
         if (isSafeId(a) && isSafeId(b)) window.Vault.UI.CompareView?.open(a, b);
       } else if (key === 'tab' && isSafeId(val) && sectionMap[val]) {
         activateTab(val);
-      } else if (key === 'game' && (val === 'abyssal' || val === 'royal')) {
+      } else if (key === 'game' && (val === 'abyssal' || val === 'royal' || val === 'sumi')) {
         activateTab('abyssal');
         selectShowcaseGame(val, true);
+      } else if (key === 'bible') {
+        window.Vault.UI.ArtBibleView?.open();
       }
     }
     applyHashRoute();

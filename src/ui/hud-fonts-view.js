@@ -43,7 +43,8 @@ window.Vault.UI.HudFontsView = (() => {
   }
 
   function renderMockupMarkup(item, pal, titleText, subText) {
-    const [bg, ink, accent, trim] = pal;
+    const { sanitizeHex } = window.Vault.Utils;
+    const [bg, ink, accent, trim] = (pal || []).map((c) => sanitizeHex(c, '#161614'));
     const t = escapeHtml(titleText);
     const sub = escapeHtml(subText);
     const meta = escapeHtml(item.metaTag);

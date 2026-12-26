@@ -1,0 +1,258 @@
+/* ============================================================================
+   SUMI CHRONICLE — Edo Washi Paper Studio, Sumi Ink & Vermilion Hanko Styling
+   ============================================================================ */
+:root {
+  --wood-hi: #241e19;
+  --wood-lo: #14110e;
+  --washi: #f2ece0;
+  --washi-line: #cfc5b4;
+  --sumi: #1d1c1a;
+  --muted: #a69c8e;
+  --hanko: #c43022;
+  --hanko-dark: #8e1e14;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 20%, #2c241d 0%, #120f0c 85%);
+  color: #efe9dc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  user-select: none;
+}
+
+.sumi-shell {
+  width: min(1180px, 97vw);
+  margin: 8px auto;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: linear-gradient(165deg, var(--wood-hi) 0%, var(--wood-lo) 100%);
+  border: 1px solid rgba(207, 197, 180, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+}
+
+.sumi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(207, 197, 180, 0.18);
+  flex-wrap: wrap;
+}
+
+.sumi-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sumi-brand h1 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--washi);
+}
+
+.engine-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(207, 197, 180, 0.25);
+  color: #d7ccb8;
+}
+
+.sumi-stats {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+}
+
+.stat-box {
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: rgba(12, 10, 8, 0.72);
+  border: 1px solid rgba(207, 197, 180, 0.2);
+}
+.stat-box strong { color: #f6e7c8; }
+
+.ink-btn {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(207, 197, 180, 0.28);
+  background: rgba(34, 29, 25, 0.9);
+  color: var(--washi);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.ink-btn:hover { border-color: #efe9dc; background: rgba(54, 46, 39, 0.95); }
+.ink-btn.active { border-color: var(--hanko); background: rgba(196, 48, 34, 0.25); }
+
+.hanko-cta {
+  width: 100%;
+  padding: 9px 12px;
+  background: linear-gradient(180deg, var(--hanko) 0%, var(--hanko-dark) 100%);
+  border-color: #eb6658;
+  color: #fff8f2;
+  letter-spacing: 0.04em;
+}
+.hanko-cta:hover { background: linear-gradient(180deg, #d83a2b 0%, var(--hanko) 100%); }
+
+.sumi-workspace {
+  display: grid;
+  grid-template-columns: 278px 1fr;
+  gap: 14px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .sumi-workspace { grid-template-columns: 1fr; }
+}
+
+.sumi-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scroll-card, .palette-panel, .brush-panel {
+  padding: 12px;
+  border-radius: 4px;
+  background: rgba(16, 13, 10, 0.65);
+  border: 1px solid rgba(207, 197, 180, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-kicker, .panel-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.scroll-card h2 {
+  font-size: 18px;
+  color: var(--washi);
+  border-bottom: 1px solid rgba(207, 197, 180, 0.2);
+  padding-bottom: 5px;
+}
+
+.scroll-card p {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #d8cfc0;
+}
+
+.pigment-req {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: rgba(242, 236, 224, 0.08);
+  border-left: 2px solid var(--hanko);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pig-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(207, 197, 180, 0.22);
+  background: rgba(25, 22, 18, 0.85);
+  color: var(--washi);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.pig-btn.active {
+  border-color: var(--hanko);
+  background: rgba(196, 48, 34, 0.18);
+  color: #ffffff;
+}
+
+.ink-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.brush-panel input[type="range"] {
+  width: 100%;
+  accent-color: var(--hanko);
+  cursor: pointer;
+}
+
+.action-row {
+  display: flex;
+  gap: 6px;
+}
+
+.scroll-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.washi-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid #8a7b64;
+  background: var(--washi);
+  box-shadow: inset 0 0 28px rgba(40, 28, 16, 0.2), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+#sc-ink-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#sc-guide-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.verdict-strip {
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: rgba(14, 11, 8, 0.82);
+  border: 1px solid rgba(207, 197, 180, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14.5px;
+  color: #e6dfd2;
+}
+.verdict-strip.pass { border-color: #3ca374; color: #c4f7dc; }
+.verdict-strip.warn { border-color: #d97a2b; color: #ffe1c2; }

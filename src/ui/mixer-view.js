@@ -58,7 +58,8 @@ window.Vault.UI.MixerView = (() => {
   function buildStandaloneGameHtml() {
     const s = getStyle();
     const f = getFont();
-    const [bg, surface, accent, ink] = state.colors;
+    const { sanitizeHex } = window.Vault.Utils;
+    const [bg, surface, accent, ink] = state.colors.map((c) => sanitizeHex(c, '#161614'));
     const gImport = f.googleImport
       ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${f.googleImport}&display=swap" />`
       : '';
@@ -211,7 +212,8 @@ window.Vault.UI.MixerView = (() => {
     if (!host) return;
     const s = getStyle();
     const f = getFont();
-    const [bg, surface, accent, ink] = state.colors;
+    const { sanitizeHex } = window.Vault.Utils;
+    const [bg, surface, accent, ink] = state.colors.map((c) => sanitizeHex(c, '#161614'));
     const ratio = contrastRatio(surface, ink);
     const grade = wcagGrade(ratio);
     const ctaTextCol = contrastRatio(accent, '#0D1017') > contrastRatio(accent, '#FFFFFF') ? '#0D1017' : '#FFFFFF';
