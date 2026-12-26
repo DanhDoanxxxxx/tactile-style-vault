@@ -13,6 +13,7 @@ window.Vault.UI.StylesView = (() => {
   function getStageMarkup(id) {
     const E = window.Vault.Engines;
     return (
+      (E.ShadersWave8 && E.ShadersWave8.getStageMarkup(id)) ||
       (E.UiSystems && E.UiSystems.getStageMarkup(id)) ||
       (E.ShadersWebGPU && E.ShadersWebGPU.getStageMarkup(id)) ||
       (E.ShadersWave6 && E.ShadersWave6.getStageMarkup(id)) ||
@@ -403,6 +404,7 @@ window.Vault.UI.StylesView = (() => {
     if (E.ShadersWave6) E.ShadersWave6.mountAll();
     if (E.ShadersWebGPU) E.ShadersWebGPU.mountAll();
     if (E.UiSystems) E.UiSystems.mountAll();
+    if (E.ShadersWave8) E.ShadersWave8.mountAll();
 
     updateFavCounter();
     applyFilters();
@@ -458,8 +460,8 @@ window.Vault.UI.StylesView = (() => {
       const title = isFavEmpty ? 'Chưa có mẫu nào trong mục Đã lưu' : `Không tìm thấy mẫu khớp "${escapeHtml(searchQuery.trim() || activeFilter)}"`;
       const desc = isFavEmpty
         ? 'Bấm biểu tượng ★ trên bất kỳ thẻ mẫu nào để lưu nhanh vào bộ sưu tập cá nhân và đưa sang Project Art Bible.'
-        : 'Hãy thử từ khóa ngắn hơn (như Bento, WebGPU, Opal, Riso, Wax, FLIR) hoặc xóa bộ lọc hiện tại để xem toàn bộ 56 mẫu.';
-      const ctaLabel = isFavEmpty ? 'Xem tất cả 56 mẫu' : 'Xóa bộ lọc';
+        : 'Hãy thử từ khóa ngắn hơn (như Sơn Mài, PCB, X-Quang, Yakisugi, Bento, WebGPU) hoặc xóa bộ lọc hiện tại để xem toàn bộ 61 mẫu.';
+      const ctaLabel = isFavEmpty ? 'Xem tất cả 61 mẫu' : 'Xóa bộ lọc';
       emptyEl.innerHTML = `
         <h3 class="text-[15px] font-bold text-[var(--v-fg)]">${title}</h3>
         <p>${desc}</p>

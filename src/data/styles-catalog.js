@@ -923,6 +923,87 @@ fn cs_diffuse(@builtin(global_invocation_id) gid: vec3<u32>) {
   transition: transform 90ms ease-out, box-shadow 90ms ease-out;
 }
 .nb-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 0 #0B0B0B; }`
+  },
+  {
+    id: 'lacquer-inlay',
+    num: 57,
+    title: 'Sơn Mài Khảm Trai Việt Nam (Laccol n=1.54 · Cánh Gián · Xà Cừ · Vỏ Trứng)',
+    cat: 'webgpu',
+    genre: 'Vietnamese Heritage RPG / Folklore Card / Museum Showcase',
+    upgraded: true,
+    upgradeNote: 'Wave 8 Nghiên cứu 2026: Lớp phủ bóng Laccol n=1.54 phẳng liên tục (SpecAA) + Sơn cánh gián Beer-Lambert khứ hồi + Xà cừ Haliotis Belcour-Barla + Vỏ trứng vịt Voronoi 2 cấp',
+    keywords: ['Vietnamese Laccol n=1.54', 'Son Canh Gian Beer-Lambert', 'Belcour-Barla Haliotis Nacre', '2-Level Duck Eggshell Voronoi'],
+    desc: 'Kỹ nghệ mài lộ tầng truyền thống Việt Nam trong 1-pass GPU 60fps: 4 miền chất liệu (Sơn Then sâu, Vàng quỳ dưới Sơn Cánh Gián dày 32–220 µm chuyển vàng mật sang nâu đỏ góc nghiêng, Xà cừ Haliotis giao thoa Airy Belcour-Barla đứt đoạn theo ô cắt và Vỏ trứng vịt Voronoi 2 cấp độ nướng chuyển tông) cùng nằm gọn dưới một mặt phủ clearcoat Laccol phẳng hoàn toàn liền mạch.',
+    pitfall: 'Tránh dập nổi giả (false emboss) lên mảnh vỏ trứng/xà cừ vì sơn mài thật được mài nước phẳng tuyệt đối; không dùng cầu vồng UV trơn hay đen bệt #000 thiếu phản xạ F₀ = 4.52%.',
+    palette: ['#0D0B0A', '#F0BF64', '#BD5A08', '#26B8A8', '#EFECE2'],
+    recipe: `// Unified Flat Laccol Clearcoat (n=1.54) + Round-Trip Beer-Lambert Son Canh Gian
+float rtPath = cgThick_mm * (1.0 / cosTv + 1.0 / cosTl);
+vec3 beerCG = exp(-vec3(2.2, 6.8, 16.5) * rtPath); // 30um #F0BF64 -> 250um #9B2D00`
+  },
+  {
+    id: 'atomic-pcb',
+    num: 58,
+    title: 'Nhựa Polycarbonate Đục Hạt & Bo Mạch FR-4 PCB (n=1.5848 · Abbe 27.86)',
+    cat: 'webgpu',
+    genre: 'Retro Handheld Hardware / Cyberpunk Gadget / Diegetic Tech UI',
+    upgraded: true,
+    upgradeNote: 'Wave 8 Nghiên cứu 2026: Khúc xạ Snell n=1.5848 + Tán sắc Abbe Vd=27.86 + Làm mờ giải tích tỷ lệ độ sâu z + Gân 4.5mm Beer-Lambert & Mạch đồng 45° FR-4',
+    keywords: ['Atomic Purple Polycarbonate', 'Snell Multi-Layer PCB Parallax', 'Depth-Scaled Analytic SDF Blur', 'Abbe Vd=27.86 Dispersion'],
+    desc: 'Vỏ máy cầm tay trong mờ kinh điển (Atomic Purple, Bondi Blue, Glacier Clear) với phun hạt khuôn SPI D-1/D-2: di chuột để nghiêng góc nhìn quan sát thị sai khúc xạ 3 tầng (gân gia cường 4.5mm đậm màu & trụ ren đồng thau sắc nét áp sát mặt trong → chip IC QFP đen mờ tầng giữa → bo mạch sợi thủy tinh FR-4 đi dây vát 45° & lỗ via vàng ENIG nhòe dần theo độ sâu kèm tán sắc Abbe).',
+    pitfall: 'Tuyệt đối không dùng alpha blend 50% phẳng hoặc làm mờ đồng nhất toàn khung; gân gia cường sát mặt vỏ phải sắc nét và đậm màu hơn 35–45% so với thành vỏ 2.0mm.',
+    palette: ['#B07EDD', '#6C30B9', '#154A28', '#DAB04C', '#1E2024'],
+    recipe: `// Exact Snell Multi-Layer Offset (n=1.5848) + Depth-Scaled Analytic Blur
+vec3 R_ts = refract(-V_ts, N_micro, 1.0 / 1.5848);
+vec2 uvLayer = p + (R_ts.xy / max(-R_ts.z, 0.25)) * depthZ;`
+  },
+  {
+    id: 'intaglio',
+    num: 59,
+    title: 'Khắc Đồng Bản Đồ Cổ & Tiền Giấy Intaglio (L₂ Analytic TAM · Mực Nổi)',
+    cat: 'webgpu',
+    genre: 'Historical Strategy Map / Detective Finance / Victorian Adventure',
+    upgraded: true,
+    upgradeNote: 'Wave 8 Nghiên cứu 2026: Tích phân hộp giải tích chuẩn L₂ triệt tiêu moiré & lỗi mờ chéo 45° của fwidth + TAM lồng nhau 3 tầng (+38°/-34°) + Platemark & Sống mực nổi 20–70 µm',
+    keywords: ['Copperplate Intaglio Engraving', 'Isotropic L2 Analytic Hatching', 'Nested Tonal Art Maps', 'Platemark & Raised Oil Ink'],
+    desc: 'Kỹ thuật in lõm khắc đồng (Intaglio) chuẩn bảo tàng và tiền giấy bảo mật: toàn bộ sắc độ dựng bằng 3 tầng nét mũi burin lồng nhau (0°, +38°, -34°) khử moiré giải tích bằng chuẩn L₂ đẳng hướng, nằm trong khung lún platemark có lớp mực chà tay plate tone ấm. Di đèn chiếu nghiêng 12° để thấy sống mực dầu nổi 20–70 µm bắt ánh bán bóng nổi bật trên nền giấy cotton nhám lì Oren-Nayar.',
+    pitfall: 'Không dùng step(sin) gây moiré hay fwidth() chuẩn L₁ làm mờ nhạt nét chéo 45°; mực in lõm thật luôn đứng gồ thành sống nổi có sheen chứ không ngấm phẳng vào giấy.',
+    palette: ['#EDE2CA', '#DDD0B4', '#231E1A', '#1C3326', '#152E47'],
+    recipe: `// Isotropic L2 Box-Filtered Periodic Burin Stroke (Zero Moire, Zero 45-deg Fade)
+float fw = max(length(vec2(dFdx(phase), dFdy(phase))), 1e-4);
+float i0 = w * floor(p0) + min(fract(p0), w), i1 = w * floor(p1) + min(fract(p1), w);
+float cov = clamp((i1 - i0) / fw, 0.0, 1.0);`
+  },
+  {
+    id: 'xray-p20',
+    num: 60,
+    title: 'Phim X-Quang Xanh Lam Bạc & Fluoroscopy P20 (Beer-Lambert SDF · 60 keV)',
+    cat: 'webgpu',
+    genre: 'Medical Mystery / Sci-Fi Bio-Scanner / Horror Diagnostic UI',
+    upgraded: true,
+    upgradeNote: 'Wave 8 Nghiên cứu 2026: Raymarching thể tích Beer-Lambert 44 bước qua 2 ống xương vỏ rỗng bắt chéo (NIST 60 keV) + Nhiễu lượng tử Poisson phụ thuộc liều + Đường cong H&D / P20 550nm',
+    keywords: ['Beer-Lambert Volumetric X-Ray', 'Hollow Cortical Bone M-Profile', 'Poisson Quantum Mottle', 'P20 550nm Fluoroscopy'],
+    desc: 'Chiếu truyền qua thể tích X-Quang thực thụ theo bảng suy giảm NIST 60 keV (xương vỏ μ=0.6044, mô mềm μ=0.2171 cm⁻¹): di chuột xoay cặp xương ống rỗng bắt chéo để thấy hai thành vỏ tiếp tuyến sáng rực (đồ thị chữ M), độ cản tia cộng dồn τ₁+τ₂ ngay tại điểm giao xương, nhiễu lượng tử Poisson mạnh hơn sau vùng xương dày, cùng 3 chế độ Phim Xanh Lam Bạc H&D, Màn P20 550nm (#A1FF00) và C-Arm DICOM.',
+    pitfall: 'Không giả lập X-Quang bằng Fresnel bề mặt (1-N·V)^3 viền cyan neon vì mất cộng dồn độ sâu quang học khi xương chồng lớp và sai quy luật nhiễu Poisson 1/√N.',
+    palette: ['#070C12', '#2A4054', '#CBE2F8', '#A1FF00', '#1A3104'],
+    recipe: `// Volumetric Beer-Lambert Integration + Signal-Dependent Poisson Quantum Mottle
+float trans = exp(-opticalDepth);
+float noisyTrans = max(1e-4, trans + sqrt(max(trans, 1e-4) / doseN0) * gaussianNoise);`
+  },
+  {
+    id: 'shousugiban',
+    num: 61,
+    title: 'Gỗ Đốt Nhật Bản Shou Sugi Ban / Yakisugi & Than Hồng Planck (AgX HDR)',
+    cat: 'webgpu',
+    genre: 'Samurai Dark Fantasy / Cozy Fireplace / Tactile Architectural UI',
+    upgraded: true,
+    upgradeNote: 'Wave 8 Nghiên cứu 2026: Vảy than cá sấu 4:1 dọc thớ + Conductor Fresnel Graphit (n=2.77, k=1.54) ánh bạc >65° + Gỗ tuyết tùng chải Aniso GGX + Than hồng Planck 900–1600K AgX',
+    keywords: ['Shou Sugi Ban Yakisugi 4:1', 'Graphite Conductor Fresnel n=2.77', 'Planck Blackbody 900-1600K', 'AgX Highlight Tone Mapping'],
+    desc: 'Ván gỗ tuyết tùng đốt lửa Nhật Bản (Cryptomeria japonica): vảy than cá sấu kéo dài 4:1 dọc thớ theo vòng năm, áp dụng Fresnel dẫn điện Graphit (Djurišić & Li 1999) kết hợp bẫy sáng vi xốp (đen sâu nhìn thẳng, bật ánh bạc chì lạnh khi nghiêng >65°), khe gỗ chải dây đồng phản xạ dị hướng Anisotropic GGX và than hồng vật đen Planck (900–1600 K) phập phồng theo gió sâu trong đáy khe qua bộ nén AgX không ngả vàng gắt.',
+    pitfall: 'Không dùng Voronoi 1:1 giống đất bùn nứt hay PBR điện môi F₀=4% mất ánh bạc góc nghiêng; tuyệt đối không để lửa tràn đỉnh vảy hay ngả vàng chanh #FFFF00.',
+    palette: ['#151413', '#6F7682', '#5C341A', '#FF4D00', '#FF7300'],
+    recipe: `// Planck Blackbody Micro-Ember (1400K=1.0) + Graphite Grazing Fresnel (n=2.7712, k=1.5391)
+float relLum = exp(24380.0 * (1.0 / 1400.0 - 1.0 / tempK));
+vec3 col = agxToneMap(litSurface + chrom * relLum * deepCrack);`
   }
 ];
 
