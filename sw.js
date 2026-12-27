@@ -2,7 +2,7 @@
 // TACTILE STYLE VAULT — Offline-First PWA Service Worker (Zero External JS)
 // Pre-caches all core Studio, Mobile Lite & 4 Showcase Games assets cleanly.
 // ============================================================================
-const CACHE_NAME = 'tactile-vault-v11.1';
+const CACHE_NAME = 'tactile-vault-v12.0';
 
 const CORE_ASSETS = [
   './',
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './css/tokens.css',
   './css/vault.css',
   './src/core/utils.js',
+  './src/core/recorder.js',
   './src/core/storage.js',
   './src/core/audio.js',
   './src/core/scheduler.js',
@@ -44,6 +45,10 @@ const CORE_ASSETS = [
   './src/ui/cmd-palette.js',
   './src/ui/app.js',
   './src/ui/mobile-app.js',
+  './games/radiology-lab/index.html',
+  './games/radiology-lab/css/lab.css',
+  './games/radiology-lab/src/foley.js',
+  './games/radiology-lab/src/game.js',
   './games/mai-son-ta/index.html',
   './games/mai-son-ta/css/lacquer.css',
   './games/mai-son-ta/src/foley.js',
@@ -87,33 +92,23 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML pages (fresh updates online, instant offline fallback)
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./index.html')))
-    );
-    return;
-  }
-
-  // Stale-while-revalidate for JS / CSS / SVG static assets
+  // Network-first with automatic offline cache fallback:
+  // Always serves fresh code when online (never stale-JS traps), 100% offline-ready when disconnected!
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const netFetch = fetch(req).then((res) => {
+    fetch(req)
+      .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }
         return res;
-      }).catch(() => cached);
-      return cached || netFetch;
-    })
+      })
+      .catch(() =>
+        caches.match(req).then((exact) =>
+          exact || caches.match(req, { ignoreSearch: true }).then((loose) =>
+            loose || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)
+          )
+        )
+      )
   );
 });

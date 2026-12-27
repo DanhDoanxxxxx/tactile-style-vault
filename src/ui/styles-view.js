@@ -138,7 +138,12 @@ window.Vault.UI.StylesView = (() => {
     const lbl = document.getElementById('insp-label');
     if (lbl) lbl.textContent = `${idx >= 0 ? `${idx + 1}/${visible.length} · ` : ''}${titleEl ? titleEl.textContent : ''}`;
     const snapBtn = document.getElementById('insp-snap-btn');
-    if (snapBtn) snapBtn.disabled = !expandedCard.querySelector('canvas');
+    const webmBtn = document.getElementById('insp-webm-btn');
+    const gifBtn = document.getElementById('insp-gif-btn');
+    const hasCanvas = Boolean(expandedCard.querySelector('canvas'));
+    if (snapBtn) snapBtn.disabled = !hasCanvas;
+    if (webmBtn) webmBtn.disabled = !hasCanvas;
+    if (gifBtn) gifBtn.disabled = !hasCanvas;
     const pauseBtn = document.getElementById('insp-pause-btn');
     if (pauseBtn) {
       const p = window.Vault.GpuPool?.isPaused();
@@ -174,6 +179,45 @@ window.Vault.UI.StylesView = (() => {
     a.click();
     window.Vault.Audio.play('stamp');
     showToast(`Đã lưu ảnh PNG (${a.download})`);
+  }
+
+  async function recordExpandedClip(format) {
+    if (!expandedCard || !window.Vault.Recorder) return;
+    const cv = expandedCard.querySelector('canvas');
+    if (!cv) {
+      showToast('Mẫu này dựng bằng CSS/SVG — hãy dùng Export để lấy mã nguồn.');
+      return;
+    }
+    const id = expandedCard.dataset.id || 'shader';
+    const btn = document.getElementById(format === 'gif' ? 'insp-gif-btn' : 'insp-webm-btn');
+    const origTxt = btn ? btn.textContent : '';
+    try {
+      window.Vault.Audio.play('mech');
+      if (format === 'gif') {
+        const res = await window.Vault.Recorder.recordGif(cv, {
+          frames: 26,
+          fps: 12,
+          width: 320,
+          filename: `tactile-vault-${id}.gif`,
+          onProgress: (c, tot) => { if (btn) btn.textContent = `GIF ${Math.round((c / tot) * 100)}%`; }
+        });
+        window.Vault.Audio.play('chime');
+        showToast(`Đã xuất ảnh động GIF (${res.filename} · ${Math.round(res.bytes / 1024)} KB)`);
+      } else {
+        const res = await window.Vault.Recorder.recordWebM(cv, {
+          durationMs: 3000,
+          fps: 60,
+          filename: `tactile-vault-${id}.webm`,
+          onProgress: (secLeft) => { if (btn) btn.textContent = `● ${secLeft.toFixed(1)}s`; }
+        });
+        window.Vault.Audio.play('chime');
+        showToast(`Đã lưu clip 60fps (${res.filename} · ${Math.round(res.bytes / 1024)} KB)`);
+      }
+    } catch (err) {
+      showToast(err?.message || 'Không thể quay clip canvas này.');
+    } finally {
+      if (btn) btn.textContent = origTxt;
+    }
   }
 
   function setExpandedCard(card) {
@@ -523,6 +567,8 @@ window.Vault.UI.StylesView = (() => {
     document.getElementById('insp-next-btn')?.addEventListener('click', () => stepExpandedCard(1));
     document.getElementById('insp-close-btn')?.addEventListener('click', () => setExpandedCard(null));
     document.getElementById('insp-snap-btn')?.addEventListener('click', captureExpandedSnapshot);
+    document.getElementById('insp-webm-btn')?.addEventListener('click', () => recordExpandedClip('webm'));
+    document.getElementById('insp-gif-btn')?.addEventListener('click', () => recordExpandedClip('gif'));
     document.getElementById('insp-pause-btn')?.addEventListener('click', () => {
       const next = !window.Vault.GpuPool?.isPaused();
       window.Vault.GpuPool?.setPaused(next);

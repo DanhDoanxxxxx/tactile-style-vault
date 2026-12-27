@@ -66,7 +66,7 @@
       <button data-section="sandbox" type="button" class="section-tab">Game Feel Sandbox<span class="tab-count">10</span></button>
       <button data-section="mixer" type="button" class="section-tab">Trộn mẫu HTML</button>
       <button data-section="foley" type="button" class="section-tab">Foley &amp; Lò xo</button>
-      <button data-section="abyssal" type="button" class="section-tab">Showcase Games<span class="tab-count">4</span></button>
+      <button data-section="abyssal" type="button" class="section-tab">Showcase Games<span class="tab-count">5</span></button>
     </nav>
 
     <!-- Tab 1: Styles Vault Filter Strip & 2-Column Specimen Grid -->
@@ -317,6 +317,9 @@
             <button data-showcase-game="maison" type="button" class="showcase-game-btn vault-btn">
               MÀI SƠN TA — WebGL2 Sơn Mài
             </button>
+            <button data-showcase-game="radiology" type="button" class="showcase-game-btn vault-btn">
+              RADIOLOGY LAB — X-Quang &amp; Intaglio
+            </button>
           </div>
           <a id="showcase-fullscreen-link" href="games/abyssal-p7/index.html" target="_blank" rel="noopener" class="vault-btn w-fit">
             Mở toàn màn hình ↗
@@ -349,6 +352,8 @@
     <button id="insp-speed-btn" type="button" class="px-2.5 py-1 rounded-[2px] bg-white/8 hover:bg-white/16 font-mono whitespace-nowrap shrink-0 cursor-pointer" title="Tốc độ 1× / 0.25× / 2×">1×</button>
     <button id="insp-lookdev-btn" type="button" class="px-2.5 py-1 rounded-[2px] bg-white/8 hover:bg-white/16 border border-white/18 font-mono whitespace-nowrap shrink-0 cursor-pointer" title="Chỉnh ánh sáng & đồng bộ Export">Look-Dev</button>
     <button id="insp-snap-btn" type="button" class="px-2.5 py-1 rounded-[2px] bg-[#FF5A26] hover:bg-[#e54b1b] text-white font-mono whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40" title="Tải ảnh chụp PNG gốc">Chụp PNG</button>
+    <button id="insp-webm-btn" type="button" class="px-2 py-1 rounded-[2px] bg-white/10 hover:bg-white/20 font-mono whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40" title="Quay clip WebM 60fps (3 giây)">Quay WebM</button>
+    <button id="insp-gif-btn" type="button" class="px-2 py-1 rounded-[2px] bg-white/10 hover:bg-white/20 font-mono whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40" title="Xuất ảnh động GIF89a lặp vô hạn">Xuất GIF</button>
     <button id="insp-close-btn" type="button" class="px-2.5 py-1 rounded-[2px] bg-white/8 hover:bg-white/20 font-mono shrink-0 cursor-pointer" title="Đóng (Esc)">✕</button>
   </div>
 
@@ -548,7 +553,7 @@
     <div class="cmd-panel w-full max-w-xl overflow-hidden">
       <div class="flex items-center gap-2 px-3.5 py-2.5 border-b border-[var(--v-border)]">
         <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--v-surface)] text-[var(--v-muted)] border border-[var(--v-border)]">⌘K</span>
-        <input id="cmd-palette-input" type="search" placeholder="Tìm nhanh trong 61 mẫu, 4 game, Art Bible, So sánh A/B..." class="flex-1 bg-transparent border-0 text-[14px] text-[var(--v-fg)] focus:outline-none" autocomplete="off" />
+        <input id="cmd-palette-input" type="search" placeholder="Tìm nhanh trong 61 mẫu, 5 game, Art Bible, So sánh A/B..." class="flex-1 bg-transparent border-0 text-[14px] text-[var(--v-fg)] focus:outline-none" autocomplete="off" />
         <span class="font-mono text-[10.5px] text-[var(--v-muted)] hidden sm:inline">ESC đóng</span>
       </div>
       <div id="cmd-palette-list" class="max-h-[56vh] overflow-y-auto p-1.5 space-y-0.5"></div>
@@ -561,6 +566,7 @@
 
   <!-- Ordered Modular Scripts (100% file:// compatible, zero bundler required) -->
   <script defer src="src/core/utils.js?v=95"></script>
+  <script defer src="src/core/recorder.js?v=120"></script>
   <script defer src="src/core/storage.js?v=95"></script>
   <script defer src="src/core/audio.js?v=50"></script>
   <script defer src="src/core/scheduler.js?v=50"></script>
@@ -582,12 +588,12 @@
   <script defer src="src/ui/exporter.js?v=103"></script>
   <script defer src="src/ui/art-bible-view.js?v=96"></script>
   <script defer src="src/ui/compare-view.js?v=90"></script>
-  <script defer src="src/ui/styles-view.js?v=103"></script>
+  <script defer src="src/ui/styles-view.js?v=120"></script>
   <script defer src="src/ui/hud-fonts-view.js?v=90"></script>
   <script defer src="src/ui/sandbox-view.js?v=90"></script>
   <script defer src="src/ui/mixer-view.js?v=90"></script>
   <script defer src="src/ui/foley-motion-view.js?v=90"></script>
-  <script defer src="src/ui/cmd-palette.js?v=111"></script>
-  <script defer src="src/ui/app.js?v=111"></script>
+  <script defer src="src/ui/cmd-palette.js?v=120"></script>
+  <script defer src="src/ui/app.js?v=120"></script>
 </body>
 </html>

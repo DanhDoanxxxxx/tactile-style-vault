@@ -125,6 +125,12 @@ window.Vault.App = (() => {
         title: 'MÀI SƠN TA — Mài Lộ Tầng Sơn Mài Khảm Trai (WebGL2 Laccol)',
         badges: 'Laccol n=1.54 · Beer-Lambert 250→35 µm · Xà Cừ Haliotis · Vỏ Trứng Vịt · 4 Tác phẩm',
         desc: 'Trò chơi thủ công dựng từ shader <strong>Wave 8 (#57 Sơn Mài Việt Nam)</strong>: kéo đá mài nước <strong>[1] P400</strong> / <strong>[2] P1200</strong> để mài mỏng lớp Sơn Cánh Gián cho vàng quỳ &amp; xà cừ lộ sáng mà không trầy cốt vóc, rồi dùng <strong>[3] Than hoa</strong> đánh bóng gương Laccol và bấm <strong>[Space]</strong> nghiệm thu!'
+      },
+      radiology: {
+        src: 'games/radiology-lab/index.html',
+        title: 'RADIOLOGY & INTAGLIO LAB — Giám Định Cổ Vật (X-Quang 60 keV + Khắc Đồng)',
+        badges: 'Beer-Lambert SDF · Fluoroscopy P20 550nm · L₂ Analytic TAM · Đèn 12° Platemark · 6 Hồ sơ + Vô tận',
+        desc: 'Phòng thí nghiệm pháp y bảo tàng kết hợp 2 shader <strong>Wave 8 (#60 X-Quang + #59 Khắc Đồng)</strong>: xoay cổ vật dưới tia X <strong>[1]</strong>, bật màn <strong>[F] P20</strong> phát hiện ốc thép/chốt chì ẩn, chuyển <strong>[2] Đèn 12°</strong> soi rãnh Platemark &amp; mực nổi rồi chốt <strong>[A] Thật</strong> / <strong>[D] Giả</strong>!'
       }
     };
     let activeShowcaseGame = 'abyssal';
@@ -225,7 +231,7 @@ window.Vault.App = (() => {
         if (isSafeId(a) && isSafeId(b)) window.Vault.UI.CompareView?.open(a, b);
       } else if (key === 'tab' && isSafeId(val) && sectionMap[val]) {
         switchSection(val, true);
-      } else if (key === 'game' && (val === 'abyssal' || val === 'royal' || val === 'sumi' || val === 'maison')) {
+      } else if (key === 'game' && (val === 'abyssal' || val === 'royal' || val === 'sumi' || val === 'maison' || val === 'radiology')) {
         switchSection('abyssal', false);
         selectShowcaseGame(val, true);
       } else if (key === 'bible') {

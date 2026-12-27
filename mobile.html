@@ -65,6 +65,7 @@
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <a href="index.html" class="vault-btn vault-btn-primary text-[12.5px] py-1 px-2.5">Bản PC Full</a>
+          <a href="games/radiology-lab/index.html" class="vault-btn text-[12.5px] py-1 px-2.5">Radiology Lab</a>
           <a href="games/mai-son-ta/index.html" class="vault-btn text-[12.5px] py-1 px-2.5">Mài Sơn Ta</a>
           <a href="games/sumi-chronicle/index.html" class="vault-btn text-[12.5px] py-1 px-2.5">Sumi Chronicle</a>
           <a href="games/royal-seal/index.html" class="vault-btn text-[12.5px] py-1 px-2.5">Royal Seal</a>
@@ -117,6 +118,7 @@
     <button id="insp-pause-btn" type="button" class="px-2 py-1 rounded-[2px] bg-white/10 font-mono whitespace-nowrap shrink-0 cursor-pointer">Dừng</button>
     <button id="insp-speed-btn" type="button" class="px-2 py-1 rounded-[2px] bg-white/10 font-mono whitespace-nowrap shrink-0 cursor-pointer">1×</button>
     <button id="insp-snap-btn" type="button" class="px-2 py-1 rounded-[2px] bg-[#FF5A26] text-white font-mono whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40">PNG</button>
+    <button id="insp-gif-btn" type="button" class="px-2 py-1 rounded-[2px] bg-white/10 font-mono whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40">GIF</button>
     <button id="insp-close-btn" type="button" class="px-2 py-1 rounded-[2px] bg-white/10 font-mono shrink-0 cursor-pointer">✕</button>
   </div>
 
@@ -148,6 +150,7 @@
 
   <!-- Mobile-Safe Ordered Scripts (Uses gpu-pool-mobile.js instead of PC gpu-pool.js!) -->
   <script defer src="src/core/utils.js?v=95"></script>
+  <script defer src="src/core/recorder.js?v=120"></script>
   <script defer src="src/core/storage.js?v=95"></script>
   <script defer src="src/core/audio.js?v=50"></script>
   <script defer src="src/core/scheduler.js?v=50"></script>
@@ -166,7 +169,7 @@
   <script defer src="src/engines/shaders-wave8.js?v=103"></script>
   <script defer src="src/ui/palette-bar.js?v=85"></script>
   <script defer src="src/ui/exporter.js?v=103"></script>
-  <script defer src="src/ui/styles-view.js?v=103"></script>
+  <script defer src="src/ui/styles-view.js?v=120"></script>
   <script defer src="src/ui/mobile-app.js?v=111"></script>
 </body>
 </html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>RADIOLOGY &amp; INTAGLIO LAB — Giám Định Cổ Vật X-Quang 60 keV &amp; Khắc Đồng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/lab.css?v=1" />
+</head>
+<body>
+  <main class="lab-shell">
+    <header class="lab-header">
+      <div class="lab-brand">
+        <a id="rl-back-vault" href="../../index.html" class="lab-btn">← VAULT</a>
+        <h1>RADIOLOGY &amp; INTAGLIO LAB</h1>
+        <span class="lab-tag">WAVE 8 · 60 keV + L₂ TAM</span>
+      </div>
+      <div class="lab-stats">
+        <button id="rl-mode-btn" type="button" class="lab-btn">CA CHUẨN (6)</button>
+        <span class="stat-pill">HỒ SƠ: <strong id="rl-case-num">1/6</strong></span>
+        <span class="stat-pill">CHUỖI: <strong id="rl-streak">0</strong></span>
+        <span class="stat-pill">ĐIỂM: <strong id="rl-score">0</strong></span>
+        <button id="rl-mute-btn" type="button" class="lab-btn">SFX: BẬT</button>
+      </div>
+    </header>
+
+    <section class="lab-grid">
+      <aside class="lab-sidebar">
+        <div class="lab-card">
+          <div class="card-kicker" id="rl-case-code">HỒ SƠ GIÁM ĐỊNH #01</div>
+          <h2 id="rl-case-title">HỘP XÁ LỢI NGÀ THẾ KỶ 17</h2>
+          <p id="rl-case-desc">Kiểm tra cấu trúc lõi bằng tia X 60 keV và soi tờ sắc chứng đi kèm dưới đèn chiếu nghiêng 12° để xác minh hiện vật thật hay đồ phục chế giả mạo.</p>
+          <div class="check-list">
+            <div class="check-row" id="rl-chk-xray"><span>○</span> Trạm 1: Đã soi X-Quang 60 keV</div>
+            <div class="check-row" id="rl-chk-intaglio"><span>○</span> Trạm 2: Đã soi Chứng thư Intaglio</div>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="panel-title">CHỌN TRẠM GIÁM ĐỊNH (PHÍM 1·2)</div>
+          <button type="button" class="bench-btn is-on" data-bench="0">
+            <span class="bench-dot" style="background:#7CC0FF;"></span>
+            <div>
+              <strong>[1] Máy X-Quang 60 keV / P20</strong>
+              <small>Kéo chuột xoay cổ vật · [F] Đổi Phim / P20</small>
+            </div>
+          </button>
+          <button type="button" class="bench-btn" data-bench="1">
+            <span class="bench-dot" style="background:#D9B87A;"></span>
+            <div>
+              <strong>[2] Đèn Soi Khắc Đồng 12°</strong>
+              <small>Rê đèn nghiêng soi Platemark &amp; Mực nổi</small>
+            </div>
+          </button>
+          <button id="rl-submode-btn" type="button" class="lab-btn" style="width:100%;">Chế độ X-Quang: Phim Xanh Lam H&amp;D [F]</button>
+        </div>
+
+        <div class="lab-panel">
+          <div class="panel-title">DẤU HIỆU PHÁP Y CẦN SOI</div>
+          <ul class="forensic-notes">
+            <li><strong>X-Quang chuẩn:</strong> Xương/ngà thật rỗng khoang tủy (viền chữ M sáng). Đồ giả có <em>ốc thép cản tia đậm</em>, <em>chốt chì đặc</em> hoặc <em>lõi thạch cao đặc ruột</em>.</li>
+            <li><strong>Intaglio chuẩn:</strong> Có khung lún <em>Platemark</em> sắc nét và nét khắc dầu <em>nổi sheen</em> khi quét đèn 12°. Đồ giả in laser phẳng lì, mất Platemark.</li>
+          </ul>
+          <div class="verdict-btns">
+            <button id="rl-auth-btn" type="button" class="lab-btn btn-auth">CHỨNG NHẬN THẬT [A]</button>
+            <button id="rl-fake-btn" type="button" class="lab-btn btn-fake">TỊCH THU GIẢ [D]</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lab-stage-col">
+        <div class="lab-viewport" id="rl-viewport">
+          <canvas id="rl-canvas" width="768" height="480"></canvas>
+          <div class="hud-overlay">
+            <span id="rl-hud-left" class="hud-pill">X-RAY 60 keV · KÉO XOAY CỔ VẬT</span>
+            <span id="rl-hud-right" class="hud-pill">H&amp;D BLUE-BASE FILM</span>
+          </div>
+          <div id="rl-result-overlay" class="result-banner hidden">
+            <div id="rl-result-stamp" class="result-stamp">CHÍNH XÁC</div>
+            <div class="result-copy">
+              <strong id="rl-result-title">KẾT LUẬN PHÁP Y CHÍNH XÁC</strong>
+              <span id="rl-result-detail">Hiện vật đạt chuẩn cổ vật nguyên bản.</span>
+            </div>
+          </div>
+        </div>
+        <div class="lab-footer">
+          <span id="rl-msg">Di chuột xoay mẫu vật dưới tia X 60 keV, nhấn [F] bật màn huỳnh quang P20, rồi bấm [2] kiểm tra giấy chứng thư Intaglio trước khi đóng dấu phán quyết!</span>
+          <button id="rl-next-btn" type="button" class="lab-btn btn-next" style="display:none;">HỒ SƠ TIẾP →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="src/foley.js?v=1"></script>
+  <script defer src="src/game.js?v=1"></script>
+</body>
+</html>
