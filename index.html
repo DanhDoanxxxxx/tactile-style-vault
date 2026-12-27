@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#161618" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-  <title>Tactile Style Vault — 61 Mẫu Mỹ Thuật Game &amp; 33 GPU Shaders</title>
+  <title>Tactile Style Vault — 66 Mẫu Mỹ Thuật Game &amp; 38 GPU Shaders</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=VT323&display=swap" />
-  <link rel="stylesheet" href="css/tailwind-static.css?v=111" />
-  <link rel="stylesheet" href="css/tokens.css?v=111" />
-  <link rel="stylesheet" href="css/vault.css?v=111" />
+  <link rel="stylesheet" href="css/tailwind-static.css?v=130" />
+  <link rel="stylesheet" href="css/tokens.css?v=130" />
+  <link rel="stylesheet" href="css/vault.css?v=130" />
 </head>
 <body class="auto-theme antialiased">
   <!-- Shared SVG Filters: #8 Liquid Glass Lens + #11 Watercolor Paper Bleed -->
@@ -36,7 +36,7 @@
     <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-3 border-b border-[var(--v-border)]">
       <div class="flex items-baseline gap-2.5 shrink-0">
         <h1 class="text-xl sm:text-2xl font-bold tracking-[-0.03em] leading-none">Tactile Style Vault</h1>
-        <span class="text-[12px] font-mono text-[var(--v-muted)] whitespace-nowrap">61 mẫu · 33 GPU</span>
+        <span class="text-[12px] font-mono text-[var(--v-muted)] whitespace-nowrap">66 mẫu · 38 GPU</span>
       </div>
 
       <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
@@ -61,7 +61,7 @@
 
     <!-- Clean Architectural Underline Workspace Navigation -->
     <nav class="studio-nav" aria-label="Phân khu làm việc">
-      <button data-section="styles" type="button" class="section-tab is-active">Kho mẫu<span class="tab-count">61</span></button>
+      <button data-section="styles" type="button" class="section-tab is-active">Kho mẫu<span class="tab-count">66</span></button>
       <button data-section="fonts" type="button" class="section-tab">Chữ HUD<span class="tab-count">8</span></button>
       <button data-section="sandbox" type="button" class="section-tab">Game Feel Sandbox<span class="tab-count">10</span></button>
       <button data-section="mixer" type="button" class="section-tab">Trộn mẫu HTML</button>
@@ -73,9 +73,9 @@
     <section id="view-styles" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5" id="filter-bar">
-          <button data-filter="all" class="filter-btn is-active">Tất cả (61)</button>
-          <button data-filter="webgpu" class="filter-btn">GPU Shader (33)</button>
-          <button data-filter="upgraded" class="filter-btn">Chuẩn 2026 (41)</button>
+          <button data-filter="all" class="filter-btn is-active">Tất cả (66)</button>
+          <button data-filter="webgpu" class="filter-btn">GPU Shader (38)</button>
+          <button data-filter="upgraded" class="filter-btn">Chuẩn 2026 (46)</button>
           <button data-filter="favorites" class="filter-btn">Đã lưu (<span id="fav-count">0</span>)</button>
           <button data-filter="tactile" class="filter-btn">Thủ công</button>
           <button data-filter="retro" class="filter-btn">Cơ khí &amp; Retro</button>
@@ -165,14 +165,14 @@
           <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--v-border)]">
             <div>
               <h2 class="text-base font-bold tracking-[-0.02em]">Trộn mẫu &amp; Xuất Game Starter</h2>
-              <p class="text-[12.5px] text-[var(--v-muted)]">Ghép 1/61 mẫu chất liệu + 1/8 bộ chữ HUD thành file HTML độc lập.</p>
+              <p class="text-[12.5px] text-[var(--v-muted)]">Ghép 1/66 mẫu chất liệu + 1/8 bộ chữ HUD thành file HTML độc lập.</p>
             </div>
             <button id="mx-random-btn" type="button" class="vault-btn shrink-0">Ngẫu nhiên</button>
           </div>
 
           <div class="space-y-2.5">
             <div>
-              <label for="mx-style-sel" class="block font-medium mb-1">Phong cách mỹ thuật (61 mẫu)</label>
+              <label for="mx-style-sel" class="block font-medium mb-1">Phong cách mỹ thuật (66 mẫu)</label>
               <select id="mx-style-sel" class="vault-input w-full cursor-pointer"></select>
             </div>
             <div>
@@ -553,13 +553,13 @@
     <div class="cmd-panel w-full max-w-xl overflow-hidden">
       <div class="flex items-center gap-2 px-3.5 py-2.5 border-b border-[var(--v-border)]">
         <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--v-surface)] text-[var(--v-muted)] border border-[var(--v-border)]">⌘K</span>
-        <input id="cmd-palette-input" type="search" placeholder="Tìm nhanh trong 61 mẫu, 5 game, Art Bible, So sánh A/B..." class="flex-1 bg-transparent border-0 text-[14px] text-[var(--v-fg)] focus:outline-none" autocomplete="off" />
+        <input id="cmd-palette-input" type="search" placeholder="Tìm nhanh trong 66 mẫu, 5 game, Art Bible, So sánh A/B..." class="flex-1 bg-transparent border-0 text-[14px] text-[var(--v-fg)] focus:outline-none" autocomplete="off" />
         <span class="font-mono text-[10.5px] text-[var(--v-muted)] hidden sm:inline">ESC đóng</span>
       </div>
       <div id="cmd-palette-list" class="max-h-[56vh] overflow-y-auto p-1.5 space-y-0.5"></div>
       <div class="flex items-center justify-between px-3.5 py-2 border-t border-[var(--v-border)] text-[11px] font-mono text-[var(--v-muted)]">
         <span>↑↓ chọn · ↵ mở ngay</span>
-        <span>PWA Offline Ready · 61 mẫu</span>
+        <span>PWA Offline Ready · 66 mẫu</span>
       </div>
     </div>
   </div>
@@ -571,7 +571,7 @@
   <script defer src="src/core/audio.js?v=50"></script>
   <script defer src="src/core/scheduler.js?v=50"></script>
   <script defer src="src/core/gpu-pool.js?v=70"></script>
-  <script defer src="src/data/styles-catalog.js?v=103"></script>
+  <script defer src="src/data/styles-catalog.js?v=130"></script>
   <script defer src="src/data/hud-fonts-catalog.js?v=50"></script>
   <script defer src="src/engines/demos-core.js?v=50"></script>
   <script defer src="src/engines/demos-wave1.js?v=50"></script>
@@ -584,16 +584,17 @@
   <script defer src="src/engines/shaders-wave6.js?v=60"></script>
   <script defer src="src/engines/shaders-webgpu.js?v=90"></script>
   <script defer src="src/engines/shaders-wave8.js?v=103"></script>
+  <script defer src="src/engines/shaders-wave9.js?v=130"></script>
   <script defer src="src/ui/palette-bar.js?v=85"></script>
-  <script defer src="src/ui/exporter.js?v=103"></script>
+  <script defer src="src/ui/exporter.js?v=130"></script>
   <script defer src="src/ui/art-bible-view.js?v=96"></script>
   <script defer src="src/ui/compare-view.js?v=90"></script>
-  <script defer src="src/ui/styles-view.js?v=120"></script>
+  <script defer src="src/ui/styles-view.js?v=130"></script>
   <script defer src="src/ui/hud-fonts-view.js?v=90"></script>
   <script defer src="src/ui/sandbox-view.js?v=90"></script>
   <script defer src="src/ui/mixer-view.js?v=90"></script>
   <script defer src="src/ui/foley-motion-view.js?v=90"></script>
-  <script defer src="src/ui/cmd-palette.js?v=120"></script>
+  <script defer src="src/ui/cmd-palette.js?v=130"></script>
   <script defer src="src/ui/app.js?v=120"></script>
 </body>
 </html>

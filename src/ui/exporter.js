@@ -65,7 +65,7 @@ ${twVars}
 
   function findRealShaderSource(id) {
     const E = window.Vault.Engines || {};
-    const list = [E.ShadersWave8, E.ShadersWebGPU, E.ShadersWave6, E.ShadersWave5, E.ShadersWave4, E.ShadersWave3, E.ShadersGPU];
+    const list = [E.ShadersWave9, E.ShadersWave8, E.ShadersWebGPU, E.ShadersWave6, E.ShadersWave5, E.ShadersWave4, E.ShadersWave3, E.ShadersGPU];
     for (const eng of list) {
       if (eng && typeof eng.getShaderSource === 'function') {
         const hit = eng.getShaderSource(id);

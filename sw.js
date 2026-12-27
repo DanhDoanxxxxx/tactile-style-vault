@@ -2,7 +2,7 @@
 // TACTILE STYLE VAULT — Offline-First PWA Service Worker (Zero External JS)
 // Pre-caches all core Studio, Mobile Lite & 4 Showcase Games assets cleanly.
 // ============================================================================
-const CACHE_NAME = 'tactile-vault-v12.0';
+const CACHE_NAME = 'tactile-vault-v13.0';
 
 const CORE_ASSETS = [
   './',
@@ -33,6 +33,7 @@ const CORE_ASSETS = [
   './src/engines/shaders-wave6.js',
   './src/engines/shaders-webgpu.js',
   './src/engines/shaders-wave8.js',
+  './src/engines/shaders-wave9.js',
   './src/ui/palette-bar.js',
   './src/ui/exporter.js',
   './src/ui/art-bible-view.js',

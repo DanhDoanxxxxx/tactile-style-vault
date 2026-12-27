@@ -1004,6 +1004,86 @@ float noisyTrans = max(1e-4, trans + sqrt(max(trans, 1e-4) / doseN0) * gaussianN
     recipe: `// Planck Blackbody Micro-Ember (1400K=1.0) + Graphite Grazing Fresnel (n=2.7712, k=1.5391)
 float relLum = exp(24380.0 * (1.0 / 1400.0 - 1.0 / tempK));
 vec3 col = agxToneMap(litSurface + chrom * relLum * deepCrack);`
+  },
+  {
+    id: 'dongho-diep',
+    num: 62,
+    title: 'Giấy Dó Phủ Điệp Đông Hồ & Khắc Gỗ Dân Gian (EON · CaCO₃ Glint)',
+    cat: 'webgpu',
+    genre: 'Vietnamese Folklore Card / Strategy Map / Cultural Narrative',
+    upgraded: true,
+    upgradeNote: 'Wave 9 Nghiên cứu 2026: Khuếch tán EON r=0.88 bảo toàn năng lượng + Pháp tuyến chổi lá thông + Micro-Flake vảy điệp CaCO₃ F₀=5.05% (inkAtten 0.15 trên mực đen) + Bản khắc gỗ lệch khớp',
+    keywords: ['Dong Ho Woodblock Print', 'Giay Do Rhamnoneuron', 'EON Diffuse Roughness 0.88', 'Stochastic CaCO3 Micro-Flake'],
+    desc: 'Chất liệu tranh dân gian Đông Hồ trong 1-pass 60fps: giấy Dó thủ công khuếch tán nhám EON (r=0.88) quét hồ điệp bằng chổi lá thông tạo sọc định hướng và ánh lấp lánh vảy sò điệp CaCO₃ rời rạc chuyển mượt sang GGX theo khoảng cách. Bảng màu tự nhiên sỏi son (#A63426), hoa hòe (#D9A426), chàm/rỉ đồng (#2C6B57), gỗ mít (#C86A28) và bản nét than lá tre (#211E1B) đè sau cùng làm tắt 85% glint.',
+    pitfall: 'Không dùng nền trắng bệt #FFFFFF hay đỏ cờ #FF0000, và tuyệt đối không để hạt kim tuyến lấp lánh phủ lên nét mực đen than lá tre.',
+    palette: ['#F0EAD8', '#A63426', '#D9A426', '#2C6B57', '#211E1B'],
+    recipe: `// EON Energy-Preserving Oren-Nayar + Stochastic Scallop Micro-Flake Glint (F0 = 5.05%)
+vec3 diff = evalEONDiffuseLit(albedo, 0.88, N, V, L) * lightCol;
+float inkAtten = 1.0 - 0.85 * blackMask; // Charcoal key line suppresses shell glints`
+  },
+  {
+    id: 'labradorite',
+    num: 63,
+    title: 'Đá Quý Quang Sắc Labradorite & Đá Mắt Hổ (Bøggild Bragg · Chatoyancy)',
+    cat: 'webgpu',
+    genre: 'Alchemy / Jewelry Inventory / Fantasy Relic Inspection',
+    upgraded: true,
+    upgradeNote: 'Wave 9 Nghiên cứu 2026: Khúc xạ Snell 2 lượt qua vỏ cabochon n=1.563/1.544 + Giao thoa Bragg phiến Bøggild (3-tap Wyman CIE) + Dải Chatoyancy Đá Mắt Hổ vuông góc bó sợi',
+    keywords: ['Labradorite Boggild Bragg', 'Spectrolite 193nm', 'Tigers Eye Chatoyancy', 'Snell Cabochon Dual BRDF'],
+    desc: 'Mô hình đá quý BRDF kép trong 1-pass: (A) Labradorite / Spectrolite với phiến Bøggild (d=160–193 nm) dịch xanh đúng vật lý Bragg khi nghiêng góc và đứt sắc tại rãnh cát khai trên nền feldspar tối; (B) Đá Mắt Hổ / Mắt Diều Hâu tạo dải ánh sáng mảnh chatoyancy trượt vuông góc bó sợi goethite/crocidolite tách rời hoàn toàn khỏi highlight trắng của vỏ thạch anh.',
+    pitfall: 'Không dán gradient cầu vồng vào albedo hay bật metallic=1 (mất highlight trắng điện môi F₀=4.8%), và không xoay dải sáng Mắt Hổ chạy song song thay vì vuông góc phương sợi.',
+    palette: ['#282828', '#00FFBC', '#FF5800', '#D49B4B', '#24435C'],
+    recipe: `// Snell Refracted Half-Vector + Boggild Bragg (Blue-Shift) & Perpendicular Chatoyancy
+float lamBragg = 2.0 * nHost * dLocalNM * abs(dot(Hi, nLam));
+float chatoy = pow(sqrt(max(1.0 - dot(Hi, tLocal) * dot(Hi, tLocal), 0.0)), bandExp);`
+  },
+  {
+    id: 'silk-velvet',
+    num: 64,
+    title: 'Vải Lụa Tơ Tằm Charmeuse & Nhung Velvet (Aniso GGX · Charlie Sheen)',
+    cat: 'webgpu',
+    genre: 'Character Costume Look-Dev / Historical RPG / Fashion UI',
+    upgraded: true,
+    upgradeNote: 'Wave 9 Nghiên cứu 2026: Lụa fibroin tam giác Bombyx mori n=1.5605 (Dual Aniso GGX + Shot Silk chuyển sắc dọc/ngang) & Nhung Velvet Charlie Sheen NDF bù năng lượng lõi tối',
+    keywords: ['Shot Silk Charmeuse', 'Bombyx Mori n=1.5605', 'Charlie Sheen NDF', 'Velvet Dark Core Energy Conserving'],
+    desc: 'Hai chất liệu dệt cao cấp trên nếp gấp 3D thời gian thực: Lụa Shot Silk Charmeuse mô phỏng tiết diện sợi tam giác bằng 2 lobe Anisotropic GGX (F₀=4.79%) chuyển sắc giữa sợi dọc đỏ thẫm (#8E1B3A) và sợi ngang vàng mật (#D49B4B); chuyển sang Nhung Velvet với Charlie Sheen NDF giữ vùng lõi trực diện tối sâu nhưng bùng viền sheen mượt bảo toàn năng lượng.',
+    pitfall: 'Tránh dùng GGX tròn đẳng hướng làm lụa giống nilon PVC, và tránh cộng cứng Fresnel trắng lên viền nhung làm bệt phấn xám mất màu nhuộm.',
+    palette: ['#8E1B3A', '#D49B4B', '#EAE3D2', '#3D0814', '#A83254'],
+    recipe: `// Charlie Sheen NDF (Estevez & Kulla 2017) + Energy-Conserving Dark Core Scaling
+float dCh = (2.0 + 1.0 / alpha) * pow(sqrt(max(1.0 - NoH * NoH, 0.0)), 1.0 / alpha) / (2.0 * PI);
+float diffScale = clamp(1.0 - sheenMax * eSheen, 0.05, 1.0);`
+  },
+  {
+    id: 'raku-luster',
+    num: 65,
+    title: 'Gốm Men Raku Nhật Bản & Ánh Kim Đồng Khử (6-Tap Complex Airy Cu₂O/Cu)',
+    cat: 'webgpu',
+    genre: 'Tea Ceremony Sim / Japanese Craft / Collectible Pottery',
+    upgraded: true,
+    upgradeNote: 'Wave 9 Nghiên cứu 2026: Tách 4 miền vật lý — Đất sét carbon hóa Y_lin<3% + Rạn crazing hút muội + Bọt khí pinhole SpecAA T=0.1 + Giao thoa 6-tap Airy phức Cu₂O trên nền Cu',
+    keywords: ['Japanese Raku Pottery', 'Copper Reduction Luster', 'Complex Airy Cu2O on Cu', 'Thermal Shock Crazing'],
+    desc: 'Bình gốm trà đạo Raku sốc nhiệt và khử oxy trong thùng mùn cưa: chân gốm đất mộc carbon hóa đen lì (#282828, Y_lin=2.1%), mạng rạn crazing Voronoi hút muội đen (#121110), lỗ bọt khí pinhole bắt sáng vành lọc Specular AA (T=0.1), và lớp ánh kim đồng khử tính giải tích bằng 6 mẫu giao thoa phức Airy (Cu₂O trên nền đồng n+ik) dưới lớp men trong n=1.52.',
+    pitfall: 'Không dùng đất sét xám sáng hoặc dán cầu vồng cos(uv) tĩnh lên diffuse; ánh kim Raku thật phụ thuộc góc VoH và phải tắt hoàn toàn trong khe rạn muội.',
+    palette: ['#282828', '#121110', '#C86838', '#1A76B5', '#E4DFD4'],
+    recipe: `// 6-Tap Complex Airy Thin-Film Interference (Cu2O n=2.75 on Complex Cu n+ik)
+vec2 rs = cDiv(vec2(r12s, 0.0) + cMul(r23s, e), vec2(1.0, 0.0) + r12s * cMul(r23s, e));
+float R = 0.5 * (dot(rs, rs) + dot(rp, rp));`
+  },
+  {
+    id: 'vfd-505nm',
+    num: 66,
+    title: 'Màn Hình Huỳnh Quang Chân Không VFD Xanh Ngọc (ZnO:Zn 505 nm · 3 Tầng)',
+    cat: 'webgpu',
+    genre: 'Retro Hi-Fi Audio / 1980s Cockpit / Cyberpunk Instrument HUD',
+    upgraded: true,
+    upgradeNote: 'Wave 9 Nghiên cứu 2026: 3 tầng thị sai qua kính n=1.52 + Bóng ma phản xạ kép 2d·tanθₜ + Bộ lọc tương phản 1/T + Dây đốt Vonfram 1000K + Lưới tổ ong chống moiré & AgX Bloom',
+    keywords: ['Vacuum Fluorescent Display VFD', 'Futaba ZnO:Zn 505nm', 'Double Internal Glass Ghost', 'Tungsten Cathode Filament 1000K'],
+    desc: 'Ống hiển thị huỳnh quang chân không VFD 3 tầng (Futaba 1980s): tấm kính lọc xanh lục-xám n=1.52 tăng tương phản 1/T kèm bóng ma phản xạ nội kép dịch theo góc nghiêng, 2 sợi đốt cathode vonfram phát đỏ cam mờ 1000 K (#FF3000) phía trước lưới tổ ong thép (tự pha về độ mở 0.76 chống moiré), và thanh VU meter 14 đoạn ZnO:Zn đỉnh 505 nm (#00FFC7) qua bloom HDR tuyến tính + AgX.',
+    pitfall: 'Không tô xanh lá #00FF00 phẳng lì trên 1 mặt UV hay chạy bloom sau tone mapping; sắc ZnO:Zn thực là xanh ngọc 505 nm (#00FFC7) và độ trễ VU đến từ mạch giữ đỉnh RC chứ không phải tàn dư phosphor (1–10 µs).',
+    palette: ['#070B0C', '#00FFC7', '#38FFD8', '#FF3000', '#FF5800'],
+    recipe: `// 3-Layer VFD Optical Stack (T^2 Ambient vs T^1 Emissive + Glass Ghost + AgX HDR)
+vec2 uvGhost = uvAnode + stepPerDepth * (2.0 * glassThickUV);
+vec3 hdr = envRefl * Fglass + T2 * unlit + T1 * (gridOpen * (anode + ghost * gGain) + bloom + filHDR);`
   }
 ];
 

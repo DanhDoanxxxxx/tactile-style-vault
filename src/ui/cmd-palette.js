@@ -26,7 +26,7 @@ window.Vault.UI.CmdPalette = (() => {
       { kind: 'TOOL', title: 'Mở So sánh A/B trực tiếp', sub: 'Đặt 2 shader hoặc UI systems cạnh nhau', keywords: 'compare so sanh ab', run: () => window.Vault.UI.CompareView?.open() },
       { kind: 'TOOL', title: 'Đổi chế độ Sáng / Tối (OKLCH)', sub: 'Chuyển giao diện Archival Paper ↔ Anodized Graphite', keywords: 'theme dark light sang toi', run: () => document.getElementById('theme-toggle')?.click() },
       { kind: 'TOOL', title: 'Bật / Tắt Âm thanh Foley', sub: 'Tắt mở phản hồi âm thanh WebAudio', keywords: 'sound audio am thanh mute', run: () => document.getElementById('sound-toggle')?.click() },
-      { kind: 'TAB', title: 'Tab: Kho mẫu (61 mẫu)', sub: 'Toàn bộ bộ sưu tập chất liệu & shader', keywords: 'tab styles kho mau', run: () => document.querySelector('.section-tab[data-section="styles"]')?.click() },
+      { kind: 'TAB', title: 'Tab: Kho mẫu (66 mẫu)', sub: 'Toàn bộ bộ sưu tập chất liệu & 38 GPU Shaders', keywords: 'tab styles kho mau', run: () => document.querySelector('.section-tab[data-section="styles"]')?.click() },
       { kind: 'TAB', title: 'Tab: Chữ HUD (8 cặp phông)', sub: 'Game HUD Typography Lab', keywords: 'tab fonts chu hud typography', run: () => document.querySelector('.section-tab[data-section="fonts"]')?.click() },
       { kind: 'TAB', title: 'Tab: Game Feel Sandbox (10 skin)', sub: 'Chơi thử Tactile Orbit với Hit-Stop & Screenshake', keywords: 'tab sandbox game feel juice', run: () => document.querySelector('.section-tab[data-section="sandbox"]')?.click() },
       { kind: 'TAB', title: 'Tab: Trộn mẫu HTML Starter', sub: 'Xuất file HTML 1-file độc lập', keywords: 'tab mixer tron mau html', run: () => document.querySelector('.section-tab[data-section="mixer"]')?.click() },
