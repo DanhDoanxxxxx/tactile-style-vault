@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>MÀI SƠN TA — Trò Chơi Mài Lộ Tầng Sơn Mài Khảm Trai (WebGL2 Laccol)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/lacquer.css?v=1" />
+</head>
+<body>
+  <main class="lac-shell">
+    <header class="lac-header">
+      <div class="lac-brand">
+        <a id="lac-back-vault" href="../../index.html" class="lac-btn">← VAULT</a>
+        <h1>MÀI SƠN TA</h1>
+        <span id="lac-engine-badge" class="lac-tag">WEBGL2 LACCOL n=1.54</span>
+      </div>
+      <div class="lac-stats">
+        <span class="stat-pill">BỨC: <strong id="lac-stage-num">1/4</strong></span>
+        <span class="stat-pill">ĐỘ DÀY: <strong id="lac-depth-um">250 µm</strong></span>
+        <span class="stat-pill">LỘ TẦNG: <strong id="lac-reveal-pct">0%</strong></span>
+        <span class="stat-pill">BÓNG: <strong id="lac-polish-pct">0%</strong></span>
+        <span class="stat-pill">VÓC: <strong id="lac-intact-pct">100%</strong></span>
+        <button id="lac-mute-btn" type="button" class="lac-btn">SFX: BẬT</button>
+      </div>
+    </header>
+
+    <section class="lac-workspace">
+      <aside class="lac-sidebar">
+        <div class="lac-card">
+          <div class="card-kicker" id="lac-work-code">TÁC PHẨM I · SƠN THEN</div>
+          <h2 id="lac-work-title">NHẬT NGUYỆT &amp; LIÊN HOA</h2>
+          <p id="lac-work-desc">Kéo đá mài nước lên lớp Sơn Cánh Gián dày 250 µm để mài mỏng xuống 35–80 µm, làm lộ Vàng Quỳ, Xà Cừ Haliotis và Vỏ Trứng Vịt mà không mài lố trầy cốt vóc.</p>
+          <div class="lac-works-row" id="lac-works-bar">
+            <button type="button" class="work-tab is-on" data-work="0">I. Nhật Nguyệt</button>
+            <button type="button" class="work-tab" data-work="1">II. Lý Ngư</button>
+            <button type="button" class="work-tab" data-work="2">III. Sơn Thủy</button>
+            <button type="button" class="work-tab" data-work="3">IV. Cố Đô</button>
+          </div>
+        </div>
+
+        <div class="lac-panel">
+          <div class="panel-title">DỤNG CỤ XƯỞNG SƠN MÀI (PHÍM 1·2·3)</div>
+          <button type="button" class="tool-btn is-on" data-tool="0">
+            <span class="tool-dot" style="background:#8D7B68;"></span>
+            <div>
+              <strong>[1] Đá Mài Thô (P400)</strong>
+              <small>Cắt nhanh -35 µm/lượt · Bóc lớp sơn dày</small>
+            </div>
+          </button>
+          <button type="button" class="tool-btn" data-tool="1">
+            <span class="tool-dot" style="background:#D98C2B;"></span>
+            <div>
+              <strong>[2] Đá Mài Nước Mịn (P1200)</strong>
+              <small>Mài tinh -12 µm/lượt · Chỉnh sắc hổ phách</small>
+            </div>
+          </button>
+          <button type="button" class="tool-btn" data-tool="2">
+            <span class="tool-dot" style="background:#3A3A3D;"></span>
+            <div>
+              <strong>[3] Than Hoa Đánh Bóng</strong>
+              <small>Không cắt sơn · Dậy gương Laccol F₀=4.52%</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="lac-panel">
+          <div class="panel-row">
+            <span class="panel-title">CỠ ĐÁ MÀI</span>
+            <strong id="lac-radius-lbl" class="mono">Vừa</strong>
+          </div>
+          <input id="lac-radius" type="range" min="0.7" max="1.6" step="0.1" value="1.0" />
+
+          <div class="panel-row">
+            <span class="panel-title">GÓC ĐÈN SOI</span>
+            <button id="lac-light-btn" type="button" class="lac-btn-mini">Đèn tự quét</button>
+          </div>
+
+          <div class="action-row">
+            <button id="lac-reset-btn" type="button" class="lac-btn" style="flex:1;">Phủ lại [R]</button>
+            <button id="lac-save-btn" type="button" class="lac-btn" style="flex:1;">Lưu PNG</button>
+          </div>
+          <button id="lac-grade-btn" type="button" class="lac-btn lac-cta">NGHIỆM THU TÁC PHẨM [SPACE]</button>
+        </div>
+      </aside>
+
+      <div class="lac-stage-col">
+        <div class="lac-frame" id="lac-stage-frame">
+          <canvas id="lac-canvas" width="768" height="480"></canvas>
+          <div id="lac-cursor-ring" class="cursor-ring"></div>
+          <div id="lac-rank-banner" class="rank-banner hidden">
+            <div class="rank-seal" id="lac-rank-seal">S+</div>
+            <div class="rank-info">
+              <strong id="lac-rank-title">NGHỆ NHÂN ĐẠI SƯ</strong>
+              <span id="lac-rank-sub">Lớp Sơn Cánh Gián đạt độ mỏng hổ phách hoàn hảo.</span>
+            </div>
+          </div>
+        </div>
+        <div class="lac-verdict">
+          <span id="lac-msg">Giữ chuột trái (hoặc chạm tay) kéo mài nước trên mặt vóc sơn. Dùng [1] mở mảng, [2] chỉnh độ mỏng vàng quỳ 35–80 µm, rồi [3] đánh bóng gương Laccol!</span>
+          <button id="lac-next-btn" type="button" class="lac-btn lac-cta" style="display:none;flex-shrink:0;">BỨC TIẾP THEO →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="src/foley.js?v=1"></script>
+  <script defer src="src/game.js?v=1"></script>
+</body>
+</html>

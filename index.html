@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#161618" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <title>Tactile Style Vault — 61 Mẫu Mỹ Thuật Game &amp; 33 GPU Shaders</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=VT323&display=swap" />
-  <link rel="stylesheet" href="css/tailwind-static.css?v=103" />
-  <link rel="stylesheet" href="css/tokens.css?v=103" />
-  <link rel="stylesheet" href="css/vault.css?v=103" />
+  <link rel="stylesheet" href="css/tailwind-static.css?v=111" />
+  <link rel="stylesheet" href="css/tokens.css?v=111" />
+  <link rel="stylesheet" href="css/vault.css?v=111" />
 </head>
 <body class="auto-theme antialiased">
   <!-- Shared SVG Filters: #8 Liquid Glass Lens + #11 Watercolor Paper Bleed -->
@@ -33,22 +36,23 @@
     <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-3 border-b border-[var(--v-border)]">
       <div class="flex items-baseline gap-2.5 shrink-0">
         <h1 class="text-xl sm:text-2xl font-bold tracking-[-0.03em] leading-none">Tactile Style Vault</h1>
-        <span class="text-[12.5px] font-mono text-[var(--v-muted)]">61 mẫu · 33 GPU (WebGPU + WebGL2)</span>
+        <span class="text-[12px] font-mono text-[var(--v-muted)] whitespace-nowrap">61 mẫu · 33 GPU</span>
       </div>
 
       <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
-        <button id="art-bible-open-btn" type="button" class="vault-btn text-[12.5px] px-2.5 py-1">Art Bible</button>
-        <button id="compare-open-btn" type="button" class="vault-btn text-[12.5px] px-2.5 py-1">So sánh A/B</button>
-        <button id="add-item-btn" type="button" class="vault-btn vault-btn-primary text-[12.5px] px-2.5 py-1">+ Thêm mẫu</button>
-        <button id="export-btn" type="button" class="vault-btn vault-btn-ghost text-[12.5px] px-2 py-1">Xuất JSON</button>
-        <label class="vault-btn vault-btn-ghost text-[12.5px] px-2 py-1">
-          Nhập JSON
+        <button id="cmd-open-btn" type="button" class="vault-btn text-[12px] font-mono px-2 py-1" title="Tìm nhanh mọi mẫu, game và công cụ (Ctrl+K / ⌘K)">⌘K</button>
+        <button id="art-bible-open-btn" type="button" class="vault-btn text-[12px] px-2 py-1">Art Bible</button>
+        <button id="compare-open-btn" type="button" class="vault-btn text-[12px] px-2 py-1">So sánh A/B</button>
+        <button id="add-item-btn" type="button" class="vault-btn vault-btn-primary text-[12px] px-2.5 py-1">+ Thêm</button>
+        <button id="export-btn" type="button" class="vault-btn vault-btn-ghost text-[12px] px-1.5 py-1">Xuất</button>
+        <label class="vault-btn vault-btn-ghost text-[12px] px-1.5 py-1">
+          Nhập
           <input id="import-input" type="file" accept=".json" class="hidden" />
         </label>
         <span class="hidden sm:inline-block w-px h-4 bg-[var(--v-border)] mx-0.5"></span>
-        <a href="mobile.html" class="vault-btn vault-btn-ghost text-[12.5px] px-2 py-1" title="Phiên bản Mobile Lite riêng biệt (Max 2 WebGL · 30fps)">Bản Mobile</a>
-        <button id="sound-toggle" type="button" class="vault-btn vault-btn-ghost text-[12.5px] px-2 py-1">Âm thanh: Bật</button>
-        <button id="theme-toggle" type="button" class="vault-btn vault-btn-ghost text-[12.5px] px-2 py-1">Sáng / Tối</button>
+        <a href="mobile.html" class="vault-btn vault-btn-ghost text-[12px] px-1.5 py-1" title="Phiên bản Mobile Lite riêng biệt (Max 2 WebGL · 30fps)">Mobile</a>
+        <button id="sound-toggle" type="button" class="vault-btn vault-btn-ghost text-[12px] px-1.5 py-1">Âm: Bật</button>
+        <button id="theme-toggle" type="button" class="vault-btn vault-btn-ghost text-[12px] px-1.5 py-1">Sáng / Tối</button>
       </div>
     </header>
 
@@ -62,7 +66,7 @@
       <button data-section="sandbox" type="button" class="section-tab">Game Feel Sandbox<span class="tab-count">10</span></button>
       <button data-section="mixer" type="button" class="section-tab">Trộn mẫu HTML</button>
       <button data-section="foley" type="button" class="section-tab">Foley &amp; Lò xo</button>
-      <button data-section="abyssal" type="button" class="section-tab">Showcase Games<span class="tab-count">3</span></button>
+      <button data-section="abyssal" type="button" class="section-tab">Showcase Games<span class="tab-count">4</span></button>
     </nav>
 
     <!-- Tab 1: Styles Vault Filter Strip & 2-Column Specimen Grid -->
@@ -310,6 +314,9 @@
             <button data-showcase-game="sumi" type="button" class="showcase-game-btn vault-btn">
               SUMI CHRONICLE — WebGPU Mực loang
             </button>
+            <button data-showcase-game="maison" type="button" class="showcase-game-btn vault-btn">
+              MÀI SƠN TA — WebGL2 Sơn Mài
+            </button>
           </div>
           <a id="showcase-fullscreen-link" href="games/abyssal-p7/index.html" target="_blank" rel="noopener" class="vault-btn w-fit">
             Mở toàn màn hình ↗
@@ -536,6 +543,22 @@
     </div>
   </div>
 
+  <!-- Global ⌘K / Ctrl+K Command Palette Modal -->
+  <div id="cmd-palette-modal" class="fixed inset-0 z-[80] bg-black/62 backdrop-blur-sm hidden items-start justify-center pt-[12vh] p-4">
+    <div class="cmd-panel w-full max-w-xl overflow-hidden">
+      <div class="flex items-center gap-2 px-3.5 py-2.5 border-b border-[var(--v-border)]">
+        <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--v-surface)] text-[var(--v-muted)] border border-[var(--v-border)]">⌘K</span>
+        <input id="cmd-palette-input" type="search" placeholder="Tìm nhanh trong 61 mẫu, 4 game, Art Bible, So sánh A/B..." class="flex-1 bg-transparent border-0 text-[14px] text-[var(--v-fg)] focus:outline-none" autocomplete="off" />
+        <span class="font-mono text-[10.5px] text-[var(--v-muted)] hidden sm:inline">ESC đóng</span>
+      </div>
+      <div id="cmd-palette-list" class="max-h-[56vh] overflow-y-auto p-1.5 space-y-0.5"></div>
+      <div class="flex items-center justify-between px-3.5 py-2 border-t border-[var(--v-border)] text-[11px] font-mono text-[var(--v-muted)]">
+        <span>↑↓ chọn · ↵ mở ngay</span>
+        <span>PWA Offline Ready · 61 mẫu</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Ordered Modular Scripts (100% file:// compatible, zero bundler required) -->
   <script defer src="src/core/utils.js?v=95"></script>
   <script defer src="src/core/storage.js?v=95"></script>
@@ -564,6 +587,7 @@
   <script defer src="src/ui/sandbox-view.js?v=90"></script>
   <script defer src="src/ui/mixer-view.js?v=90"></script>
   <script defer src="src/ui/foley-motion-view.js?v=90"></script>
-  <script defer src="src/ui/app.js?v=95"></script>
+  <script defer src="src/ui/cmd-palette.js?v=111"></script>
+  <script defer src="src/ui/app.js?v=111"></script>
 </body>
 </html>

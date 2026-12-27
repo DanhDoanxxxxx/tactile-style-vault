@@ -1,0 +1,19 @@
+{
+  "name": "Tactile Style Vault — 61 Mẫu Mỹ Thuật & 33 GPU Shaders",
+  "short_name": "Style Vault",
+  "description": "Kho 61 phong cách mỹ thuật game & UI, 33 shader WebGL2/WebGPU 60fps, bộ chữ HUD, Game Feel Sandbox và 4 Showcase Games chạy hoàn toàn Offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161618",
+  "theme_color": "#161618",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

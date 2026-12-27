@@ -9,7 +9,7 @@ window.Vault.App = (() => {
   function init() {
     document.getElementById('sound-toggle')?.addEventListener('click', (e) => {
       const on = window.Vault.Audio.toggle();
-      e.currentTarget.textContent = on ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      e.currentTarget.textContent = on ? 'Âm: Bật' : 'Âm: Tắt';
     });
 
     document.getElementById('theme-toggle')?.addEventListener('click', () => {
@@ -119,6 +119,12 @@ window.Vault.App = (() => {
         title: 'SUMI CHRONICLE — Phù chú Thủy mặc (WebGPU Compute)',
         badges: 'WGSL Compute 256×160 · Kubelka–Munk Washi · 3 Sắc tố Edo · Ấn Triện Hanko',
         desc: 'Game thư pháp & vẽ phù chú chạy thẳng trên <strong>WebGPU Compute Loang Mực (#54)</strong> (tự động fallback 2D): chọn mực <strong>[1·2·3]</strong>, kéo cọ theo điểm dẫn trên giấy Washi rồi bấm <strong>[Space]</strong> để đóng ấn triện và lưu PNG!'
+      },
+      maison: {
+        src: 'games/mai-son-ta/index.html',
+        title: 'MÀI SƠN TA — Mài Lộ Tầng Sơn Mài Khảm Trai (WebGL2 Laccol)',
+        badges: 'Laccol n=1.54 · Beer-Lambert 250→35 µm · Xà Cừ Haliotis · Vỏ Trứng Vịt · 4 Tác phẩm',
+        desc: 'Trò chơi thủ công dựng từ shader <strong>Wave 8 (#57 Sơn Mài Việt Nam)</strong>: kéo đá mài nước <strong>[1] P400</strong> / <strong>[2] P1200</strong> để mài mỏng lớp Sơn Cánh Gián cho vàng quỳ &amp; xà cừ lộ sáng mà không trầy cốt vóc, rồi dùng <strong>[3] Than hoa</strong> đánh bóng gương Laccol và bấm <strong>[Space]</strong> nghiệm thu!'
       }
     };
     let activeShowcaseGame = 'abyssal';
@@ -166,18 +172,22 @@ window.Vault.App = (() => {
       foley: document.getElementById('view-foley'),
       abyssal: document.getElementById('view-abyssal')
     };
+    function switchSection(target, mountDefaultGame = true) {
+      if (!sectionMap[target]) return;
+      Object.entries(sectionMap).forEach(([key, el]) => {
+        el?.classList.toggle('hidden', key !== target);
+      });
+      if (target === 'abyssal' && mountDefaultGame) {
+        selectShowcaseGame(activeShowcaseGame, true);
+      }
+      document.querySelectorAll('.section-tab').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.section === target);
+      });
+    }
+
     document.querySelectorAll('.section-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
-        const target = tab.dataset.section;
-        Object.entries(sectionMap).forEach(([key, el]) => {
-          el?.classList.toggle('hidden', key !== target);
-        });
-        if (target === 'abyssal') {
-          selectShowcaseGame(activeShowcaseGame, true);
-        }
-        document.querySelectorAll('.section-tab').forEach((b) => {
-          b.classList.toggle('is-active', b === tab);
-        });
+        switchSection(tab.dataset.section, true);
         window.Vault.Audio.play('mech');
       });
     });
@@ -192,6 +202,12 @@ window.Vault.App = (() => {
     window.Vault.UI.SandboxView?.init();
     window.Vault.UI.MixerView?.init();
     window.Vault.UI.FoleyMotionView?.init();
+    window.Vault.UI.CmdPalette?.bind();
+
+    // Progressive PWA Offline Service Worker registration (HTTPS / localhost only, silent skip on file://)
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
     // Deep-Link URL Router with strict ID allowlist validation (#style=id, #compare=a,b, #tab=name, #game=abyssal|royal)
     function applyHashRoute() {
@@ -201,20 +217,16 @@ window.Vault.App = (() => {
       const [key, rawVal] = hash.split('=');
       let val = '';
       try { val = decodeURIComponent(rawVal || ''); } catch (_) { return; }
-      const activateTab = (name) => {
-        const tabBtn = document.querySelector(`.section-tab[data-section="${name}"]`);
-        if (tabBtn) tabBtn.click();
-      };
       if (key === 'style' && isSafeId(val)) {
-        activateTab('styles');
+        switchSection('styles', false);
         setTimeout(() => window.Vault.UI.StylesView.openStyleById?.(val), 80);
       } else if (key === 'compare' && val) {
         const [a, b] = val.split(',');
         if (isSafeId(a) && isSafeId(b)) window.Vault.UI.CompareView?.open(a, b);
       } else if (key === 'tab' && isSafeId(val) && sectionMap[val]) {
-        activateTab(val);
-      } else if (key === 'game' && (val === 'abyssal' || val === 'royal' || val === 'sumi')) {
-        activateTab('abyssal');
+        switchSection(val, true);
+      } else if (key === 'game' && (val === 'abyssal' || val === 'royal' || val === 'sumi' || val === 'maison')) {
+        switchSection('abyssal', false);
         selectShowcaseGame(val, true);
       } else if (key === 'bible') {
         window.Vault.UI.ArtBibleView?.open();

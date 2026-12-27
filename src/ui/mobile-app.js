@@ -19,4 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   window.Vault.UI.Exporter?.bind();
   window.Vault.UI.StylesView.bindToolbar();
   window.Vault.UI.StylesView.renderAll();
+
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 });

@@ -830,3 +830,76 @@ pre {
     transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7);
   }
 }
+
+/* ============================================================================
+   GLOBAL ⌘K COMMAND PALETTE (Concentric Geometry + OKLCH Popover Elevation)
+   ============================================================================ */
+.cmd-panel {
+  background: var(--v-popover);
+  border: 1px solid var(--v-border-strong);
+  border-radius: 10px;
+  box-shadow: var(--v-shadow-popover);
+}
+@supports (corner-shape: squircle) {
+  .cmd-panel { corner-shape: squircle; }
+}
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--v-fg);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 110ms var(--ease-ui-out);
+}
+.cmd-item.is-active {
+  background: var(--v-surface);
+}
+.cmd-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  min-width: 44px;
+  text-align: center;
+  background: var(--v-code-bg);
+  color: var(--v-accent);
+  border: 1px solid var(--v-border);
+  flex-shrink: 0;
+}
+.cmd-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cmd-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-text small {
+  font-size: 11.5px;
+  color: var(--v-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-enter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--v-muted);
+  opacity: 0;
+}
+.cmd-item.is-active .cmd-enter {
+  opacity: 1;
+}
