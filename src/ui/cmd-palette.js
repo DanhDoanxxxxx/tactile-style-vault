@@ -17,6 +17,7 @@ window.Vault.UI.CmdPalette = (() => {
 
   function buildCatalogItems() {
     const out = [
+      { kind: 'GAME', title: 'XƯỞNG TRANH ĐÔNG HỒ — Quét Hồ Điệp & Ép 5 Bản Khắc Gỗ', sub: 'Showcase Game #6 · Wave 9', keywords: 'game dong ho woodblock giay do diep khac go vietnam', run: () => { window.location.hash = '#game=dongho'; } },
       { kind: 'GAME', title: 'RADIOLOGY & INTAGLIO LAB — Giám định cổ vật X-Quang & Khắc đồng', sub: 'Showcase Game #5 · Wave 8', keywords: 'game radiology xray p20 intaglio lab giam dinh co vat', run: () => { window.location.hash = '#game=radiology'; } },
       { kind: 'GAME', title: 'MÀI SƠN TA — Trò chơi mài lộ tầng WebGL2 Laccol', sub: 'Showcase Game #4 · Wave 8', keywords: 'game mai son ta laccol vietnam', run: () => { window.location.hash = '#game=maison'; } },
       { kind: 'GAME', title: 'SUMI CHRONICLE — Phù chú Thủy mặc WebGPU', sub: 'Showcase Game #3 · Wave 7', keywords: 'game sumi chronicle webgpu ink', run: () => { window.location.hash = '#game=sumi'; } },
@@ -31,7 +32,7 @@ window.Vault.UI.CmdPalette = (() => {
       { kind: 'TAB', title: 'Tab: Game Feel Sandbox (10 skin)', sub: 'Chơi thử Tactile Orbit với Hit-Stop & Screenshake', keywords: 'tab sandbox game feel juice', run: () => document.querySelector('.section-tab[data-section="sandbox"]')?.click() },
       { kind: 'TAB', title: 'Tab: Trộn mẫu HTML Starter', sub: 'Xuất file HTML 1-file độc lập', keywords: 'tab mixer tron mau html', run: () => document.querySelector('.section-tab[data-section="mixer"]')?.click() },
       { kind: 'TAB', title: 'Tab: Foley & Lò xo bậc hai', sub: 'WebAudio modal synth + Spring physics (f, ζ, r)', keywords: 'tab foley spring lo xo audio', run: () => document.querySelector('.section-tab[data-section="foley"]')?.click() },
-      { kind: 'TAB', title: 'Tab: Showcase Games (5)', sub: 'ABYSSAL · ROYAL SEAL · SUMI · MÀI SƠN TA · RADIOLOGY LAB', keywords: 'tab games showcase', run: () => document.querySelector('.section-tab[data-section="abyssal"]')?.click() }
+      { kind: 'TAB', title: 'Tab: Showcase Games (6)', sub: 'ABYSSAL · ROYAL SEAL · SUMI · MÀI SƠN TA · RADIOLOGY · ĐÔNG HỒ', keywords: 'tab games showcase', run: () => document.querySelector('.section-tab[data-section="abyssal"]')?.click() }
     ];
 
     const styles = [...(window.Vault.Storage?.get().customStyles || []), ...(window.Vault.StylesCatalog || [])];

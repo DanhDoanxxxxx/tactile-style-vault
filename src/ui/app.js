@@ -131,6 +131,12 @@ window.Vault.App = (() => {
         title: 'RADIOLOGY & INTAGLIO LAB — Giám Định Cổ Vật (X-Quang 60 keV + Khắc Đồng)',
         badges: 'Beer-Lambert SDF · Fluoroscopy P20 550nm · L₂ Analytic TAM · Đèn 12° Platemark · 6 Hồ sơ + Vô tận',
         desc: 'Phòng thí nghiệm pháp y bảo tàng kết hợp 2 shader <strong>Wave 8 (#60 X-Quang + #59 Khắc Đồng)</strong>: xoay cổ vật dưới tia X <strong>[1]</strong>, bật màn <strong>[F] P20</strong> phát hiện ốc thép/chốt chì ẩn, chuyển <strong>[2] Đèn 12°</strong> soi rãnh Platemark &amp; mực nổi rồi chốt <strong>[A] Thật</strong> / <strong>[D] Giả</strong>!'
+      },
+      dongho: {
+        src: 'games/dong-ho-atelier/index.html',
+        title: 'XƯỞNG TRANH ĐÔNG HỒ — Quét Hồ Điệp & Ép 5 Bản Khắc Gỗ (WebGL2 EON)',
+        badges: 'EON r=0.88 · Chổi Lá Thông CaCO₃ Glint · 5 Bản Khắc Gỗ Thủ Công · 3 Tranh Dân Gian',
+        desc: 'Trò chơi in tranh dân gian Việt Nam dựng từ shader <strong>Wave 9 (#62 Giấy Dó Phủ Điệp)</strong>: kéo chổi lá thông quét hồ điệp sáng lấp lánh <strong>[0]</strong>, rồi căn khớp cữ và bấm <strong>[Space]</strong> ép lần lượt 4 bản màu tự nhiên + bản nét than lá tre <strong>[5]</strong>!'
       }
     };
     let activeShowcaseGame = 'abyssal';
@@ -231,7 +237,7 @@ window.Vault.App = (() => {
         if (isSafeId(a) && isSafeId(b)) window.Vault.UI.CompareView?.open(a, b);
       } else if (key === 'tab' && isSafeId(val) && sectionMap[val]) {
         switchSection(val, true);
-      } else if (key === 'game' && (val === 'abyssal' || val === 'royal' || val === 'sumi' || val === 'maison' || val === 'radiology')) {
+      } else if (key === 'game' && (val === 'abyssal' || val === 'royal' || val === 'sumi' || val === 'maison' || val === 'radiology' || val === 'dongho')) {
         switchSection('abyssal', false);
         selectShowcaseGame(val, true);
       } else if (key === 'bible') {

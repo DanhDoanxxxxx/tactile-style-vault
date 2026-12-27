@@ -2,7 +2,7 @@
 // TACTILE STYLE VAULT — Offline-First PWA Service Worker (Zero External JS)
 // Pre-caches all core Studio, Mobile Lite & 4 Showcase Games assets cleanly.
 // ============================================================================
-const CACHE_NAME = 'tactile-vault-v13.0';
+const CACHE_NAME = 'tactile-vault-v14.0';
 
 const CORE_ASSETS = [
   './',
@@ -46,6 +46,10 @@ const CORE_ASSETS = [
   './src/ui/cmd-palette.js',
   './src/ui/app.js',
   './src/ui/mobile-app.js',
+  './games/dong-ho-atelier/index.html',
+  './games/dong-ho-atelier/css/dongho.css',
+  './games/dong-ho-atelier/src/foley.js',
+  './games/dong-ho-atelier/src/game.js',
   './games/radiology-lab/index.html',
   './games/radiology-lab/css/lab.css',
   './games/radiology-lab/src/foley.js',

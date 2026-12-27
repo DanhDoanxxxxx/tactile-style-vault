@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>XƯỞNG TRANH ĐÔNG HỒ — Quét Hồ Điệp &amp; Ép 5 Bản Khắc Gỗ (WebGL2 EON)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/dongho.css?v=1" />
+</head>
+<body>
+  <main class="dh-shell">
+    <header class="dh-header">
+      <div class="dh-brand">
+        <a id="dh-back-vault" href="../../index.html" class="dh-btn">← VAULT</a>
+        <h1>XƯỞNG TRANH ĐÔNG HỒ</h1>
+        <span class="dh-tag">WAVE 9 · EON + CaCO₃ GLINT</span>
+      </div>
+      <div class="dh-stats">
+        <span class="stat-pill">TRANH: <strong id="dh-art-num">1/3</strong></span>
+        <span class="stat-pill">QUÉT ĐIỆP: <strong id="dh-diep-pct">0%</strong></span>
+        <span class="stat-pill">BẢN IN: <strong id="dh-blocks-done">0/5</strong></span>
+        <span class="stat-pill">ĐỘ KHỚP: <strong id="dh-reg-acc">—</strong></span>
+        <button id="dh-mute-btn" type="button" class="dh-btn">SFX: BẬT</button>
+      </div>
+    </header>
+
+    <section class="dh-grid">
+      <aside class="dh-sidebar">
+        <div class="dh-card">
+          <div class="card-kicker" id="dh-art-code">MẪU KHẮC GỖ I · LÀNG HỒ</div>
+          <h2 id="dh-art-title">LIÊN HOA KIM TIỀN</h2>
+          <p id="dh-art-desc">Bước 1: Kéo chổi lá thông quét hồ điệp đều lên tờ Giấy Dó mộc. Bước 2: Căn khớp lần lượt 4 bản màu tự nhiên và ép bản nét than lá tre sau cùng!</p>
+          <div class="art-tabs">
+            <button type="button" class="art-tab is-on" data-art="0">I. Liên Hoa</button>
+            <button type="button" class="art-tab" data-art="1">II. Song Ngư</button>
+            <button type="button" class="art-tab" data-art="2">III. Đèn Hội</button>
+          </div>
+        </div>
+
+        <div class="dh-panel">
+          <div class="panel-title">QUY TRÌNH 6 BƯỚC THỦ CÔNG</div>
+          <button type="button" class="step-btn is-on" data-step="0">
+            <span class="step-swatch" style="background:#F0EAD8;"></span>
+            <div><strong>[0] Chổi Lá Thông Quét Điệp</strong><small>Phủ bột vỏ sò điệp CaCO₃ (F₀=5.05%)</small></div>
+          </button>
+          <button type="button" class="step-btn" data-step="1">
+            <span class="step-swatch" style="background:#A63426;"></span>
+            <div><strong>[1] Bản Đỏ Sỏi Son</strong><small>Đá ong non Hiệp Hòa (#A63426)</small></div>
+          </button>
+          <button type="button" class="step-btn" data-step="2">
+            <span class="step-swatch" style="background:#D9A426;"></span>
+            <div><strong>[2] Bản Vàng Hoa Hòe</strong><small>Sắc hoa hòe nấu mật (#D9A426)</small></div>
+          </button>
+          <button type="button" class="step-btn" data-step="3">
+            <span class="step-swatch" style="background:#2C6B57;"></span>
+            <div><strong>[3] Bản Xanh Chàm / Rỉ Đồng</strong><small>Lá chàm thiên nhiên (#2C6B57)</small></div>
+          </button>
+          <button type="button" class="step-btn" data-step="4">
+            <span class="step-swatch" style="background:#C86A28;"></span>
+            <div><strong>[4] Bản Cam Nhựa Gỗ Mít</strong><small>Khung viền dân gian (#C86A28)</small></div>
+          </button>
+          <button type="button" class="step-btn" data-step="5">
+            <span class="step-swatch" style="background:#211E1B;"></span>
+            <div><strong>[5] Bản Nét Than Lá Tre</strong><small>In sau cùng · Tắt 85% glint nền</small></div>
+          </button>
+        </div>
+
+        <div class="dh-panel">
+          <button id="dh-press-btn" type="button" class="dh-btn dh-cta">QUÉT XONG → CHUYỂN BẢN [1]</button>
+          <div class="action-row">
+            <button id="dh-reset-btn" type="button" class="dh-btn" style="flex:1;">Tờ mới [R]</button>
+            <button id="dh-save-btn" type="button" class="dh-btn" style="flex:1;">Lưu PNG</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="dh-stage-col">
+        <div class="dh-frame" id="dh-stage-frame">
+          <canvas id="dh-canvas" width="768" height="480"></canvas>
+          <div id="dh-guide-overlay" class="guide-overlay">
+            <span id="dh-hud-left" class="hud-pill">BƯỚC 0: KÉO CHỔI LÁ THÔNG QUÉT ĐIỆP</span>
+            <span id="dh-hud-right" class="hud-pill">OFFSET: 0.0mm</span>
+          </div>
+          <div id="dh-rank-banner" class="rank-banner hidden">
+            <div class="rank-seal" id="dh-rank-seal">S+</div>
+            <div class="rank-copy">
+              <strong id="dh-rank-title">NGHỆ NHÂN LÀNG HỒ</strong>
+              <span id="dh-rank-sub">Bản in chồng sắc chuẩn khớp, ánh điệp óng ả dưới đèn nghiêng.</span>
+            </div>
+          </div>
+        </div>
+        <div class="dh-verdict">
+          <span id="dh-msg">Giữ chuột trái kéo chổi lá thông ngang mặt giấy Dó để phủ lớp điệp CaCO₃ sáng ánh, rồi bấm nút Đỏ để bắt đầu căn ép từng bản khắc gỗ!</span>
+          <button id="dh-next-btn" type="button" class="dh-btn dh-cta" style="display:none;">TRANH TIẾP THEO →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="src/foley.js?v=1"></script>
+  <script defer src="src/game.js?v=1"></script>
+</body>
+</html>
